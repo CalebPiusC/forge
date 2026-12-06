@@ -13,6 +13,7 @@ continuous learning.
 | --- | --- |
 | Product name, tagline, and one-line description | Confirmed |
 | Intended capabilities and audience below | Proposed direction, pending owner approval in detail |
+| Product specification (definition, journeys, MVP, requirements) | Drafted in Milestone 1.1 — see [delivered specification](#specification-documents) |
 | Implementation | Not started — no features exist yet |
 
 Nothing in this document describes shipped functionality. Every capability
@@ -93,6 +94,23 @@ assumed, and what to carry into the next decision or project.
 - How quality ("properly engineered") will be defined and assessed.
 - Whether and how FORGE will be offered beyond the open-source repository
   itself.
+
+## Specification documents
+
+Milestone 1.1 turns the direction above into an actionable specification:
+
+- [product-definition.md](product-definition.md) — what FORGE is, who it is
+  for, and why it is not a generic assistant.
+- [user-journeys.md](user-journeys.md) — the IDEA → REVIEW lifecycle and how
+  project context is preserved.
+- [mvp-scope.md](mvp-scope.md) — what the first release includes and
+  deliberately excludes.
+- [mentor-experience.md](mentor-experience.md) — how the AI mentor behaves.
+- [requirements.md](requirements.md) — testable functional and
+  non-functional requirements, acceptance criteria, and open decisions.
+
+Status of these documents: **proposed**, pending founder approval. They do
+not override confirmed decisions.
 
 See also: [vision.md](vision.md) · [principles.md](principles.md) ·
 [architecture-overview.md](../architecture/architecture-overview.md)

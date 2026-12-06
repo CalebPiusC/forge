@@ -66,9 +66,13 @@ planned, and maintainable — not merely software that exists.
 The following are **not yet decided** and are tracked here rather than
 assumed:
 
-- Which developers and contexts FORGE serves first (see
-  [product-overview.md](product-overview.md)).
-- How each stage of the journey (discovery through continuous learning) will
-  be supported in practice.
-- What "properly engineered" means as measurable quality criteria for a
-  FORGE-guided project.
+- Which developers and contexts FORGE serves first — analysed in
+  [user-journeys.md](user-journeys.md#2-who-forge-serves) with a recommended
+  launch segment pending founder approval.
+- How each stage of the journey will be supported in practice — specified in
+  [user-journeys.md](user-journeys.md) and
+  [requirements.md](requirements.md), pending approval.
+- What "properly engineered" means as measurable quality criteria —
+  proposed as six checkable criteria in
+  [requirements.md](requirements.md#9-definition-of-properly-engineered),
+  pending approval.

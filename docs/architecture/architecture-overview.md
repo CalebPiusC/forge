@@ -94,6 +94,11 @@ implementation begins:
 
 Technology decisions are made in M1 of the [roadmap](../roadmap.md) and
 recorded before the implementation milestones (M2 onward) depend on them.
+Several architecture questions now depend on product decisions raised in the
+M1.1 specification — notably single-user versus accounts, and whether
+self-hosting is a first-release promise. See
+[requirements.md](../product/requirements.md#11-unresolved-product-decisions)
+and [mvp-scope.md](../product/mvp-scope.md).
 The architecture document will be updated with the confirmed stack as those
 records land; until then, it deliberately describes intent rather than
 committed technology.

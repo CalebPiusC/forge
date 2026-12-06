@@ -71,3 +71,11 @@ whole product.
 
 - Should any principle be added, removed, or reworded before first release?
 - How will these principles be turned into review criteria for contributions?
+
+## Where these principles are applied
+
+[mentor-experience.md](mentor-experience.md) turns principles 2, 3 and 5 into
+testable mentor behaviour, and
+[requirements.md](requirements.md#3-non-functional-requirements) turns
+principle 6 into interface honesty requirements. The principles remain
+**proposed**; those documents inherit that status.

@@ -21,8 +21,8 @@ until its acceptance criteria are met and reviewed.
 
 | Milestone | Theme | Status | Depends on |
 | --- | --- | --- | --- |
-| M0 | Repository foundation | In progress — pending review and merge | — |
-| M1 | Product specification and architecture | Not started | M0 |
+| M0 | Repository foundation | Complete — merged into `main` | — |
+| M1 | Product specification and architecture | In progress — M1.1 product requirements drafted | M0 |
 | M2 | Core application foundation | Not started | M1 |
 | M3 | AI engineering engine | Not started | M1, M2 |
 | M4 | Project execution and GitHub integration | Not started | M2, M3 |
@@ -33,7 +33,7 @@ until its acceptance criteria are met and reviewed.
 
 ## M0 — Repository foundation
 
-**Status:** In progress — foundation changes are complete and under review.
+**Status:** Complete — merged into `main`.
 
 ### Objectives
 
@@ -83,13 +83,30 @@ None. M0 is the first milestone.
 - [ ] No environment-specific references, attribution, or secrets are present.
 - [ ] Documentation distinguishes confirmed, proposed, and open items.
 - [ ] The MIT licence copyright line is flagged for owner confirmation.
-- [ ] The foundation pull request is reviewed and merged.
+- [x] The foundation pull request is reviewed and merged.
 
 ---
 
 ## M1 — Product specification and architecture
 
-**Status:** Not started
+**Status:** In progress — M1.1 (product requirements and user journeys)
+drafted; technology decisions remain open.
+
+### M1.1 — Product requirements and user journeys
+
+Delivered as documentation under [`docs/product/`](product/):
+
+| Document | Covers |
+| --- | --- |
+| [product-definition.md](product/product-definition.md) | What FORGE is, the problem, audience, differentiation, value proposition, and non-goals |
+| [user-journeys.md](product/user-journeys.md) | Audience groups, the IDEA → REVIEW journey, stage behaviour, and context preservation |
+| [mvp-scope.md](product/mvp-scope.md) | MVP, post-MVP, and long-term scope with guardrails |
+| [mentor-experience.md](product/mentor-experience.md) | Testable AI mentor behaviour and evaluation approach |
+| [requirements.md](product/requirements.md) | Functional and non-functional requirements, acceptance criteria, and unresolved decisions |
+
+Its output is **proposed** pending founder approval. The decisions it raises
+(D1–D10 in [requirements.md](product/requirements.md#11-unresolved-product-decisions))
+must be resolved before the M1 technology decisions are recorded.
 
 ### Objectives
 
@@ -118,13 +135,13 @@ None. M0 is the first milestone.
 
 | ID | Task |
 | --- | --- |
-| M1-T1 | Specify the discovery capability end to end |
-| M1-T2 | Specify requirements capability, including how requirements are validated |
-| M1-T3 | Specify architecture capability and how decisions are captured in a user project |
-| M1-T4 | Specify roadmap capability and task decomposition |
-| M1-T5 | Specify implementation guidance and its boundaries |
-| M1-T6 | Specify continuous learning and engineering review outputs |
-| M1-T7 | Confirm audience and first project types |
+| M1-T1 | Specify the discovery capability end to end — drafted in M1.1, pending approval |
+| M1-T2 | Specify requirements capability — drafted in M1.1, pending approval |
+| M1-T3 | Specify architecture capability — drafted in M1.1, pending approval |
+| M1-T4 | Specify roadmap capability — drafted in M1.1, pending approval |
+| M1-T5 | Specify implementation guidance — drafted in M1.1 (BUILD stage), pending approval |
+| M1-T6 | Specify continuous learning and engineering review outputs — deferred; post-MVP per M1.1 recommendation |
+| M1-T7 | Confirm audience and first project types — recommendation in M1.1, needs founder decision (D1) |
 | M1-T8 | Decide and record the application stack |
 | M1-T9 | Decide and record data store, modelling, and migration approach |
 | M1-T10 | Decide and record authentication and authorisation |
