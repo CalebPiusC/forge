@@ -1,0 +1,700 @@
+/*
+ * Component styles for the marketing surface.
+ * Layout primitives and the type scale live in globals.css.
+ */
+
+/* ---- Header ----------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--forge-surface) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--forge-border);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--forge-space-6);
+  height: 4rem;
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--forge-space-6);
+}
+
+.site-header__links {
+  display: flex;
+  align-items: center;
+  gap: var(--forge-space-6);
+  list-style: none;
+}
+
+.site-header__link {
+  font-size: var(--forge-text-sm);
+  color: var(--forge-text-muted);
+  text-decoration: none;
+  transition: color var(--forge-duration-fast) var(--forge-ease);
+}
+
+.site-header__link:hover {
+  color: var(--forge-text);
+}
+
+.site-header__cta {
+  height: 2.375rem;
+  padding-inline: var(--forge-space-4);
+}
+
+@media (max-width: 60rem) {
+  .site-header__links {
+    gap: var(--forge-space-4);
+  }
+
+  .site-header__link[href='/#principles'],
+  .site-header__link[href='/#how-it-works'] {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .site-header__links {
+    display: none;
+  }
+}
+
+/* ---- Wordmark --------------------------------------------------------- */
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--forge-space-3);
+  text-decoration: none;
+  color: var(--forge-text);
+}
+
+/* A solid square: the only non-typographic brand element, and monochrome. */
+.wordmark__mark {
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--forge-text);
+  border-radius: 1px;
+}
+
+.wordmark__text {
+  font-family: var(--forge-font-mono);
+  font-size: var(--forge-text-sm);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+/* ---- Hero ------------------------------------------------------------- */
+
+.hero {
+  padding-block: clamp(var(--forge-space-12), 9vw, 7.5rem);
+  border-bottom: 1px solid var(--forge-border);
+}
+
+.hero__grid {
+  display: grid;
+  gap: var(--forge-space-16);
+  align-items: start;
+}
+
+@media (min-width: 62rem) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--forge-space-12);
+  }
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--forge-space-2);
+  margin-bottom: var(--forge-space-6);
+  padding: var(--forge-space-1) var(--forge-space-3);
+  border: 1px solid var(--forge-border);
+  border-radius: 999px;
+  font-family: var(--forge-font-mono);
+  font-size: var(--forge-text-xs);
+  color: var(--forge-text-muted);
+}
+
+.hero__dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--forge-accent);
+}
+
+.hero__title {
+  margin-bottom: var(--forge-space-6);
+}
+
+.hero__lede {
+  max-width: 34rem;
+  margin-bottom: var(--forge-space-8);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--forge-space-3);
+  margin-bottom: var(--forge-space-6);
+}
+
+.hero__note {
+  font-size: var(--forge-text-sm);
+  color: var(--forge-text-subtle);
+}
+
+.hero__note code {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius-sm);
+  background: var(--forge-surface-sunken);
+  color: var(--forge-text);
+}
+
+/* ---- Journey diagram -------------------------------------------------- */
+
+.journey {
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius-lg);
+  overflow: hidden;
+}
+
+.journey__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--forge-space-4);
+  padding: var(--forge-space-4) var(--forge-space-5);
+  border-bottom: 1px solid var(--forge-border);
+  background: var(--forge-surface-sunken);
+}
+
+.journey__list {
+  list-style: none;
+}
+
+.journey__item {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr auto;
+  align-items: center;
+  gap: var(--forge-space-3);
+  padding: var(--forge-space-3) var(--forge-space-5);
+  border-bottom: 1px solid var(--forge-border);
+  font-size: var(--forge-text-sm);
+}
+
+.journey__item:last-child {
+  border-bottom: 0;
+}
+
+.journey__index {
+  font-family: var(--forge-font-mono);
+  font-size: var(--forge-text-xs);
+  color: var(--forge-text-subtle);
+}
+
+.journey__name {
+  font-weight: var(--forge-weight-medium);
+}
+
+.journey__produces {
+  font-size: var(--forge-text-xs);
+  color: var(--forge-text-subtle);
+  text-align: right;
+}
+
+.journey__foot {
+  padding: var(--forge-space-4) var(--forge-space-5);
+  border-top: 1px solid var(--forge-border);
+  background: var(--forge-surface-sunken);
+  font-size: var(--forge-text-xs);
+  color: var(--forge-text-subtle);
+}
+
+/* ---- Proof strip ------------------------------------------------------ */
+
+.proof {
+  border-bottom: 1px solid var(--forge-border);
+  background: var(--forge-surface-sunken);
+}
+
+.proof__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--forge-space-6);
+  padding-block: var(--forge-space-8);
+}
+
+@media (min-width: 48rem) {
+  .proof__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.proof__value {
+  font-size: var(--forge-text-lg);
+  font-weight: var(--forge-weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+.proof__label {
+  margin-top: var(--forge-space-1);
+  font-size: var(--forge-text-sm);
+  color: var(--forge-text-muted);
+}
+
+/* ---- Section headings ------------------------------------------------- */
+
+.section__head {
+  max-width: 44rem;
+  margin-bottom: var(--forge-space-10);
+}
+
+.section__eyebrow {
+  margin-bottom: var(--forge-space-3);
+}
+
+.section__lede {
+  margin-top: var(--forge-space-4);
+}
+
+/* ---- Journey stages (how it works) ------------------------------------ */
+
+.stages {
+  display: grid;
+  gap: 1px;
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius-lg);
+  overflow: hidden;
+  background: var(--forge-border);
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 72rem) {
+  .stages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--forge-space-2);
+  padding: var(--forge-space-6);
+  background: var(--forge-surface);
+}
+
+.stage__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--forge-space-3);
+}
+
+.stage__name {
+  font-size: var(--forge-text-lg);
+  font-weight: var(--forge-weight-semibold);
+}
+
+.stage__produces {
+  font-family: var(--forge-font-mono);
+  font-size: var(--forge-text-xs);
+  color: var(--forge-text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stage__body {
+  font-size: var(--forge-text-sm);
+  color: var(--forge-text-muted);
+}
+
+/* ---- Feature grid ----------------------------------------------------- */
+
+.features {
+  display: grid;
+  gap: var(--forge-space-4);
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 72rem) {
+  .features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  gap: var(--forge-space-3);
+  padding: var(--forge-space-6);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius-lg);
+  transition: border-color var(--forge-duration-fast) var(--forge-ease);
+}
+
+.feature:hover {
+  border-color: var(--forge-border-strong);
+}
+
+.feature__title {
+  font-size: var(--forge-text-base);
+  font-weight: var(--forge-weight-semibold);
+}
+
+.feature__body {
+  font-size: var(--forge-text-sm);
+  color: var(--forge-text-muted);
+}
+
+/* ---- Principles ------------------------------------------------------- */
+
+.principles {
+  display: grid;
+  gap: var(--forge-space-8);
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--forge-space-6) var(--forge-space-10);
+  }
+}
+
+.principle {
+  padding-top: var(--forge-space-4);
+  border-top: 1px solid var(--forge-border);
+}
+
+.principle__title {
+  font-size: var(--forge-text-base);
+  font-weight: var(--forge-weight-semibold);
+  margin-bottom: var(--forge-space-2);
+}
+
+.principle__body {
+  font-size: var(--forge-text-sm);
+  color: var(--forge-text-muted);
+}
+
+/* ---- Get started ------------------------------------------------------ */
+
+.get-started {
+  border-top: 1px solid var(--forge-border);
+  background: var(--forge-surface-sunken);
+}
+
+.get-started__grid {
+  display: grid;
+  gap: var(--forge-space-10);
+  align-items: start;
+}
+
+@media (min-width: 62rem) {
+  .get-started__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--forge-space-12);
+  }
+}
+
+.steps {
+  display: grid;
+  gap: var(--forge-space-6);
+  counter-reset: step;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: var(--forge-space-4);
+}
+
+.step__num {
+  font-family: var(--forge-font-mono);
+  font-size: var(--forge-text-sm);
+  color: var(--forge-text-subtle);
+  padding-top: 0.65rem;
+}
+
+.step__title {
+  font-size: var(--forge-text-base);
+  font-weight: var(--forge-weight-semibold);
+  margin-bottom: var(--forge-space-2);
+}
+
+.step__body {
+  font-size: var(--forge-text-sm);
+  color: var(--forge-text-muted);
+}
+
+.code {
+  margin: 0;
+  padding: var(--forge-space-5);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius-lg);
+  background: var(--forge-neutral-900);
+  color: var(--forge-neutral-100);
+  font-family: var(--forge-font-mono);
+  font-size: var(--forge-text-sm);
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+.code__comment {
+  color: var(--forge-neutral-400);
+}
+
+.get-started__requirements {
+  margin-top: var(--forge-space-4);
+  font-size: var(--forge-text-xs);
+  color: var(--forge-text-subtle);
+}
+
+/* ---- Honest status ---------------------------------------------------- */
+
+.status {
+  border-top: 1px solid var(--forge-border);
+}
+
+.status__inner {
+  display: grid;
+  gap: var(--forge-space-6);
+}
+
+@media (min-width: 62rem) {
+  .status__inner {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: var(--forge-space-12);
+    align-items: start;
+  }
+}
+
+.status__list {
+  display: grid;
+  gap: var(--forge-space-3);
+  list-style: none;
+}
+
+.status__item {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: var(--forge-space-4);
+  align-items: baseline;
+  padding-bottom: var(--forge-space-3);
+  border-bottom: 1px solid var(--forge-border);
+  font-size: var(--forge-text-sm);
+}
+
+.status__item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.status__tag {
+  font-family: var(--forge-font-mono);
+  font-size: var(--forge-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--forge-text-subtle);
+}
+
+.status__detail {
+  color: var(--forge-text-muted);
+}
+
+/* ---- Footer ----------------------------------------------------------- */
+
+.site-footer {
+  border-top: 1px solid var(--forge-border);
+  padding-block: var(--forge-space-12) var(--forge-space-8);
+}
+
+.site-footer__top {
+  display: grid;
+  gap: var(--forge-space-10);
+  margin-bottom: var(--forge-space-10);
+}
+
+@media (min-width: 62rem) {
+  .site-footer__top {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--forge-space-12);
+  }
+}
+
+.site-footer__tagline {
+  margin-top: var(--forge-space-4);
+  font-size: var(--forge-text-sm);
+  color: var(--forge-text-muted);
+  max-width: 22rem;
+}
+
+.site-footer__stage {
+  margin-top: var(--forge-space-2);
+  font-size: var(--forge-text-xs);
+  color: var(--forge-text-subtle);
+}
+
+.site-footer__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--forge-space-8);
+}
+
+.site-footer__heading {
+  margin-bottom: var(--forge-space-4);
+}
+
+.site-footer__links {
+  display: grid;
+  gap: var(--forge-space-2);
+  list-style: none;
+}
+
+.site-footer__links a {
+  font-size: var(--forge-text-sm);
+  color: var(--forge-text-muted);
+  text-decoration: none;
+}
+
+.site-footer__links a:hover {
+  color: var(--forge-text);
+  text-decoration: underline;
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--forge-space-3);
+  padding-top: var(--forge-space-6);
+  font-size: var(--forge-text-xs);
+  color: var(--forge-text-subtle);
+}
+
+/* ---- Documentation pages ---------------------------------------------- */
+
+.doc {
+  padding-block: var(--forge-space-12);
+}
+
+.doc__head {
+  max-width: 46rem;
+  margin-bottom: var(--forge-space-10);
+}
+
+.doc__grid {
+  display: grid;
+  gap: var(--forge-space-3);
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .doc__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.doc__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--forge-space-2);
+  height: 100%;
+  padding: var(--forge-space-5);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius-md);
+  text-decoration: none;
+  transition: border-color var(--forge-duration-fast) var(--forge-ease);
+}
+
+.doc__card:hover {
+  border-color: var(--forge-border-strong);
+}
+
+.doc__card-title {
+  font-size: var(--forge-text-base);
+  font-weight: var(--forge-weight-medium);
+}
+
+.doc__card-body {
+  font-size: var(--forge-text-sm);
+  color: var(--forge-text-muted);
+}
+
+.doc__card-meta {
+  margin-top: auto;
+  padding-top: var(--forge-space-2);
+  font-family: var(--forge-font-mono);
+  font-size: var(--forge-text-xs);
+  color: var(--forge-text-subtle);
+}
+
+.prose {
+  max-width: 46rem;
+}
+
+.prose h2 {
+  font-size: var(--forge-text-xl);
+  margin-top: var(--forge-space-8);
+  margin-bottom: var(--forge-space-3);
+}
+
+.prose p {
+  margin-bottom: var(--forge-space-4);
+  color: var(--forge-text-muted);
+}
+
+.prose ul {
+  margin-bottom: var(--forge-space-4);
+  padding-left: var(--forge-space-5);
+  color: var(--forge-text-muted);
+}
+
+.prose li {
+  margin-bottom: var(--forge-space-2);
+}
+
+.prose code {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius-sm);
+  background: var(--forge-surface-sunken);
+  color: var(--forge-text);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -56,19 +56,19 @@ The earlier wording _Confirmed_ is synonymous with **Accepted**.
 
 ## Founder-approved product decisions
 
-| Area                   | Approved direction                                                                       | Record                                                                                           |
-| ---------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Project granularity    | One FORGE project per product                                                            | [requirements §11.1](../product/requirements.md#111-founder-approved-decisions)                  |
-| Initial audience       | Intermediate developers and independent builders; beginners welcome                      | [requirements §11.1](../product/requirements.md#111-founder-approved-decisions)                  |
-| BUILD experience       | Guidance and feedback on code the developer shares                                       | [ADR-0018](0018-build-scope.md)                                                                  |
-| Repository integration | Deferred beyond MVP                                                                      | [ADR-0018](0018-build-scope.md)                                                                  |
-| Export                 | Markdown + JSON sidecar                                                                  | [ADR-0012](0012-portable-export-format.md)                                                       |
-| AI providers           | Multiple, configurable by the user                                                       | [ADR-0017](0017-ai-provider-configuration.md)                                                    |
-| Project retention      | Users control deletion and retention; **recovery period not approved** (open as D8a)     | [ADR-0019](0019-retention-and-deletion.md)                                                       |
-| Local persistence      | SQLite with reliable export and recovery                                                 | [ADR-0004](0004-sqlite-system-of-record.md)                                                      |
-| Deployment model       | **Local-first** desktop-style use; the public web application is a static marketing site | [ADR-0021](0021-local-first-product-direction.md)                                                |
-| Database               | **SQLite only**; no hosted database and no second dialect                                | [ADR-0021](0021-local-first-product-direction.md)                                                |
-| Approval authority     | Developers retain authority over consequential decisions                                 | [ADR-0005](0005-append-only-artefact-versions.md), [ADR-0006](0006-ai-orchestration-boundary.md) |
+| Area                   | Approved direction                                                                       | Record                                                                                                          |
+| ---------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Project granularity    | One FORGE project per product                                                            | [requirements §11.1](../product/requirements.md#111-founder-approved-decisions)                                 |
+| Initial audience       | Intermediate developers and independent builders; beginners welcome                      | [requirements §11.1](../product/requirements.md#111-founder-approved-decisions)                                 |
+| BUILD experience       | Guidance and feedback on code the developer shares                                       | [ADR-0018](0018-build-scope.md)                                                                                 |
+| Repository integration | Deferred beyond MVP                                                                      | [ADR-0018](0018-build-scope.md)                                                                                 |
+| Export                 | Markdown + JSON sidecar                                                                  | [ADR-0012](0012-portable-export-format.md)                                                                      |
+| AI providers           | Multiple, configurable by the user                                                       | [ADR-0017](0017-ai-provider-configuration.md)                                                                   |
+| Project retention      | Users control deletion and retention; **recovery period not approved** (open as D8a)     | [ADR-0019](0019-retention-and-deletion.md)                                                                      |
+| Local persistence      | SQLite with reliable export and recovery                                                 | [ADR-0004](0004-sqlite-system-of-record.md)                                                                     |
+| Deployment model       | **Local-first** desktop-style use; the public web application is a static marketing site | [ADR-0021](0021-local-first-product-direction.md), implemented by [ADR-0023](0023-marketing-site-separation.md) |
+| Database               | **SQLite only**; no hosted database and no second dialect                                | [ADR-0021](0021-local-first-product-direction.md)                                                               |
+| Approval authority     | Developers retain authority over consequential decisions                                 | [ADR-0005](0005-append-only-artefact-versions.md), [ADR-0006](0006-ai-orchestration-boundary.md)                |
 
 ## Architecture decision records
 
@@ -105,6 +105,7 @@ The earlier wording _Confirmed_ is synonymous with **Accepted**.
 | [0017](0017-ai-provider-configuration.md)     | Per-user provider configuration with BYOK             | AI                                         |
 | [0019](0019-retention-and-deletion.md)        | User-controlled retention with explicit deletion      | Data governance                            |
 | [0021](0021-local-first-product-direction.md) | Local-first product direction and scope               | Product, persistence, deployment, security |
+| [0023](0023-marketing-site-separation.md)     | Separate static marketing site                        | Deployment, structure                      |
 | [0020](0020-backup-and-recovery.md)           | Backup and recovery distinct from export              | Data governance                            |
 
 ### Superseded

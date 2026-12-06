@@ -28,6 +28,9 @@ jobs:
       - name: Format
         run: pnpm run format:check
 
+      - name: Decision index is current
+        run: node scripts/generate-decisions.mjs --check
+
       - name: Typecheck
         run: pnpm run typecheck
 
@@ -36,3 +39,18 @@ jobs:
 
       - name: Build
         run: pnpm run build
+
+      # The site is deployed separately, so its export must be verifiable here.
+      - name: Build marketing site
+        run: pnpm run build:site
+
+      - name: Site export is static
+        run: |
+          test -f apps/site/out/index.html
+          test -f apps/site/out/docs/index.html
+          test -f apps/site/out/decisions/index.html
+          if [ -d apps/site/out/api ]; then
+            echo "::error::The marketing site must not expose API routes."
+            exit 1
+          fi
+          echo "Static export verified."

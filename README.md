@@ -71,13 +71,13 @@ instance to try — FORGE runs on your machine, against a database file you own.
 
 ## Technology status
 
-| Area                       | Status                                                                          |
-| -------------------------- | ------------------------------------------------------------------------------- |
-| Frontend / web application | Next.js App Router, React 19 — shell and project list implemented               |
-| Backend / API              | Fastify 5 — health and project CRUD implemented                                 |
-| Database                   | SQLite (WAL) through Node's built-in `node:sqlite`, one local file              |
-| AI provider or model       | Not integrated; provider work is the next milestone                             |
-| Deployment                 | Local only — nothing is deployed yet; see ADR-0022 for the open Vercel decision |
+| Area                       | Status                                                                       |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| Frontend / web application | Next.js App Router, React 19 — shell and project list implemented            |
+| Backend / API              | Fastify 5 — health and project CRUD implemented                              |
+| Database                   | SQLite (WAL) through Node's built-in `node:sqlite`, one local file           |
+| AI provider or model       | Not integrated; provider work is the next milestone                          |
+| Deployment                 | Application: local only. Marketing site: static export, deployable to Vercel |
 
 The technology choices and the reasoning behind them are recorded in the
 [decision records](docs/decisions/README.md), most recently
@@ -114,12 +114,25 @@ curl -X POST http://127.0.0.1:3001/v1/projects \
 
 ### Other commands
 
-| Command          | What it does                        |
-| ---------------- | ----------------------------------- |
-| `pnpm build`     | Build every package and application |
-| `pnpm test`      | Run the test suites                 |
-| `pnpm typecheck` | Type-check without emitting         |
-| `pnpm format`    | Format with Prettier                |
+| Command             | What it does                                            |
+| ------------------- | ------------------------------------------------------- |
+| `pnpm build`        | Build every package and application, including the site |
+| `pnpm test`         | Run the test suites                                     |
+| `pnpm typecheck`    | Type-check without emitting                             |
+| `pnpm format`       | Format with Prettier                                    |
+| `pnpm dev:site`     | Run only the marketing site on port 3002                |
+| `pnpm build:site`   | Static-export the marketing site to `apps/site/out`     |
+| `pnpm preview:site` | Serve the static export on port 3003, as a host would   |
+
+`pnpm dev` starts only the API and the workspace. The marketing site is a
+separate application and is not part of the local development loop.
+
+### The marketing site
+
+`apps/site` is a statically exported Next.js application — no database, no API,
+no server functions. Deploy it to Vercel by pointing a project at `apps/site`
+as the root directory; `vercel.json` handles the rest. See
+[apps/site/README.md](apps/site/README.md).
 
 ### Configuration
 
@@ -143,6 +156,7 @@ person running FORGE and are not committed to the repository.
 forge/
 ├── apps/
 │   ├── web/            # Next.js application — the browser-facing surface
+│   ├── site/           # Static marketing website — deploys independently
 │   └── api/            # Fastify API — owns the local SQLite database
 ├── packages/
 │   ├── ui/             # Design tokens and shared components
@@ -156,6 +170,7 @@ forge/
 ├── assets/
 │   ├── branding/       # Approved FORGE brand assets
 │   └── mascot/         # FORGE mascot assets
+├── scripts/            # Repository tooling
 ├── .github/
 │   ├── workflows/      # Continuous integration
 │   └── ISSUE_TEMPLATE/ # Issue templates

@@ -113,8 +113,13 @@ the local API and a SQLite file. Deploying that application to Vercel as it
 stands would produce a site whose main pages fail at runtime — worse than no
 deployment, because it looks like an outage rather than a boundary.
 
-Two routes are therefore open, and the choice is a product decision rather than
-a technical one:
+> **Resolved 2026-12-06.** Option 1 below was taken: the marketing site is now
+> its own statically exported application in `apps/site`, recorded in
+> [ADR-0023](0023-marketing-site-separation.md). The reasoning is kept because
+> it explains why the deployment was not shipped in this increment.
+
+Two routes were therefore open, and the choice was a product decision rather
+than a technical one:
 
 1. **Split the marketing site into its own application** (for example
    `apps/site`), statically rendered with no server functions, deployed to
@@ -124,9 +129,10 @@ a technical one:
    hosted database and accounts — all explicitly out of scope in ADR-0021. It
    would need that record superseded before any work starts.
 
-Option 1 is recommended. It is deliberately not implemented in this increment,
-because the increment's purpose was to prove the local loop, and adding a second
-application now would broaden the change before the first one has been reviewed.
+Option 1 was recommended, and is now implemented in ADR-0023. It was
+deliberately not part of this increment, because the increment's purpose was to
+prove the local loop, and adding a second application then would have broadened
+the change before the first one had been reviewed.
 
 ## Consequences
 

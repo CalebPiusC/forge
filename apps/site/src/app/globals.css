@@ -1,0 +1,202 @@
+/*
+ * Marketing surface styles.
+ *
+ * Tokens come from @forge/ui/tokens.css; this file applies them at
+ * marketing scale and defines the small set of layout primitives the pages
+ * use. The application surface is deliberately denser — the brand reference
+ * requires the two to be different in tone while sharing tokens, typefaces
+ * and accent.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--forge-surface);
+  color: var(--forge-text);
+  font-family: var(--forge-font-sans);
+  font-size: var(--forge-text-base);
+  line-height: var(--forge-leading-relaxed);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: var(--forge-weight-semibold);
+  line-height: var(--forge-leading-tight);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+code,
+kbd {
+  font-family: var(--forge-font-mono);
+  font-size: 0.9em;
+}
+
+:focus-visible {
+  outline: var(--forge-focus-width) solid var(--forge-focus-color);
+  outline-offset: var(--forge-focus-offset);
+  border-radius: var(--forge-radius-sm);
+}
+
+/* ---- Layout primitives ------------------------------------------------ */
+
+.shell {
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding-inline: var(--forge-space-6);
+}
+
+@media (max-width: 40rem) {
+  .shell {
+    padding-inline: var(--forge-space-4);
+  }
+}
+
+.section {
+  padding-block: var(--forge-space-16);
+}
+
+@media (max-width: 48rem) {
+  .section {
+    padding-block: var(--forge-space-12);
+  }
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--forge-border);
+  margin: 0;
+}
+
+/* ---- Type scale ------------------------------------------------------- */
+
+.display {
+  font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.lede {
+  font-size: clamp(1.0625rem, 1.6vw, 1.3125rem);
+  line-height: var(--forge-leading-relaxed);
+  color: var(--forge-text-muted);
+}
+
+.mono-label {
+  font-family: var(--forge-font-mono);
+  font-size: var(--forge-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--forge-text-subtle);
+}
+
+/* ---- Components ------------------------------------------------------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--forge-space-2);
+  height: 2.875rem;
+  padding-inline: var(--forge-space-5);
+  border-radius: var(--forge-radius-md);
+  font-size: var(--forge-text-sm);
+  font-weight: var(--forge-weight-medium);
+  text-decoration: none;
+  /* Interaction is the accent's job (brand reference §2). */
+  transition:
+    background-color var(--forge-duration-fast) var(--forge-ease),
+    border-color var(--forge-duration-fast) var(--forge-ease),
+    color var(--forge-duration-fast) var(--forge-ease);
+}
+
+.button--primary {
+  background: var(--forge-text);
+  color: var(--forge-text-inverted);
+}
+
+.button--primary:hover {
+  background: var(--forge-neutral-700);
+}
+
+.button--secondary {
+  border: 1px solid var(--forge-border-strong);
+  color: var(--forge-text);
+}
+
+.button--secondary:hover {
+  background: var(--forge-surface-sunken);
+  border-color: var(--forge-text-subtle);
+}
+
+.card {
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius-lg);
+  padding: var(--forge-space-6);
+  background: var(--forge-surface);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--forge-space-4);
+  padding: var(--forge-space-2) var(--forge-space-4);
+  background: var(--forge-text);
+  color: var(--forge-text-inverted);
+  border-radius: var(--forge-radius-md);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: var(--forge-space-4);
+}

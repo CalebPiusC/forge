@@ -8,3 +8,5 @@ dist
 .env.local
 certificates
 apps/web/next-env.d.ts
+out
+apps/site/next-env.d.ts

@@ -10,7 +10,7 @@
     "pnpm": ">=9.0.0"
   },
   "scripts": {
-    "dev": "turbo run build --filter=@forge/types && turbo run dev",
+    "dev": "turbo run build --filter=@forge/types && turbo run dev --filter=!@forge/site",
     "build": "turbo run build",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
@@ -18,7 +18,10 @@
     "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,md,json}\"",
     "clean": "turbo run clean && rm -rf node_modules",
-    "postinstall": "turbo run build --filter=@forge/types"
+    "postinstall": "turbo run build --filter=@forge/types",
+    "dev:site": "turbo run build --filter=@forge/types && turbo run dev --filter=@forge/site",
+    "build:site": "turbo run build --filter=@forge/site",
+    "preview:site": "turbo run build --filter=@forge/types && turbo run build --filter=@forge/site && node scripts/serve-static.mjs apps/site/out 3003"
   },
   "devDependencies": {
     "prettier": "^3.4.2",
