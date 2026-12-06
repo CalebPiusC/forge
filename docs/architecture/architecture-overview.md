@@ -13,11 +13,32 @@ open, so that future decisions can be made explicitly and recorded in
 | --- | --- |
 | Top-level repository layout | Confirmed (foundation structure) |
 | Separation into applications and shared packages | Proposed structure, pending technology selection |
-| Languages, frameworks, and libraries | Open — not selected |
-| API style, data store, authentication, deployment | Open — not decided |
-| AI provider or model | Open — not selected |
+| Languages, frameworks, and libraries | Proposed — ADR-0002 (TypeScript, Next.js, Fastify) |
+| API style | Proposed — ADR-0003 (REST `/v1`, Zod validation) |
+| Data store | Proposed — ADR-0004 (SQLite, PostgreSQL path) |
+| Authentication | Proposed — ADR-0009 (installation-scoped, no accounts) |
+| Deployment | Proposed — ADR-0010 (local installation) |
+| AI provider or model | Abstraction proposed — ADR-0007; default provider still open |
 | Visual foundation | Confirmed — monochrome identity, `#536DFE` accent, Geist Sans/Mono (see [design reference](../design/brand-ui-reference.md)) |
 | Delivery sequencing | Confirmed — milestones M0–M6 in the [roadmap](../roadmap.md) |
+
+## Detailed architecture documents
+
+Milestone 1.2 replaces intent with a specified architecture. Read these
+before proposing implementation work:
+
+- [system-architecture.md](system-architecture.md) — components, boundaries,
+  request flows, evolution.
+- [data-architecture.md](data-architecture.md) — what a project is, versions,
+  traceability, persistence and recovery.
+- [ai-architecture.md](ai-architecture.md) — orchestration, providers,
+  context, validation, cost and failure.
+- [security-architecture.md](security-architecture.md) — threat model,
+  boundaries, secrets, privacy.
+
+Decisions are recorded as ADRs 0001–0013 in
+[docs/decisions](../decisions/README.md). All are **proposed** pending founder
+approval.
 
 ## Intended layout
 
@@ -74,21 +95,26 @@ independently but stay consistent.
   implementation, once languages and frameworks are selected.
 - Shared types and configuration as single sources of truth across apps.
 
-## Open questions
+## Decisions proposed in M1.2
 
-These must be answered — and recorded as decision records — before
-implementation begins:
+| # | Decision | Record |
+| --- | --- | --- |
+| 1 | Languages and frameworks | ADR-0002 |
+| 2 | Workspace tooling | Not yet recorded — see M1.2 report (pnpm + Turborepo recommended) |
+| 3 | API style and versioning | ADR-0003 |
+| 4 | Data store and modelling | ADR-0004, ADR-0005, ADR-0011 |
+| 5 | Authentication and authorisation | ADR-0009 |
+| 6 | AI integration, versioning, cost, failure | ADR-0006, ADR-0007, ADR-0008 |
+| 7 | Testing and deployment | ADR-0010; testing is M6 scope |
+| 8 | Security and privacy | [security-architecture.md](security-architecture.md) |
 
-1. Which languages and frameworks for `apps/web` and `apps/api`?
-2. Which monorepo/build tooling, if any, manages `apps/` and `packages/`?
-3. What API style (for example REST, GraphQL, or RPC) and versioning
-   approach?
-4. What data store(s), and how are they modelled and migrated?
-5. How are users authenticated and authorised?
-6. Which AI provider or model is integrated, how are prompts/models
-   versioned, and how are cost, privacy, and failure handled?
-7. How is the system tested (unit, integration, end-to-end) and deployed?
-8. What are the security, privacy, and data-retention requirements?
+## Still open
+
+- Default AI provider and its configuration model (founder decision).
+- Data retention policy (product decision D8).
+- Project granularity (product decision D4).
+- BUILD guidance depth (product decision D5).
+- Workspace tooling record, if the recommendation is accepted.
 
 ## Sequencing
 

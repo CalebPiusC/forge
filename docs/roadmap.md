@@ -22,7 +22,7 @@ until its acceptance criteria are met and reviewed.
 | Milestone | Theme | Status | Depends on |
 | --- | --- | --- | --- |
 | M0 | Repository foundation | Complete — merged into `main` | — |
-| M1 | Product specification and architecture | In progress — M1.1 product requirements drafted | M0 |
+| M1 | Product specification and architecture | In progress — M1.1 and M1.2 drafted, pending founder approval | M0 |
 | M2 | Core application foundation | Not started | M1 |
 | M3 | AI engineering engine | Not started | M1, M2 |
 | M4 | Project execution and GitHub integration | Not started | M2, M3 |
@@ -89,8 +89,10 @@ None. M0 is the first milestone.
 
 ## M1 — Product specification and architecture
 
-**Status:** In progress — M1.1 (product requirements and user journeys)
-drafted; technology decisions remain open.
+**Status:** In progress — M1.1 (product requirements and user journeys) and
+M1.2 (architecture and technical decisions) drafted; both await founder
+approval. Technology decisions are recorded as ADRs 0001–0013 but remain
+**proposed** until accepted.
 
 ### M1.1 — Product requirements and user journeys
 
@@ -103,6 +105,20 @@ Delivered as documentation under [`docs/product/`](product/):
 | [mvp-scope.md](product/mvp-scope.md) | MVP, post-MVP, and long-term scope with guardrails |
 | [mentor-experience.md](product/mentor-experience.md) | Testable AI mentor behaviour and evaluation approach |
 | [requirements.md](product/requirements.md) | Functional and non-functional requirements, acceptance criteria, and unresolved decisions |
+
+### M1.2 — Architecture and technical decisions
+
+Delivered as documentation under [`docs/architecture/`](architecture/) and
+[`docs/decisions/`](decisions/):
+
+| Document | Covers |
+| --- | --- |
+| [system-architecture.md](architecture/system-architecture.md) | Components, boundaries, request flows, evolution |
+| [data-architecture.md](architecture/data-architecture.md) | Project model, versions, traceability, persistence, recovery |
+| [ai-architecture.md](architecture/ai-architecture.md) | Orchestration, providers, context, validation, cost, failure |
+| [security-architecture.md](architecture/security-architecture.md) | Threat model, boundaries, secrets, privacy |
+| [technology-stack.md](architecture/technology-stack.md) | Concrete stack recommendation with trade-offs |
+| ADR-0001 to ADR-0013 | Each major decision with alternatives and consequences |
 
 Its output is **proposed** pending founder approval. The decisions it raises
 (D1–D10 in [requirements.md](product/requirements.md#11-unresolved-product-decisions))
@@ -142,12 +158,12 @@ must be resolved before the M1 technology decisions are recorded.
 | M1-T5 | Specify implementation guidance — drafted in M1.1 (BUILD stage), pending approval |
 | M1-T6 | Specify continuous learning and engineering review outputs — deferred; post-MVP per M1.1 recommendation |
 | M1-T7 | Confirm audience and first project types — recommendation in M1.1, needs founder decision (D1) |
-| M1-T8 | Decide and record the application stack |
-| M1-T9 | Decide and record data store, modelling, and migration approach |
-| M1-T10 | Decide and record authentication and authorisation |
-| M1-T11 | Decide and record AI provider strategy, model versioning, and cost controls |
-| M1-T12 | Decide and record deployment target and environments |
-| M1-T13 | Define privacy, data retention, and secret-handling requirements |
+| M1-T8 | Decide and record the application stack — ADR-0002 proposed |
+| M1-T9 | Decide and record data store, modelling, and migration approach — ADR-0004, ADR-0005, ADR-0011 proposed |
+| M1-T10 | Decide and record authentication and authorisation — ADR-0009 proposed |
+| M1-T11 | Decide and record AI provider strategy, model versioning, and cost controls — ADR-0006 to ADR-0008 proposed; default provider open |
+| M1-T12 | Decide and record deployment target and environments — ADR-0010 proposed |
+| M1-T13 | Define privacy, data retention, and secret-handling requirements — privacy and secrets specified; retention open (D8) |
 | M1-T14 | Resolve design open questions (spacing scale, radii, status colour, dark mode, fonts) |
 
 ### Dependencies
