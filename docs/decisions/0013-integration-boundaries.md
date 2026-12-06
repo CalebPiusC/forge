@@ -1,6 +1,6 @@
 # 0013 — Integration boundaries defined now, implemented later
 
-- **Status:** Proposed
+- **Status:** Accepted (technical boundary; repository integration explicitly deferred by the founder)
 - **Date:** 2026-12-06
 - **Related:** ADR-0001, ADR-0003, ADR-0007
 - **Product requirements:** none in the MVP; this record constrains future work

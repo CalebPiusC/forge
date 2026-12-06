@@ -1,9 +1,14 @@
 # 0012 — Markdown export with a structured JSON sidecar
 
-- **Status:** Proposed
+- **Status:** Accepted (founder-approved export format)
 - **Date:** 2026-12-06
-- **Related:** ADR-0004, ADR-0005, [data architecture](../architecture/data-architecture.md)
-- **Product decision:** implements D7 (export format) as a recommendation
+- **Related:** ADR-0004, ADR-0005, ADR-0014, ADR-0020, [data architecture](../architecture/data-architecture.md)
+- **Product decision:** implements D7. Founder-approved: *export is Markdown
+  plus a JSON sidecar*.
+- **Amendment note:** the original record framed export primarily as
+  portability. ADR-0020 now distinguishes **export** (a readable,
+  importable snapshot the user owns) from **backup** (restore of the
+  installation's full state). Both use this format for the project payload.
 
 ## Context
 
@@ -51,6 +56,8 @@ forge-export-<project>-<timestamp>/
 **Positive**
 
 - The bundle is readable by a human and complete for a machine.
+- One format serves both human portability and machine re-import, so the user
+  does not have to understand the difference to keep their work safe.
 - Import/export becomes the transport for moving between installations
   without accounts (ADR-0009), which makes it a load-bearing MVP feature
   rather than a nice-to-have.

@@ -1,7 +1,12 @@
-# 0004 — SQLite as the MVP system of record, with a path to PostgreSQL
+# 0004 — SQLite as the system of record for local deployment
 
-- **Status:** Proposed
+- **Status:** Accepted (amended by ADR-0014 and ADR-0015)
 - **Date:** 2026-12-06
+- **Amendment note:** the original recommendation had SQLite serve the MVP
+  while PostgreSQL was deferred. Hybrid deployment (ADR-0014) scopes SQLite
+  explicitly to **local** deployment and assigns PostgreSQL to **hosted**
+  deployment (ADR-0015). The reasoning below is preserved as written; read it
+  with that scope in mind.
 - **Related:** ADR-0005 (project data model), [data architecture](../architecture/data-architecture.md)
 - **Product decisions:** resolves the persistence half of D2; D8 (retention) remains open
 
@@ -28,10 +33,10 @@ and a hosted backend-as-a-service.
 
 ## Decision
 
-Use **SQLite as the system of record** for the MVP, accessed through Drizzle
-ORM with explicit, versioned SQL migrations. The database file lives on the
-server (or in the user's local install), never in the browser. PostgreSQL is
-the designated migration target for the hosted, multi-user stage.
+Use **SQLite as the system of record for local deployment**, accessed through
+Drizzle ORM with explicit, versioned SQL migrations. The database file lives on
+the operator's machine, never in the browser. **PostgreSQL serves hosted
+deployment** (ADR-0015), behind the same repository layer.
 
 Supporting decisions:
 

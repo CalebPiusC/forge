@@ -1,7 +1,12 @@
-# 0009 — Installation-scoped identity, no accounts in the MVP
+# 0009 — Installation-scoped identity for local deployment
 
-- **Status:** Proposed
+- **Status:** Accepted for local deployment; extended by ADR-0016 for hosted
 - **Date:** 2026-12-06
+- **Amendment note:** the original record assumed this was the only identity
+  model. Hybrid deployment (ADR-0014) requires accounts for hosted use.
+  ADR-0016 introduces a single identity interface with two implementations,
+  so this record describes the **local** implementation and remains correct
+  within that scope.
 - **Related:** ADR-0004, [security architecture](../architecture/security-architecture.md)
 - **Product decision:** implements D2 (single-user first release)
 

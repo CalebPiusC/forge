@@ -4,9 +4,10 @@ This document defines what a FORGE project is internally, how its data is
 structured and versioned, how traceability is represented, and how
 persistence, recovery and portability work.
 
-**Status:** proposed, pending founder approval. Implements ADR-0004 (SQLite),
-ADR-0005 (append-only versions), ADR-0011 (relational project intelligence)
-and ADR-0012 (export format).
+**Status:** proposed, pending approval. Implements ADR-0004 (SQLite for local
+deployment), ADR-0005 (append-only versions), ADR-0011 (relational project
+intelligence), ADR-0012 (export format), ADR-0015 (dual-dialect persistence)
+and ADR-0020 (backup vs export).
 
 ## 1. What a FORGE project is
 
@@ -199,6 +200,23 @@ Queries the schema must answer cheaply:
 
 All five are plain SQL. This is the argument for ADR-0011's relational model:
 traceability is not a semantic search problem at this scale, it is a join.
+
+## 5.5 Persistence backends
+
+One schema, two dialects, selected by deployment (ADR-0015):
+
+| Deployment | Engine | Why |
+| --- | --- | --- |
+| Local | SQLite (WAL, foreign keys, busy timeout) | Zero operations, single writer is correct for one user |
+| Hosted | PostgreSQL | Concurrent writers, managed backup, multi-tenant isolation |
+
+Rules that keep this one design rather than two:
+
+1. Repositories are the only code that knows a dialect exists.
+2. The schema is defined once; migrations are generated per dialect.
+3. A repository contract test suite runs against both in CI.
+4. Dialect-specific SQL exists only in migrations and documented exceptions.
+5. No feature is available in one dialect only.
 
 ## 6. Persistence, save and recovery
 
