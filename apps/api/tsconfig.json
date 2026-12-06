@@ -1,0 +1,9 @@
+{
+  "extends": "@forge/config/typescript/node",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "src",
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"]
+}

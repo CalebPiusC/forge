@@ -1,6 +1,7 @@
 # 0015 — SQLite locally, PostgreSQL hosted, behind one repository layer
 
-- **Status:** Proposed — extends ADR-0004
+- **Status:** **Superseded by [ADR-0021](0021-local-first-product-direction.md)** (2026-12-06). Never approved.
+  Originally proposed, extending ADR-0004. SQLite is now the only database.
 - **Date:** 2026-12-06
 - **Related:** ADR-0001, ADR-0004, ADR-0014, [data architecture](../architecture/data-architecture.md)
 - **Founder-approved inputs:** SQLite approved for local deployment; local-only
@@ -59,12 +60,12 @@ installation; PostgreSQL for hosted deployment.
 The risk is that "support both databases" quietly becomes "support two
 applications". The following rules prevent it:
 
-| Rule | Effect |
-| --- | --- |
-| Repositories are the only place `where`/`how` data is stored | Query shape and schema cannot leak upward |
-| One contract test suite runs against both dialects | Behavioural parity is tested, not assumed |
-| No feature may exist for one dialect only | There is no "PostgreSQL-only feature" path |
-| Migrations are generated, not hand-written per dialect | The schemas cannot drift |
+| Rule                                                         | Effect                                     |
+| ------------------------------------------------------------ | ------------------------------------------ |
+| Repositories are the only place `where`/`how` data is stored | Query shape and schema cannot leak upward  |
+| One contract test suite runs against both dialects           | Behavioural parity is tested, not assumed  |
+| No feature may exist for one dialect only                    | There is no "PostgreSQL-only feature" path |
+| Migrations are generated, not hand-written per dialect       | The schemas cannot drift                   |
 
 The abstraction is deliberately shallow: a repository interface per aggregate
 (`projects`, `artefacts`, `versions`, `links`, `events`). It is not a generic
@@ -117,22 +118,22 @@ dialect nobody maintains.
 
 ### Additional complexity
 
-| Concern | Detail |
-| --- | --- |
-| CI service | A PostgreSQL service container (`postgres:16`) alongside a SQLite job; no extra runner required |
-| Migration parity | The generated migration sets must both apply cleanly from empty and from a populated database |
-| Test isolation | Each PostgreSQL test needs its own schema or transactional rollback; SQLite can use a temporary file |
+| Concern                | Detail                                                                                                                        |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| CI service             | A PostgreSQL service container (`postgres:16`) alongside a SQLite job; no extra runner required                               |
+| Migration parity       | The generated migration sets must both apply cleanly from empty and from a populated database                                 |
+| Test isolation         | Each PostgreSQL test needs its own schema or transactional rollback; SQLite can use a temporary file                          |
 | Faster local iteration | Contributors without Docker still run SQLite only; PostgreSQL is CI-authoritative, with a documented one-command local option |
-| Divergent SQL | Ordinary SQL is fine; anything dialect-specific must be isolated, commented and covered by a test in both dialects |
-| Timeouts and flakiness | Service container startup adds ~10–20 s per job; health check before tests, not a fixed sleep |
+| Divergent SQL          | Ordinary SQL is fine; anything dialect-specific must be isolated, commented and covered by a test in both dialects            |
+| Timeouts and flakiness | Service container startup adds ~10–20 s per job; health check before tests, not a fixed sleep                                 |
 
 ### Additional cost
 
-| Item | Cost |
-| --- | --- |
+| Item                   | Cost                                                                                                                                                                                                                                     |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | GitHub Actions minutes | Public repositories run standard runners **free and unmetered**, so this is **$0** for FORGE while it stays public. A private mirror would draw on the $12/month included compute (~2,000 Linux minutes at $0.006/min, checked Dec 2026) |
-| Wall-clock CI time | Roughly **2–4 minutes** added per pull request for the PostgreSQL job, run in parallel with the SQLite job |
-| Maintainer effort | Two test configurations to keep healthy; this is the real cost, and it is continuous |
+| Wall-clock CI time     | Roughly **2–4 minutes** added per pull request for the PostgreSQL job, run in parallel with the SQLite job                                                                                                                               |
+| Maintainer effort      | Two test configurations to keep healthy; this is the real cost, and it is continuous                                                                                                                                                     |
 
 A PostgreSQL service container in GitHub Actions needs no managed database
 subscription, so the money cost is genuinely zero at FORGE's scale. The
@@ -171,12 +172,12 @@ hosted path is deferred, not retrofitted.
 
 ## Alternatives considered
 
-| Alternative | Why not chosen |
-| --- | --- |
-| **SQLite for both deployments** | Fails the hosted multi-tenant requirements above. Would also force per-tenant files or a shared file with contention. |
-| **PostgreSQL for both** | Imposes a service, credentials and migrations on a local single-user install; worse privacy story and worse onboarding. |
-| **An abstraction framework (for example an ORM-agnostic unit-of-work layer)** | More machinery than the problem warrants; the seam is repositories, nothing more. |
-| **Rearchitect for hosted only** | Contradicts ADR-0014 and loses self-hosting. |
+| Alternative                                                                   | Why not chosen                                                                                                          |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **SQLite for both deployments**                                               | Fails the hosted multi-tenant requirements above. Would also force per-tenant files or a shared file with contention.   |
+| **PostgreSQL for both**                                                       | Imposes a service, credentials and migrations on a local single-user install; worse privacy story and worse onboarding. |
+| **An abstraction framework (for example an ORM-agnostic unit-of-work layer)** | More machinery than the problem warrants; the seam is repositories, nothing more.                                       |
+| **Rearchitect for hosted only**                                               | Contradicts ADR-0014 and loses self-hosting.                                                                            |
 
 ## Revisit when
 

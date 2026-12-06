@@ -1,11 +1,29 @@
-# packages/config — planned shared configuration
+# packages/config — shared configuration
 
-**Status: not implemented.** This directory reserves the place for
-configuration shared across FORGE applications and packages. No tooling has
-been selected and no configuration exists yet.
+Shared configuration for every FORGE application and package, so build,
+linting, formatting and type-checking conventions are defined once.
 
-When built, this package will be the single source for shared settings and
-conventions (for example build, lint, or formatting configuration), so the
-applications in `apps/` do not drift apart. Secrets and local environment
-values must never be committed here; see `.gitignore` and
+## Contents
+
+| Path                     | Purpose                                       |
+| ------------------------ | --------------------------------------------- |
+| `typescript/base.json`   | Strict base `tsconfig` shared by all packages |
+| `typescript/nextjs.json` | Next.js application preset                    |
+| `typescript/node.json`   | Node service preset                           |
+
+## Usage
+
+Extend a preset from a workspace package:
+
+```json
+{
+  "extends": "@forge/config/typescript/nextjs.json"
+}
+```
+
+Formatting is configured once at the repository root (`.prettierrc.json`);
+linting is configured in `packages/config` when the linter lands in a later
+increment.
+
+Secrets never belong here. See the repository `.gitignore` and
 [CONTRIBUTING.md](../../CONTRIBUTING.md).

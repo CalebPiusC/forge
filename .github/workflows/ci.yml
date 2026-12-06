@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A single job: the repository is a small monorepo, and splitting by package
+# would multiply install time for no diagnostic benefit.
+jobs:
+  validate:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # node:sqlite is stable from 22.5; see the engines field.
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Format
+        run: pnpm run format:check
+
+      - name: Decision index is current
+        run: node scripts/generate-decisions.mjs --check
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Build
+        run: pnpm run build
+
+      # Includes the integration suite, which spawns the compiled API and speaks
+      # raw HTTP to it: several security defects were only visible below the
+      # framework (duplicate headers, request-line authority, the bound address).
+      - name: Test
+        run: pnpm run test
+
+      # The site is deployed separately, so its export must be verifiable here.
+      - name: Build marketing site
+        run: pnpm run build:site
+
+      - name: Site export is static
+        run: |
+          test -f apps/site/out/index.html
+          test -f apps/site/out/docs/index.html
+          test -f apps/site/out/decisions/index.html
+          if [ -d apps/site/out/api ]; then
+            echo "::error::The marketing site must not expose API routes."
+            exit 1
+          fi
+          echo "Static export verified."

@@ -77,18 +77,26 @@ Per ADR-0009:
 
 - **No accounts in the MVP.** No registration, no passwords, no sessions to
   phish.
-- **A per-install secret** is generated at first run and stored in the data
+> **Amended 2026-12-06 by [ADR-0024](../decisions/0024-local-application-security-controls.md).**
+> The per-install secret and CSRF token described in the first two bullets were
+> withdrawn: FORGE has no browser session for them to protect, and the attacks
+> they target are blocked by `Origin` and `Host` validation. The bullets below
+> are kept to show what was proposed; the implemented controls are in ADR-0024.
+
+- ~~**A per-install secret** is generated at first run and stored in the data
   directory. It signs a session cookie (`HttpOnly`, `SameSite=Strict`,
   `Secure` where HTTPS is available) so that a random web page cannot drive
-  the local API.
-- **A CSRF token** is required on state-changing requests, checked
-  server-side. `SameSite` alone is not relied upon.
-- **The API binds to loopback** (`127.0.0.1`) by default. Binding to another
-  interface is an explicit configuration change accompanied by a startup
-  warning that the installation is now reachable by others without access
-  control.
+  the local API.~~
+- ~~**A CSRF token** is required on state-changing requests, checked
+  server-side. `SameSite` alone is not relied upon.~~
+- **Both servers bind to loopback only** (`127.0.0.1` or `::1`). Binding to
+  another interface is refused at startup rather than warned about, and the
+  address actually assigned is checked after `listen()`. This is enforced, not
+  merely the default; see ADR-0024.
 - **`Origin` and `Host` checks** reject requests from unknown origins,
-  defending against DNS rebinding against a local service.
+  defending against DNS rebinding against a local service. `Origin` is required
+  on every state-changing request; duplicates, `null`, and other localhost
+  ports are refused.
 
 What this does not do: it does not prevent the operator from reading their own
 data, and it does not protect against another process running as the same OS

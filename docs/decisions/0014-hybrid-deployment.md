@@ -1,6 +1,8 @@
 # 0014 — Hybrid deployment: hosted by default, local supported, one codebase
 
-- **Status:** Proposed — supersedes the deployment conclusion of ADR-0010
+- **Status:** **Superseded by [ADR-0021](0021-local-first-product-direction.md)** (2026-12-06). Never approved.
+  Originally proposed, superseding the deployment conclusion of ADR-0010. Kept for the
+  reasoning, not as a description of current direction.
 - **Date:** 2026-12-06
 - **Related:** ADR-0001, ADR-0004, ADR-0009, ADR-0010, ADR-0015, ADR-0016
 - **Founder-approved inputs:** hybrid architecture approved; **hosted browser
@@ -27,16 +29,16 @@ Three models were evaluated against eight criteria.
 
 ## Evaluation
 
-| Criterion | (1) Hosted only | (2) Local only | (3) Hybrid |
-| --- | --- | --- | --- |
-| **Onboarding** | Best — sign in, no install | Worst — install Node, run commands, manage a database file | Best — hosted by default; local for those who want it |
-| **Infrastructure cost** | Highest — always-on servers, per-user storage, AI proxying | Lowest — zero marginal cost | Medium — one small server for hosted; no cost for local users |
-| **Privacy** | Content and keys on FORGE infrastructure; needs trust | Strongest — nothing leaves the machine except the AI call | Both — user chooses |
-| **Persistence & recovery** | Central, standard backups | File plus export; user is their own operator | Hosted gets managed backup; local keeps export guarantee |
-| **API-key handling** | Server-side proxy; user keys must be stored encrypted or never stored | Server-side env or session memory | Hosted: encrypted per-user keys or bring-your-own-session; local: env/session |
-| **Multi-user implications** | Requires accounts, tenancy, isolation from day one | None | Hosted requires accounts; local does not |
-| **Maintenance burden** | One deploy target, one runtime | One deploy target, many environments to support | **Two deployment targets to test and support** |
-| **Scalability** | Naturally scalable | Not a scaling story | Each target scales on its own terms |
+| Criterion                   | (1) Hosted only                                                       | (2) Local only                                             | (3) Hybrid                                                                    |
+| --------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| **Onboarding**              | Best — sign in, no install                                            | Worst — install Node, run commands, manage a database file | Best — hosted by default; local for those who want it                         |
+| **Infrastructure cost**     | Highest — always-on servers, per-user storage, AI proxying            | Lowest — zero marginal cost                                | Medium — one small server for hosted; no cost for local users                 |
+| **Privacy**                 | Content and keys on FORGE infrastructure; needs trust                 | Strongest — nothing leaves the machine except the AI call  | Both — user chooses                                                           |
+| **Persistence & recovery**  | Central, standard backups                                             | File plus export; user is their own operator               | Hosted gets managed backup; local keeps export guarantee                      |
+| **API-key handling**        | Server-side proxy; user keys must be stored encrypted or never stored | Server-side env or session memory                          | Hosted: encrypted per-user keys or bring-your-own-session; local: env/session |
+| **Multi-user implications** | Requires accounts, tenancy, isolation from day one                    | None                                                       | Hosted requires accounts; local does not                                      |
+| **Maintenance burden**      | One deploy target, one runtime                                        | One deploy target, many environments to support            | **Two deployment targets to test and support**                                |
+| **Scalability**             | Naturally scalable                                                    | Not a scaling story                                        | Each target scales on its own terms                                           |
 
 **Hosted only** fails the approved "users control retention" and privacy
 posture for self-hosters, and forces account infrastructure before the core
@@ -85,13 +87,13 @@ both modes and are treated as invariants:
 
 ### What does differ
 
-| Concern | Hosted | Local |
-| --- | --- | --- |
-| Database driver | PostgreSQL | SQLite |
-| Identity | Accounts (session or federated) | Installation session (ADR-0009) |
-| Provider keys | Server-side, encrypted per account, or session-only | Environment or session memory |
-| Backup | Managed snapshots | Documented file copy plus export |
-| Network exposure | Public HTTPS | Loopback |
+| Concern          | Hosted                                              | Local                            |
+| ---------------- | --------------------------------------------------- | -------------------------------- |
+| Database driver  | PostgreSQL                                          | SQLite                           |
+| Identity         | Accounts (session or federated)                     | Installation session (ADR-0009)  |
+| Provider keys    | Server-side, encrypted per account, or session-only | Environment or session memory    |
+| Backup           | Managed snapshots                                   | Documented file copy plus export |
+| Network exposure | Public HTTPS                                        | Loopback                         |
 
 ## Consequences
 
@@ -124,12 +126,12 @@ both modes and are treated as invariants:
 
 ## Alternatives considered
 
-| Alternative | Why not chosen |
-| --- | --- |
-| **Hosted only** | Rejected: excludes self-hosters, contradicts user-controlled retention, forces accounts before validation. |
-| **Local only** | Rejected by the founder; also worst onboarding for the target audience. |
-| **Two separate products** (a hosted app and a self-hosted fork) | Guarantees divergence: two domains, two validation pipelines, two sets of bugs. Explicitly the outcome this ADR exists to prevent. |
-| **Hosted now, local "later"** | The local path is the development configuration; deferring it would mean shipping an untested deployment story and then retrofitting portability. |
+| Alternative                                                     | Why not chosen                                                                                                                                    |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Hosted only**                                                 | Rejected: excludes self-hosters, contradicts user-controlled retention, forces accounts before validation.                                        |
+| **Local only**                                                  | Rejected by the founder; also worst onboarding for the target audience.                                                                           |
+| **Two separate products** (a hosted app and a self-hosted fork) | Guarantees divergence: two domains, two validation pipelines, two sets of bugs. Explicitly the outcome this ADR exists to prevent.                |
+| **Hosted now, local "later"**                                   | The local path is the development configuration; deferring it would mean shipping an untested deployment story and then retrofitting portability. |
 
 ## Revisit when
 

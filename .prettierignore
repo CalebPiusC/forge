@@ -1,0 +1,47 @@
+node_modules
+.next
+.turbo
+dist
+*.tsbuildinfo
+pnpm-lock.yaml
+
+# Pre-existing prose, written before the formatter was configured. Reformatting
+# it here would bury the actual change in whitespace churn, so it is a separate
+# task. Remove these lines as each document is next edited.
+docs/product/product-definition.md
+docs/product/product-overview.md
+docs/product/requirements.md
+docs/product/user-journeys.md
+docs/product/vision.md
+docs/product/principles.md
+docs/product/mvp-scope.md
+docs/product/mentor-experience.md
+docs/roadmap.md
+docs/architecture/ai-architecture.md
+docs/architecture/architecture-overview.md
+docs/architecture/data-architecture.md
+docs/architecture/implementation-readiness.md
+docs/architecture/security-architecture.md
+docs/architecture/system-architecture.md
+docs/architecture/technology-stack.md
+docs/design/brand-ui-reference.md
+docs/decisions/0001-modular-monolith.md
+docs/decisions/0002-web-and-api-frameworks.md
+docs/decisions/0003-rest-api-and-validation.md
+docs/decisions/0004-sqlite-system-of-record.md
+docs/decisions/0005-append-only-artefact-versions.md
+docs/decisions/0006-ai-orchestration-boundary.md
+docs/decisions/0007-provider-abstraction.md
+docs/decisions/0008-structured-output-contract.md
+docs/decisions/0009-single-install-identity.md
+docs/decisions/0010-local-installation-architecture.md
+docs/decisions/0011-project-intelligence-model.md
+docs/decisions/0012-portable-export-format.md
+docs/decisions/0013-integration-boundaries.md
+docs/decisions/0017-ai-provider-configuration.md
+docs/decisions/0018-build-scope.md
+docs/decisions/0019-retention-and-deletion.md
+docs/decisions/0020-backup-and-recovery.md
+CONTRIBUTING.md
+.github/ISSUE_TEMPLATE/bug_report.md
+.github/ISSUE_TEMPLATE/feature_request.md
