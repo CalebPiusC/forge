@@ -1,34 +1,10 @@
-# FORGE — foundation .gitignore
-# Stack-neutral for now: the technology stack has not been selected yet.
-# Add framework- or tool-specific entries when the relevant decision is made.
-
-# Dependencies
-node_modules/
-
-# Build and generated output
-dist/
-build/
-out/
-coverage/
-
-# Environment and secrets — never commit real credentials
-.env
-.env.*
-!.env.example
-
-# Logs
-*.log
-logs/
-
-# Caches
-.cache/
+node_modules
+.next
+.turbo
+dist
 *.tsbuildinfo
-.eslintcache
-.stylelintcache
-
-# Operating system and editor files
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-*.local
+.forge-data
+.env
+.env.local
+certificates
+apps/web/next-env.d.ts

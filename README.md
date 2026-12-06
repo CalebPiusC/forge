@@ -32,14 +32,14 @@ engineered product, not just a generated one.
 The capabilities below are **planned**. They describe the intended product;
 they are not implemented yet, and FORGE has no public release at this time.
 
-| Capability | Intended purpose | Status |
-| --- | --- | --- |
-| Discovery | Clarify the problem, goals, and constraints behind an idea | Specified (proposed) — not implemented |
-| Requirements | Turn an idea into clear, testable requirements | Specified (proposed) — not implemented |
-| Architecture | Reason about structure and major technical decisions early | Specified (proposed) — not implemented |
-| Roadmaps | Break a product into an ordered, realistic plan of work | Specified (proposed) — not implemented |
-| Implementation guidance | Support building the software step by step | Specified (proposed) — not implemented |
-| Continuous learning | Help developers learn from the process as they build | Deferred — post-MVP |
+| Capability              | Intended purpose                                           | Status                                 |
+| ----------------------- | ---------------------------------------------------------- | -------------------------------------- |
+| Discovery               | Clarify the problem, goals, and constraints behind an idea | Specified (proposed) — not implemented |
+| Requirements            | Turn an idea into clear, testable requirements             | Specified (proposed) — not implemented |
+| Architecture            | Reason about structure and major technical decisions early | Specified (proposed) — not implemented |
+| Roadmaps                | Break a product into an ordered, realistic plan of work    | Specified (proposed) — not implemented |
+| Implementation guidance | Support building the software step by step                 | Specified (proposed) — not implemented |
+| Continuous learning     | Help developers learn from the process as they build       | Deferred — post-MVP                    |
 
 No feature should be described as available until it is implemented, tested,
 and released.
@@ -64,44 +64,100 @@ project documentation and structure only:
 - contribution and licensing information;
 - the intended top-level layout for future applications and packages.
 
-There is no application code, no database, and no AI functionality yet. No
-release has been published, and there is no demonstration or deployment to
-try. Frontend, backend, data, and AI technology choices have not been made;
-open questions are tracked in the documentation linked below.
+A first runnable increment exists: you can start the application locally,
+create a project from its idea, rename it, and see it listed. There is no AI
+functionality yet, no release has been published, and there is no hosted
+instance to try — FORGE runs on your machine, against a database file you own.
 
 ## Technology status
 
-| Area | Status |
-| --- | --- |
-| Frontend / web application | Not selected — not implemented |
-| Backend / API | Not selected — not implemented |
-| Database | Not selected — not implemented |
-| AI provider or model | Not selected — not integrated |
-| Deployment | Hybrid agreed (hosted default, local supported); hosting not yet built |
+| Area                       | Status                                                                          |
+| -------------------------- | ------------------------------------------------------------------------------- |
+| Frontend / web application | Next.js App Router, React 19 — shell and project list implemented               |
+| Backend / API              | Fastify 5 — health and project CRUD implemented                                 |
+| Database                   | SQLite (WAL) through Node's built-in `node:sqlite`, one local file              |
+| AI provider or model       | Not integrated; provider work is the next milestone                             |
+| Deployment                 | Local only — nothing is deployed yet; see ADR-0022 for the open Vercel decision |
 
-The intended repository layout (see below) reserves places for these pieces,
-but reserving a directory is not a technology decision.
+The technology choices and the reasoning behind them are recorded in the
+[decision records](docs/decisions/README.md), most recently
+[ADR-0022](docs/decisions/0022-workspace-and-first-increment.md).
+
+## Running FORGE locally
+
+Requirements: **Node.js 22.5 or newer** and **pnpm 9 or newer**. Nothing else —
+no database server, no Docker, no API keys.
+
+```bash
+pnpm install
+```
+
+Start the API and the web application:
+
+```bash
+pnpm dev
+```
+
+Then open <http://localhost:3000>. The API runs on `127.0.0.1:3001` and is not
+reachable from other machines, by design.
+
+Your data lives in `apps/api/.forge-data/forge.db`. Back it up by copying that
+file; delete it to start over. It never leaves your machine.
+
+To create a project from the command line instead:
+
+```bash
+curl -X POST http://127.0.0.1:3001/v1/projects \
+  -H 'content-type: application/json' \
+  -d '{"name":"Kitchen planner","seedIdea":"A tool that plans meals from what is already in the fridge."}'
+```
+
+### Other commands
+
+| Command          | What it does                        |
+| ---------------- | ----------------------------------- |
+| `pnpm build`     | Build every package and application |
+| `pnpm test`      | Run the test suites                 |
+| `pnpm typecheck` | Type-check without emitting         |
+| `pnpm format`    | Format with Prettier                |
+
+### Configuration
+
+The API reads these environment variables; every default is suitable for local
+use. See [`apps/api/.env.example`](apps/api/.env.example).
+
+| Variable         | Default                    | Notes                                                |
+| ---------------- | -------------------------- | ---------------------------------------------------- |
+| `HOST`           | `127.0.0.1`                | Must be a loopback address; anything else is refused |
+| `PORT`           | `3001`                     |                                                      |
+| `LOG_LEVEL`      | `info`                     | `debug`, `info`, `warn` or `error`                   |
+| `FORGE_DATA_DIR` | `.forge-data`              | Directory holding the SQLite file                    |
+| `FORGE_API_URL`  | `http://127.0.0.1:3001/v1` | Used by the web application to reach the API         |
+
+No secrets are required. Provider keys, when they arrive, are supplied by the
+person running FORGE and are not committed to the repository.
 
 ## Repository structure
 
 ```text
 forge/
 ├── apps/
-│   ├── web/            # Planned web application (not implemented)
-│   └── api/            # Planned API service (not implemented)
+│   ├── web/            # Next.js application — the browser-facing surface
+│   └── api/            # Fastify API — owns the local SQLite database
 ├── packages/
-│   ├── ui/             # Planned shared user-interface package
-│   ├── config/         # Planned shared configuration package
-│   └── types/          # Planned shared type definitions
+│   ├── ui/             # Design tokens and shared components
+│   ├── config/         # Shared TypeScript configuration
+│   └── types/          # Domain types and Zod schemas
 ├── docs/
 │   ├── product/        # Vision, product overview, principles
 │   ├── architecture/   # Architecture overview and decisions
 │   ├── design/         # Brand and UI design reference
 │   └── decisions/      # Architecture/decision records
 ├── assets/
-│   ├── branding/       # Approved FORGE brand assets (to be added)
-│   └── mascot/         # FORGE mascot assets (to be added)
+│   ├── branding/       # Approved FORGE brand assets
+│   └── mascot/         # FORGE mascot assets
 ├── .github/
+│   ├── workflows/      # Continuous integration
 │   └── ISSUE_TEMPLATE/ # Issue templates
 ├── README.md
 ├── CONTRIBUTING.md

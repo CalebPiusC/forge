@@ -1,0 +1,84 @@
+/*
+ * Base element styles for FORGE.
+ *
+ * Tokens live in @forge/ui/tokens.css. This file only applies them to bare
+ * elements and sets the typographic baseline; component styling belongs in
+ * components.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--forge-surface);
+  color: var(--forge-text);
+  font-family: var(--forge-font-sans);
+  font-size: var(--forge-text-base);
+  line-height: var(--forge-leading-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: var(--forge-weight-semibold);
+  line-height: var(--forge-leading-tight);
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--forge-font-mono);
+  font-size: 0.95em;
+}
+
+/* A single, consistent focus treatment everywhere (NFR-031). */
+:focus-visible {
+  outline: var(--forge-focus-width) solid var(--forge-focus-color);
+  outline-offset: var(--forge-focus-offset);
+  border-radius: var(--forge-radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visually hidden, still available to assistive technology. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

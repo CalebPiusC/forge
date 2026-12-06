@@ -1,0 +1,14 @@
+{
+  "name": "@forge/config",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "exports": {
+    "./typescript/base": "./typescript/base.json",
+    "./typescript/nextjs": "./typescript/nextjs.json",
+    "./typescript/node": "./typescript/node.json"
+  },
+  "files": [
+    "typescript"
+  ]
+}

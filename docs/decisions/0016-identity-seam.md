@@ -1,6 +1,7 @@
 # 0016 — One identity seam, two modes: installation session and accounts
 
-- **Status:** Proposed — extends ADR-0009
+- **Status:** **Superseded by [ADR-0021](0021-local-first-product-direction.md)** (2026-12-06). Never approved.
+  Originally proposed, extending ADR-0009. FORGE now has no accounts.
 - **Date:** 2026-12-06
 - **Related:** ADR-0009, ADR-0014, ADR-0015, [security architecture](../architecture/security-architecture.md)
 
@@ -26,9 +27,9 @@ IdentityProvider
 └── assertCan(actor, action, subject) → void | throws
 ```
 
-| Mode | Implementation | Actor | Tenancy |
-| --- | --- | --- | --- |
-| **Local** | Installation session | The operator | One fixed tenant |
+| Mode       | Implementation                     | Actor              | Tenancy                |
+| ---------- | ---------------------------------- | ------------------ | ---------------------- |
+| **Local**  | Installation session               | The operator       | One fixed tenant       |
 | **Hosted** | Accounts (email/federated sign-in) | Authenticated user | One tenant per account |
 
 Rules:
@@ -72,11 +73,11 @@ Rules:
 
 ## Alternatives considered
 
-| Alternative | Why not chosen |
-| --- | --- |
-| **Accounts everywhere, including local** | Forces local users through a sign-up flow for a tool they run themselves; contradicts ADR-0009 and hurts onboarding. |
-| **No abstraction; add auth into routes when hosted arrives** | Guarantees two authorisation paths and a retrofit across every endpoint. |
-| **Third-party identity platform for both** | Adds an external dependency to a local-first tool that must work offline. |
+| Alternative                                                  | Why not chosen                                                                                                       |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| **Accounts everywhere, including local**                     | Forces local users through a sign-up flow for a tool they run themselves; contradicts ADR-0009 and hurts onboarding. |
+| **No abstraction; add auth into routes when hosted arrives** | Guarantees two authorisation paths and a retrofit across every endpoint.                                             |
+| **Third-party identity platform for both**                   | Adds an external dependency to a local-first tool that must work offline.                                            |
 
 ## Revisit when
 

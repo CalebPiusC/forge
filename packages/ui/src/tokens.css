@@ -1,0 +1,106 @@
+/*
+ * FORGE design tokens.
+ *
+ * Implements the approved Brand & UI Design Reference: a black-and-white
+ * identity with a single electric blue accent, Geist Sans and Geist Mono,
+ * and a 4 px spacing scale.
+ *
+ * Contrast note (NFR-032): #536DFE on white is 4.21:1, which does NOT meet
+ * WCAG AA for normal-size text. The accent is therefore reserved for focus
+ * rings, borders, and interactive text on dark surfaces. Body text uses the
+ * neutral scale.
+ */
+
+:root {
+  /* ---- Colour: monochrome ramp -------------------------------------- */
+  --forge-base-0: #ffffff;
+  --forge-base-950: #000000;
+
+  --forge-neutral-50: #fafafa;
+  --forge-neutral-100: #f4f4f5;
+  --forge-neutral-200: #e4e4e7;
+  --forge-neutral-300: #d4d4d8;
+  --forge-neutral-400: #a1a1aa;
+  --forge-neutral-500: #71717a;
+  --forge-neutral-600: #52525b;
+  --forge-neutral-700: #3f3f46;
+  --forge-neutral-800: #27272a;
+  --forge-neutral-900: #18181b;
+
+  /* ---- Colour: the single accent ------------------------------------ */
+  --forge-accent: #536dfe;
+  --forge-accent-strong: #3d5afe;
+  --forge-accent-subtle: rgba(83, 109, 254, 0.12);
+
+  /* ---- Semantic surface tokens -------------------------------------- */
+  --forge-surface: var(--forge-base-0);
+  --forge-surface-raised: var(--forge-neutral-50);
+  --forge-surface-sunken: var(--forge-neutral-100);
+  --forge-border: var(--forge-neutral-200);
+  --forge-border-strong: var(--forge-neutral-300);
+
+  --forge-text: var(--forge-neutral-900);
+  --forge-text-muted: var(--forge-neutral-600);
+  --forge-text-subtle: var(--forge-neutral-500);
+  --forge-text-inverted: var(--forge-base-0);
+
+  /* ---- Typography --------------------------------------------------- */
+  --forge-font-sans:
+    'Geist Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --forge-font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --forge-text-xs: 0.75rem;
+  --forge-text-sm: 0.875rem;
+  --forge-text-base: 1rem;
+  --forge-text-lg: 1.125rem;
+  --forge-text-xl: 1.25rem;
+  --forge-text-2xl: 1.5rem;
+  --forge-text-3xl: 1.875rem;
+
+  --forge-leading-tight: 1.25;
+  --forge-leading-normal: 1.5;
+  --forge-leading-relaxed: 1.7;
+
+  --forge-weight-normal: 400;
+  --forge-weight-medium: 500;
+  --forge-weight-semibold: 600;
+
+  /* ---- Spacing: 4 px base scale (design reference) ------------------- */
+  --forge-space-1: 0.25rem; /*  4px */
+  --forge-space-2: 0.5rem; /*  8px */
+  --forge-space-3: 0.75rem; /* 12px */
+  --forge-space-4: 1rem; /* 16px */
+  --forge-space-6: 1.5rem; /* 24px */
+  --forge-space-8: 2rem; /* 32px */
+  --forge-space-12: 3rem; /* 48px */
+  --forge-space-16: 4rem; /* 64px */
+  --forge-space-24: 6rem; /* 96px */
+
+  /* ---- Radii: modest and consistent (design reference, open Q6) ------ */
+  --forge-radius-sm: 4px;
+  --forge-radius-md: 6px;
+  --forge-radius-lg: 10px;
+  --forge-radius-full: 9999px;
+
+  /* ---- Focus: mandatory, never removed (NFR-030/031) ----------------- */
+  --forge-focus-width: 2px;
+  --forge-focus-offset: 2px;
+  --forge-focus-color: var(--forge-accent);
+
+  /* ---- Motion: functional only, reduced-motion safe ------------------ */
+  --forge-duration-fast: 120ms;
+  --forge-duration-normal: 180ms;
+  --forge-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- Layout ------------------------------------------------------- */
+  --forge-rail-width: 15rem;
+  --forge-content-max: 72rem;
+  --forge-header-height: 3.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --forge-duration-fast: 0ms;
+    --forge-duration-normal: 0ms;
+  }
+}
