@@ -122,6 +122,11 @@ forge/
 - [Development roadmap](docs/roadmap.md)
 - [Brand & UI design reference](docs/design/brand-ui-reference.md)
 - [Architecture overview](docs/architecture/architecture-overview.md)
+- [System architecture](docs/architecture/system-architecture.md)
+- [Data architecture](docs/architecture/data-architecture.md)
+- [AI architecture](docs/architecture/ai-architecture.md)
+- [Security architecture](docs/architecture/security-architecture.md)
+- [Technology stack recommendation](docs/architecture/technology-stack.md)
 - [Decision records](docs/decisions/README.md)
 - [Contributing guide](CONTRIBUTING.md)
 
