@@ -2,8 +2,8 @@
 
 This is the recommendation the brief asks for — the answer, not the reasoning
 behind the design. The reasoning is in ADR-0025; the options rejected are listed
-there too. One page, so it can be approved or refused without reading six
-documents.
+there too. One page, so it can be approved or refused without reading the
+seven documents behind it.
 
 **Status:** proposed, awaiting approval. Nothing here is implemented.
 
