@@ -1,2 +1,139 @@
-# forge
-An open-source AI-powered software engineering companion.
+# FORGE
+
+> From an idea to an engineered product.
+
+FORGE is an open-source, AI-powered software engineering companion that helps
+developers transform ideas into properly engineered software through discovery,
+requirements, architecture, roadmaps, implementation guidance, and continuous
+learning.
+
+## The problem
+
+Turning an idea into working software is rarely just a coding task. Before a
+single line is written, someone has to understand the problem, clarify what
+should be built, decide how it should be structured, and plan a realistic path
+from first draft to a finished product. Ideas that skip those steps often
+become software that is hard to explain, hard to change, and hard to maintain.
+
+FORGE is intended to support that engineering process — not only the writing
+of code, but the discovery, planning, and learning that surround it.
+
+## Product vision
+
+See [docs/product/vision.md](docs/product/vision.md) for the full vision.
+
+In short: FORGE aims to be a companion that helps a developer take an idea
+through discovery, requirements, architecture, and a roadmap, then guides
+implementation and continuous learning along the way — so the result is an
+engineered product, not just a generated one.
+
+## Core capabilities
+
+The capabilities below are **planned**. They describe the intended product;
+they are not implemented yet, and FORGE has no public release at this time.
+
+| Capability | Intended purpose | Status |
+| --- | --- | --- |
+| Discovery | Clarify the problem, goals, and constraints behind an idea | Planned |
+| Requirements | Turn an idea into clear, testable requirements | Planned |
+| Architecture | Reason about structure and major technical decisions early | Planned |
+| Roadmaps | Break a product into an ordered, realistic plan of work | Planned |
+| Implementation guidance | Support building the software step by step | Planned |
+| Continuous learning | Help developers learn from the process as they build | Planned |
+
+No feature should be described as available until it is implemented, tested,
+and released.
+
+## Intended audience
+
+FORGE is intended for software developers who want help turning ideas into
+properly engineered software. More specific audience segments will be
+confirmed as the product definition matures; see
+[docs/product/product-overview.md](docs/product/product-overview.md).
+
+## Project status
+
+FORGE is in its **foundation stage**. The repository currently contains
+project documentation and structure only:
+
+- product, design, and architecture documentation;
+- a development roadmap covering milestones M0–M6;
+- contribution and licensing information;
+- the intended top-level layout for future applications and packages.
+
+There is no application code, no database, and no AI functionality yet. No
+release has been published, and there is no demonstration or deployment to
+try. Frontend, backend, data, and AI technology choices have not been made;
+open questions are tracked in the documentation linked below.
+
+## Technology status
+
+| Area | Status |
+| --- | --- |
+| Frontend / web application | Not selected — not implemented |
+| Backend / API | Not selected — not implemented |
+| Database | Not selected — not implemented |
+| AI provider or model | Not selected — not integrated |
+| Deployment | Not decided |
+
+The intended repository layout (see below) reserves places for these pieces,
+but reserving a directory is not a technology decision.
+
+## Repository structure
+
+```text
+forge/
+├── apps/
+│   ├── web/            # Planned web application (not implemented)
+│   └── api/            # Planned API service (not implemented)
+├── packages/
+│   ├── ui/             # Planned shared user-interface package
+│   ├── config/         # Planned shared configuration package
+│   └── types/          # Planned shared type definitions
+├── docs/
+│   ├── product/        # Vision, product overview, principles
+│   ├── architecture/   # Architecture overview and decisions
+│   ├── design/         # Brand and UI design reference
+│   └── decisions/      # Architecture/decision records
+├── assets/
+│   ├── branding/       # Approved FORGE brand assets (to be added)
+│   └── mascot/         # FORGE mascot assets (to be added)
+├── .github/
+│   └── ISSUE_TEMPLATE/ # Issue templates
+├── README.md
+├── CONTRIBUTING.md
+├── LICENSE
+└── .gitignore
+```
+
+## Documentation
+
+- [Product vision](docs/product/vision.md)
+- [Product overview](docs/product/product-overview.md)
+- [Product principles](docs/product/principles.md)
+- [Development roadmap](docs/roadmap.md)
+- [Brand & UI design reference](docs/design/brand-ui-reference.md)
+- [Architecture overview](docs/architecture/architecture-overview.md)
+- [Decision records](docs/decisions/README.md)
+- [Contributing guide](CONTRIBUTING.md)
+
+## Approved brand direction
+
+FORGE's approved visual identity is black and white with a single electric
+blue accent (`#536DFE`), set in Geist Sans and Geist Mono. Full guidance —
+spacing, components, navigation, marketing/application distinction, and
+mascot usage — is in
+[docs/design/brand-ui-reference.md](docs/design/brand-ui-reference.md).
+
+## Contributing
+
+Contributions are welcome. Please read the
+[contributing guide](CONTRIBUTING.md) before opening an issue or submitting a
+change — it covers how to get involved, branch and commit conventions, and
+testing expectations.
+
+## License
+
+FORGE is proposed for release under the MIT License; see [LICENSE](LICENSE).
+The copyright holder and year in that file are to be confirmed by the
+repository owner before the license is finalised for a first release.
