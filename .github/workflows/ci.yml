@@ -34,11 +34,14 @@ jobs:
       - name: Typecheck
         run: pnpm run typecheck
 
-      - name: Test
-        run: pnpm run test
-
       - name: Build
         run: pnpm run build
+
+      # Includes the integration suite, which spawns the compiled API and speaks
+      # raw HTTP to it: several security defects were only visible below the
+      # framework (duplicate headers, request-line authority, the bound address).
+      - name: Test
+        run: pnpm run test
 
       # The site is deployed separately, so its export must be verifiable here.
       - name: Build marketing site

@@ -8,6 +8,8 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],
+    testTimeout: 45_000,
+    hookTimeout: 45_000,
     globals: false,
   },
 })

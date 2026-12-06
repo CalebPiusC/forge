@@ -2,6 +2,7 @@ import Fastify, { type FastifyInstance } from 'fastify'
 import type { AppConfig } from './config.js'
 import { AppError, sendError } from './errors.js'
 import { healthRoutes } from './routes/health.js'
+import { registerSecurityPolicy } from './security.js'
 import { projectRoutes } from './routes/projects.js'
 import {
   createProjectRepository,
@@ -96,6 +97,10 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
     const requestId = request.forgeRequestId || String(request.id)
     sendError(reply, 404, 'NOT_FOUND', 'That endpoint does not exist.', requestId)
   })
+
+  // ---- Security policy ---------------------------------------------------
+  // Before routes, so no endpoint can be added without it.
+  registerSecurityPolicy(app, config)
 
   // ---- Routes -----------------------------------------------------------
   await app.register(healthRoutes, { prefix: '/v1' })

@@ -181,10 +181,17 @@ export const DECISIONS: readonly Decision[] = [
     statusDetail: 'Accepted',
     path: 'docs/decisions/0023-marketing-site-separation.md',
   },
+  {
+    id: '0024',
+    title: 'Security controls for the local application',
+    status: 'Accepted',
+    statusDetail: 'Accepted',
+    path: 'docs/decisions/0024-local-application-security-controls.md',
+  },
 ]
 
 export const DECISION_COUNTS = {
-  Accepted: 8,
+  Accepted: 9,
   Proposed: 11,
   Superseded: 4,
 } as const

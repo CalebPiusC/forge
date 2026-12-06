@@ -1,3 +1,6 @@
+import { requireLoopbackAddress, UnsafeBindError } from '@forge/security'
+import { DEFAULT_API_PORT, DEFAULT_WEB_PORT } from '@forge/security'
+
 /**
  * Startup configuration, validated once and refused if invalid.
  *
@@ -11,6 +14,12 @@ export interface AppConfig {
   readonly logLevel: 'debug' | 'info' | 'warn' | 'error'
   /** Where SQLite lives. Unused until persistence lands; validated now. */
   readonly dataDir: string
+  /**
+   * The port the browser-facing application listens on. State-changing
+   * requests to this API are only accepted when their Origin names it, which
+   * is one of the ways the CSRF check stays honest.
+   */
+  readonly webPort: number
 }
 
 export class ConfigurationError extends Error {
@@ -22,12 +31,12 @@ export class ConfigurationError extends Error {
 
 const LOG_LEVELS = ['debug', 'info', 'warn', 'error'] as const
 
-function parsePort(raw: string | undefined, fallback: number): number {
+function parsePort(raw: string | undefined, fallback: number, name: string): number {
   if (raw === undefined || raw === '') return fallback
   const port = Number(raw)
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     throw new ConfigurationError(
-      `PORT must be an integer between 1 and 65535, got "${raw}".`,
+      `${name} must be an integer between 1 and 65535, got "${raw}".`,
     )
   }
   return port
@@ -57,25 +66,31 @@ function parseNodeEnv(raw: string | undefined): AppConfig['nodeEnv'] {
  * FORGE is local-first (ADR-0021): the API is meant to reach one user on one
  * machine. Binding to a public interface is refused outright rather than
  * warned about, because there is no authentication to protect it.
+ *
+ * The rule itself lives in `@forge/security` so the web application cannot
+ * drift from it; this function only maps the policy's error into the
+ * configuration error the rest of the API already understands.
  */
-const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '::1'])
+function parseHost(raw: string | undefined): string {
+  try {
+    return requireLoopbackAddress(raw, 'HOST')
+  } catch (error) {
+    if (error instanceof UnsafeBindError) {
+      throw new ConfigurationError(
+        `${error.message} (ADR-0021, security architecture §3).`,
+      )
+    }
+    throw error
+  }
+}
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
-  const host = env.HOST ?? '127.0.0.1'
-
-  if (!LOOPBACK_HOSTS.has(host)) {
-    throw new ConfigurationError(
-      `HOST must be a loopback address (${[...LOOPBACK_HOSTS].join(', ')}), got "${host}". ` +
-        'FORGE is local-first and has no authentication; exposing the API on a ' +
-        'network interface is not supported (ADR-0021, security architecture §3).',
-    )
-  }
-
   return {
     nodeEnv: parseNodeEnv(env.NODE_ENV),
-    host,
-    port: parsePort(env.PORT, 3001),
+    host: parseHost(env.HOST),
+    port: parsePort(env.PORT, DEFAULT_API_PORT, 'PORT'),
     logLevel: parseLogLevel(env.LOG_LEVEL),
     dataDir: env.FORGE_DATA_DIR ?? '.forge-data',
+    webPort: parsePort(env.FORGE_WEB_PORT, DEFAULT_WEB_PORT, 'FORGE_WEB_PORT'),
   }
 }

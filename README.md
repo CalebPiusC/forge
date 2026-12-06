@@ -98,8 +98,9 @@ Start the API and the web application:
 pnpm dev
 ```
 
-Then open <http://localhost:3000>. The API runs on `127.0.0.1:3001` and is not
-reachable from other machines, by design.
+Then open <http://localhost:3000>. Both processes bind to the loopback
+interface only — `127.0.0.1` — and refuse to start otherwise. See
+[Security](#security) below.
 
 Your data lives in `apps/api/.forge-data/forge.db`. Back it up by copying that
 file; delete it to start over. It never leaves your machine.
@@ -133,6 +134,33 @@ separate application and is not part of the local development loop.
 no server functions. Deploy it to Vercel by pointing a project at `apps/site`
 as the root directory; `vercel.json` handles the rest. See
 [apps/site/README.md](apps/site/README.md).
+
+### Security
+
+FORGE has no accounts or authentication. The only thing keeping your projects
+private is that the application cannot be reached from anywhere else, so that
+is enforced rather than assumed ([ADR-0024](docs/decisions/0024-local-application-security-controls.md)).
+
+- **Loopback only.** Both servers bind `127.0.0.1` and verify the address the
+  operating system actually assigned. Binding anywhere else — including
+  `localhost`, which the system resolver decides — refuses to start.
+- **`Host` is validated** against an explicit allowlist. A request addressed to
+  another hostname is rejected, which is what stops DNS rebinding.
+- **`Origin` is required** on every state-changing request (`POST`, `PATCH`,
+  `DELETE`) and must be this application.
+
+If you call the API directly rather than through the web application, send both
+headers. Requests without an `Origin` are refused on purpose: there are no
+credentials to tell a legitimate script from a malicious page, so an absent
+`Origin` cannot be treated as trusted.
+
+```bash
+curl -X POST http://127.0.0.1:3001/v1/projects \
+  -H 'Host: 127.0.0.1:3001' \
+  -H 'Origin: http://127.0.0.1:3000' \
+  -H 'content-type: application/json' \
+  -d '{"name":"Kitchen planner","seedIdea":"A tool that plans meals from what is already in the fridge."}'
+```
 
 ### Configuration
 

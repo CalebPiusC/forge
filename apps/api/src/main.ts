@@ -1,3 +1,5 @@
+import { assertBoundToLoopback, UnsafeBindError } from '@forge/security'
+import type { AddressInfo } from 'node:net'
 import { buildApp } from './app.js'
 import { loadConfig, ConfigurationError } from './config.js'
 
@@ -29,6 +31,21 @@ async function main(): Promise<void> {
     await app.listen({ host: config.host, port: config.port })
   } catch (error) {
     app.log.error({ err: error }, 'failed to start')
+    process.exit(1)
+  }
+
+  // Second line of defence: check the address the OS actually gave us. If a
+  // runtime ignored the requested host, this stops the process before it can
+  // serve a single request.
+  try {
+    const address = app.server.address() as AddressInfo | string | null
+    if (address === null || typeof address === 'string') {
+      throw new UnsafeBindError('The API did not report a TCP address after listening.')
+    }
+    assertBoundToLoopback(address.address, address.port, 'The API')
+  } catch (error) {
+    app.log.error({ err: error }, 'refusing to serve: bound to a non-loopback address')
+    await app.close()
     process.exit(1)
   }
 }

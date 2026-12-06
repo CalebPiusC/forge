@@ -1,36 +1,23 @@
 import { NextResponse } from 'next/server'
+import { proxyMutation } from '@/lib/api'
 
 /**
  * Proxy for `POST /v1/projects`.
  *
- * The browser posts here, same-origin; this forwards to the local API. See
- * `src/lib/api.ts` for why the API is not exposed to the browser directly.
+ * The browser posts here, same-origin. `middleware.ts` has already rejected any
+ * request whose Host or Origin is not this application, so reaching this
+ * handler means the request came from the local UI — but the API applies its
+ * own checks again rather than trusting that. See `src/lib/api.ts`.
  */
-const API_BASE = process.env.FORGE_API_URL ?? 'http://127.0.0.1:3001/v1'
-
 export async function POST(request: Request): Promise<NextResponse> {
   const body = await request.json().catch(() => null)
 
-  try {
-    const upstream = await fetch(`${API_BASE}/projects`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body),
-      cache: 'no-store',
-    })
+  // A body of `null` is forwarded as-is so the API produces the validation
+  // error, rather than this layer inventing one.
+  const { status, body: payload } = await proxyMutation('/projects', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  })
 
-    const payload = await upstream.json().catch(() => null)
-    return NextResponse.json(payload, { status: upstream.status })
-  } catch {
-    return NextResponse.json(
-      {
-        error: {
-          code: 'INTERNAL',
-          message: 'Could not reach the FORGE API. Is it running on port 3001?',
-          requestId: crypto.randomUUID(),
-        },
-      },
-      { status: 502 },
-    )
-  }
+  return NextResponse.json(payload, { status })
 }
