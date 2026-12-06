@@ -42,6 +42,31 @@ const GROUPS = [
       { title: 'Data architecture', path: 'docs/architecture/data-architecture.md' },
       { title: 'AI architecture', path: 'docs/architecture/ai-architecture.md' },
       {
+        title: 'AI provider architecture',
+        path: 'docs/architecture/ai-provider-architecture.md',
+      },
+      {
+        title: 'Provider interface specification',
+        path: 'docs/architecture/provider-interface-spec.md',
+      },
+      {
+        title: 'Provider capability matrix',
+        path: 'docs/architecture/provider-capability-matrix.md',
+      },
+      {
+        title: 'Provider security assessment',
+        path: 'docs/architecture/provider-security-assessment.md',
+      },
+      { title: 'AI provider audit', path: 'docs/architecture/ai-provider-audit.md' },
+      {
+        title: 'AI provider implementation plan',
+        path: 'docs/architecture/ai-provider-implementation.md',
+      },
+      {
+        title: 'MVP provider recommendation',
+        path: 'docs/architecture/ai-provider-mvp-recommendation.md',
+      },
+      {
         title: 'Security architecture',
         path: 'docs/architecture/security-architecture.md',
       },

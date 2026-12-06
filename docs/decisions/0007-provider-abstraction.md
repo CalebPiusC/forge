@@ -1,8 +1,19 @@
 # 0007 — Model-agnostic provider abstraction with server-side configuration
 
-- **Status:** Proposed
+- **Status:** Proposed (amended by ADR-0026 and ADR-0027)
 - **Date:** 2026-12-06
-- **Related:** ADR-0006, ADR-0008, [AI architecture](../architecture/ai-architecture.md)
+- **Amendment note:** two parts of this record are narrowed by later decisions.
+  Rule 3 ("stored encrypted at rest if persisted at all") is superseded by
+  [ADR-0026](0026-provider-credential-storage.md), which establishes that keys
+  are never persisted at rest because [ADR-0021](0021-local-first-product-direction.md)
+  removed the threat that encryption existed to defend against. The interface
+  sketch is made precise by [ADR-0027](0027-provider-adapter-contract.md):
+  `usage(completion)` is removed in favour of a field on the completion, and
+  `maxContextTokens` moves from the protocol-level capability descriptor to
+  per-model registry metadata, because it is a property of the model. The
+  reasoning below is unchanged and still binding; read the interface sketch as
+  refined by ADR-0027.
+- **Related:** ADR-0006, ADR-0008, ADR-0025, ADR-0026, ADR-0027, [AI architecture](../architecture/ai-architecture.md)
 - **Product requirements:** FR-080, FR-081, NFR-022, NFR-060 to NFR-062
 
 ## Context

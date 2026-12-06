@@ -64,7 +64,7 @@ export const DECISIONS: readonly Decision[] = [
     id: '0007',
     title: 'Model-agnostic provider abstraction with server-side configuration',
     status: 'Proposed',
-    statusDetail: 'Proposed',
+    statusDetail: 'Proposed (amended by ADR-0026 and ADR-0027)',
     path: 'docs/decisions/0007-provider-abstraction.md',
   },
   {
@@ -134,9 +134,9 @@ export const DECISIONS: readonly Decision[] = [
   },
   {
     id: '0017',
-    title: 'Per-user AI provider configuration with BYOK',
+    title: 'Per-user AI provider configuration (narrowed to a single local user)',
     status: 'Proposed',
-    statusDetail: 'Proposed — extends ADR-0007',
+    statusDetail: 'Proposed — storage model superseded by ADR-0026',
     path: 'docs/decisions/0017-ai-provider-configuration.md',
   },
   {
@@ -188,10 +188,38 @@ export const DECISIONS: readonly Decision[] = [
     statusDetail: 'Accepted',
     path: 'docs/decisions/0024-local-application-security-controls.md',
   },
+  {
+    id: '0025',
+    title: 'Provider scope: Ollama and OpenAI first, two more behind configuration',
+    status: 'Proposed',
+    statusDetail: 'Proposed',
+    path: 'docs/decisions/0025-provider-scope.md',
+  },
+  {
+    id: '0026',
+    title: 'Provider credentials: two modes, no at-rest persistence',
+    status: 'Proposed',
+    statusDetail: 'Proposed',
+    path: 'docs/decisions/0026-provider-credential-storage.md',
+  },
+  {
+    id: '0027',
+    title: 'The provider adapter contract',
+    status: 'Proposed',
+    statusDetail: 'Proposed',
+    path: 'docs/decisions/0027-provider-adapter-contract.md',
+  },
+  {
+    id: '0028',
+    title: 'What the developer sees when a provider is absent, unconfigured or failing',
+    status: 'Proposed',
+    statusDetail: 'Proposed',
+    path: 'docs/decisions/0028-absent-and-failing-provider-behaviour.md',
+  },
 ]
 
 export const DECISION_COUNTS = {
   Accepted: 9,
-  Proposed: 11,
+  Proposed: 15,
   Superseded: 4,
 } as const

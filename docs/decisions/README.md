@@ -63,7 +63,7 @@ The earlier wording _Confirmed_ is synonymous with **Accepted**.
 | BUILD experience       | Guidance and feedback on code the developer shares                                       | [ADR-0018](0018-build-scope.md)                                                                                 |
 | Repository integration | Deferred beyond MVP                                                                      | [ADR-0018](0018-build-scope.md)                                                                                 |
 | Export                 | Markdown + JSON sidecar                                                                  | [ADR-0012](0012-portable-export-format.md)                                                                      |
-| AI providers           | Multiple, configurable by the user                                                       | [ADR-0017](0017-ai-provider-configuration.md)                                                                   |
+| AI providers           | Multiple, configurable by the user; local models available without an account            | [ADR-0017](0017-ai-provider-configuration.md), [ADR-0025](0025-provider-scope.md)                               |
 | Project retention      | Users control deletion and retention; **recovery period not approved** (open as D8a)     | [ADR-0019](0019-retention-and-deletion.md)                                                                      |
 | Local persistence      | SQLite with reliable export and recovery                                                 | [ADR-0004](0004-sqlite-system-of-record.md)                                                                     |
 | Deployment model       | **Local-first** desktop-style use; the public web application is a static marketing site | [ADR-0021](0021-local-first-product-direction.md), implemented by [ADR-0023](0023-marketing-site-separation.md) |
@@ -74,39 +74,37 @@ The earlier wording _Confirmed_ is synonymous with **Accepted**.
 
 ### Accepted
 
-| #                                      | Title                                    | Status   | Note                                               |
-| -------------------------------------- | ---------------------------------------- | -------- | -------------------------------------------------- |
-| [0012](0012-portable-export-format.md) | Markdown export with JSON sidecar        | Accepted | Founder-approved format                            |
-| [0013](0013-integration-boundaries.md) | Integration boundaries, unbuilt          | Accepted | Technical; repository integration founder-deferred |
-| [0018](0018-build-scope.md)            | BUILD guides and reviews, never executes | Accepted | Founder-approved scope                             |
-
-### Accepted for a scoped deployment
-
-| #                                       | Title                        | Status           | Note                                 |
-| --------------------------------------- | ---------------------------- | ---------------- | ------------------------------------ |
-| [0004](0004-sqlite-system-of-record.md) | SQLite as system of record   | Accepted (local) | Hosted uses PostgreSQL, see ADR-0015 |
-| [0009](0009-single-install-identity.md) | Installation-scoped identity | Accepted (local) | Hosted accounts, see ADR-0016        |
+| #                                                   | Title                                            | Status   | Note                                    |
+| --------------------------------------------------- | ------------------------------------------------ | -------- | --------------------------------------- |
+| [0004](0004-sqlite-system-of-record.md)             | SQLite as the system of record                   | Accepted | Hosted-database scoping lifted by 0021  |
+| [0009](0009-single-install-identity.md)             | Installation-scoped identity                     | Accepted | The only identity model under ADR-0021  |
+| [0012](0012-portable-export-format.md)              | Markdown export with JSON sidecar                | Accepted | Founder-approved format                 |
+| [0013](0013-integration-boundaries.md)              | Integration boundaries, unbuilt                  | Accepted | Repository integration founder-deferred |
+| [0018](0018-build-scope.md)                         | BUILD guides and reviews, never executes         | Accepted | Founder-approved scope                  |
+| [0021](0021-local-first-product-direction.md)       | Local-first product direction and scope          | Accepted | Founder decision; supersedes 0014–0016  |
+| [0022](0022-workspace-and-first-increment.md)       | Workspace structure and first runnable increment | Accepted | Implements M1.2                         |
+| [0023](0023-marketing-site-separation.md)           | A separate statically exported marketing site    | Accepted | Implements the public web presence      |
+| [0024](0024-local-application-security-controls.md) | Security controls for the local application      | Accepted | Implements security architecture        |
 
 ### Proposed
 
-| #                                             | Title                                                 | Scope                                      |
-| --------------------------------------------- | ----------------------------------------------------- | ------------------------------------------ |
-| [0001](0001-modular-monolith.md)              | Modular monolith with a dedicated API                 | Application architecture                   |
-| [0002](0002-web-and-api-frameworks.md)        | Next.js, Fastify, TypeScript end to end               | Stack                                      |
-| [0003](0003-rest-api-and-validation.md)       | REST `/v1` with server-side validation                | API                                        |
-| [0005](0005-append-only-artefact-versions.md) | Append-only versions with approval events             | Data integrity                             |
-| [0006](0006-ai-orchestration-boundary.md)     | AI orchestration isolated from deterministic logic    | AI safety                                  |
-| [0007](0007-provider-abstraction.md)          | Model-agnostic provider abstraction                   | AI                                         |
-| [0008](0008-structured-output-contract.md)    | Schema-validated, citation-checked output             | AI safety                                  |
-| [0011](0011-project-intelligence-model.md)    | Relational project intelligence, no graph or vectors  | Data model                                 |
-| [0014](0014-hybrid-deployment.md)             | Hybrid deployment: hosted default, local supported    | Deployment                                 |
-| [0015](0015-dual-dialect-persistence.md)      | SQLite local, PostgreSQL hosted, one repository layer | Persistence                                |
-| [0016](0016-identity-seam.md)                 | One identity seam, two modes                          | Security                                   |
-| [0017](0017-ai-provider-configuration.md)     | Per-user provider configuration with BYOK             | AI                                         |
-| [0019](0019-retention-and-deletion.md)        | User-controlled retention with explicit deletion      | Data governance                            |
-| [0021](0021-local-first-product-direction.md) | Local-first product direction and scope               | Product, persistence, deployment, security |
-| [0023](0023-marketing-site-separation.md)     | Separate static marketing site                        | Deployment, structure                      |
-| [0020](0020-backup-and-recovery.md)           | Backup and recovery distinct from export              | Data governance                            |
+| #                                                     | Title                                                | Scope                                 |
+| ----------------------------------------------------- | ---------------------------------------------------- | ------------------------------------- |
+| [0001](0001-modular-monolith.md)                      | Modular monolith with a dedicated API                | Application architecture              |
+| [0002](0002-web-and-api-frameworks.md)                | Next.js, Fastify, TypeScript end to end              | Stack                                 |
+| [0003](0003-rest-api-and-validation.md)               | REST `/v1` with server-side validation               | API                                   |
+| [0005](0005-append-only-artefact-versions.md)         | Append-only versions with approval events            | Data integrity                        |
+| [0006](0006-ai-orchestration-boundary.md)             | AI orchestration isolated from deterministic logic   | AI safety                             |
+| [0007](0007-provider-abstraction.md)                  | Model-agnostic provider abstraction                  | AI                                    |
+| [0008](0008-structured-output-contract.md)            | Schema-validated, citation-checked output            | AI safety                             |
+| [0011](0011-project-intelligence-model.md)            | Relational project intelligence, no graph or vectors | Data model                            |
+| [0017](0017-ai-provider-configuration.md)             | AI provider configuration with BYOK                  | AI (storage table superseded by 0026) |
+| [0019](0019-retention-and-deletion.md)                | User-controlled retention with explicit deletion     | Data governance                       |
+| [0020](0020-backup-and-recovery.md)                   | Backup and recovery distinct from export             | Data governance                       |
+| [0025](0025-provider-scope.md)                        | Provider scope: Ollama and OpenAI first              | AI                                    |
+| [0026](0026-provider-credential-storage.md)           | Provider credentials: two modes, no at-rest storage  | AI, security                          |
+| [0027](0027-provider-adapter-contract.md)             | The provider adapter contract                        | AI                                    |
+| [0028](0028-absent-and-failing-provider-behaviour.md) | Absent and failing provider behaviour                | AI, product                           |
 
 ### Superseded
 
@@ -131,6 +129,8 @@ The earlier wording _Confirmed_ is synonymous with **Accepted**.
 | Hosted key persistence default (DEP-4)                        | [deployment](../architecture/deployment-architecture.md#8-open-deployment-decisions)                                       |
 | Hosting platform (DEP-2) — cost evidence, recommendation only | [deployment §7](../architecture/deployment-architecture.md#7-hosting-cost-and-operational-analysis)                        |
 | Free-tier limits (DEP-5)                                      | [deployment](../architecture/deployment-architecture.md#8-open-deployment-decisions)                                       |
-| Default AI provider                                           | [ai-architecture](../architecture/ai-architecture.md#12-open-ai-decisions)                                                 |
+| Default AI provider                                           | **No default** — answered by [ADR-0028](0028-absent-and-failing-provider-behaviour.md)                                     |
+| Wire-contract strategy (Zod 3 vs 4)                           | [provider interface spec §5](../architecture/provider-interface-spec.md#5-schema-dialect-projection)                       |
+| Where `modelMeta` is stored without a migration               | [ai-provider-architecture §13](../architecture/ai-provider-architecture.md#13-open-questions)                              |
 | Workspace tooling record                                      | [implementation readiness](../architecture/implementation-readiness.md)                                                    |
 | MIT licence copyright line                                    | [LICENSE](../../LICENSE)                                                                                                   |
