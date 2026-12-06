@@ -45,7 +45,7 @@ abandoned.
 | **Lost access to a local installation** | The export bundle held by the user is the recovery path; the database file is the fallback if it was backed up. This is why export must exist before a user needs it. |
 | **Hosted account** | Sign in from any browser; data lives server-side. Account recovery is an authentication concern (ADR-0016). |
 | **Hosted data loss** | Managed database backups with a stated point-in-time recovery window (ADR-0019 retention table). |
-| **Deleted a project by mistake** | 30-day recovery window (ADR-0019). |
+| **Deleted a project by mistake** | Depends on the recovery period chosen in **D8a** (ADR-0019). If no period is chosen, deletion is permanent and the confirmation must say so. |
 
 ### Rules for implementation
 

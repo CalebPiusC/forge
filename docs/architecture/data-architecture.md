@@ -214,9 +214,26 @@ Rules that keep this one design rather than two:
 
 1. Repositories are the only code that knows a dialect exists.
 2. The schema is defined once; migrations are generated per dialect.
-3. A repository contract test suite runs against both in CI.
+3. **A repository contract test suite runs against both dialects in CI** —
+   SQLite from the first pull request, PostgreSQL from early M2 once the core
+   schema exists (ADR-0015). A failing dialect blocks merging.
 4. Dialect-specific SQL exists only in migrations and documented exceptions.
 5. No feature is available in one dialect only.
+
+### 5.6 What the contract suite covers
+
+| Assertion | Why it prevents divergence |
+| --- | --- |
+| Migrations apply from empty on both | Schema drift is caught at PR time |
+| Identical results for identical fixtures | Query semantics, ordering and null handling match |
+| Approval produces identical events and derived state | The trust model is dialect-independent |
+| Staleness resolves identically | Citation logic does not depend on the engine |
+| Traceability queries return the same rows | The product's core value is portable |
+| Optimistic `revision` rejects stale writes on both | Concurrency behaviour is honest in both deployments |
+| Export reads an identical record | Portability survives the database choice |
+
+The suite lives with the repositories, is parametrised by dialect, and is not
+duplicated per backend — one suite, two runs.
 
 ## 6. Persistence, save and recovery
 

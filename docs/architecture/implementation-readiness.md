@@ -13,6 +13,7 @@ directory.
 | Status | Count | Meaning |
 | --- | --- | --- |
 | Founder-approved product decisions | 10 | Binding; do not reopen without cause |
+| Approved this revision | 3 | Hybrid deployment, hosted-primary experience, dual-dialect direction |
 | Accepted ADRs | 3 | ADR-0012 (export), ADR-0013 (integration boundaries), ADR-0018 (BUILD scope) |
 | Accepted for a scoped deployment | 2 | ADR-0004 (SQLite local), ADR-0009 (identity local) |
 | Proposed, awaiting approval | 15 | Architecture is implementable; approval gates naming, not design |
@@ -30,8 +31,10 @@ Binding for all implementation work.
 | Repository integration | Deferred beyond MVP |
 | Export | Markdown + JSON sidecar |
 | AI providers | Multiple, configurable by the user |
-| Project retention | Users control deletion and retention |
+| Project retention | Users control deletion and retention (recovery period open: D8a) |
 | Local persistence | SQLite, with reliable export and recovery |
+| Deployment model | Hybrid: hosted browser access is the **primary** experience, local must also be supported |
+| Database directions | SQLite locally, PostgreSQL for hosted, both in contract testing |
 | Product accessibility | Hosted browser access is a product goal |
 | Approval authority | Developers retain authority over consequential decisions |
 
@@ -76,8 +79,14 @@ accepted technical records. No item here depends on an open question.
   traceability entities.
 - **Repository interfaces** for each aggregate, with SQLite and PostgreSQL
   implementations.
-- Migration generation per dialect and a **repository contract test suite run
-  against both**.
+- Migration generation per dialect and a **repository contract test suite**,
+  written once and parametrised by dialect.
+- The suite runs against **SQLite from the first pull request**; **PostgreSQL
+  joins the CI matrix early in M2**, once the core schema exists, per ADR-0015.
+  A failure in either dialect blocks merging.
+- PostgreSQL in CI uses a service container and costs **$0 in Actions minutes**
+  on a public repository; the cost is ~2–4 minutes of wall-clock time and
+  ongoing maintenance.
 - WAL configuration, foreign keys and busy timeout for SQLite.
 - Optimistic `revision` checks with conflict responses.
 
@@ -88,7 +97,10 @@ This is the highest-value M2 work: the seam is cheap now and expensive later.
 - Append-only artefact versions; approval as an event, never a flag.
 - Staleness computation from citations.
 - Named transition endpoints for approval and stage advance.
-- Project soft delete with a 30-day recovery window.
+- Project deletion and permanent removal, implemented behind **one
+  configurable retention value**. The recovery period itself is an open founder
+  decision (D8a) and must not be hardcoded, stated in UI copy, or assumed in a
+  purge job.
 
 ### 3.6 Export and import
 
@@ -118,7 +130,7 @@ This is the highest-value M2 work: the seam is cheap now and expensive later.
 | --- | --- |
 | Accounts, sign-in, password reset | Blocked on DEP-1 sequencing; needs its own milestone |
 | Hosted infrastructure | Blocked on DEP-2; the seam is built, not the deployment |
-| PostgreSQL in CI | Enters when hosting is scheduled; the interface and schema are portable from day one |
+| ~~PostgreSQL in CI~~ | **No longer excluded** — enters early M2 once the core schema exists (ADR-0015). Only *hosted deployment* waits for DEP-1 |
 | Repository or issue integration | Founder-deferred beyond MVP (ADR-0018, ADR-0013) |
 | Code execution sandbox | Prohibited by BUILD scope (ADR-0018) |
 | Vector or graph storage | No measured failure; ADR-0011 |
@@ -130,8 +142,8 @@ This is the highest-value M2 work: the seam is cheap now and expensive later.
 
 | Decision | Blocks | Workaround if deferred |
 | --- | --- | --- |
-| **DEP-1** hosted in MVP or after | Milestone planning only | Build seams; ship local; hosting follows |
-| **DEP-2** hosting platform | Deployment config | None needed until hosting starts |
+| **DEP-1** hosted in MVP or the milestone after | Milestone planning only | Build seams; hosting follows either way — both are affordable (≈$0–2/mo at launch) |
+| **DEP-2** hosting platform | Deployment config | Cost evidence in [deployment §7](deployment-architecture.md#7-hosting-cost-and-operational-analysis); Fly + Neon recommended |
 | **DEP-3** hosted auth mechanism | Accounts milestone | None needed until accounts |
 | **DEP-4** hosted key persistence | Hosted key encryption | Session-only keys work in both modes |
 | **DEP-5** free-tier limits | Hosted policy | Launch unlimited; add limits on evidence |
@@ -167,7 +179,8 @@ M2 is complete when a developer can, in the local deployment:
       cannot be bypassed.
 - [ ] See version history and restore a previous draft.
 - [ ] Export a project and re-import it with identifiers intact.
-- [ ] Delete a project and recover it within the window.
+- [ ] Delete a project; the behaviour shown matches whatever retention policy
+      D8a settles, driven by configuration rather than a hardcoded period.
 - [ ] Run the full suite locally with one command; CI runs lint, type-check,
       tests and build, and runs the repository contract suite against SQLite.
 - [ ] Complete a keyboard-only pass of the primary journey.
@@ -182,4 +195,6 @@ M2 is complete when a developer can, in the local deployment:
 | Identity seam deferred, then expensive | Interface and tenant predicate land in M2 even though only local is implemented |
 | Scope creep from hosting | Hosting is a separate milestone with its own entry criteria |
 | Schema churn after migrations exist | Settle the artefact and traceability schema before the first migration ships |
+| Dialect divergence discovered late | PostgreSQL joins CI early in M2, not when hosting ships (ADR-0015) |
+| Retention period chosen implicitly | One configurable value; no constant, copy or purge job assumes a period (ADR-0019) |
 | AI pipeline built before validation exists | Build validation and the fake adapter first; real provider in M3 |

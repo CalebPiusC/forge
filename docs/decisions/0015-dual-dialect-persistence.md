@@ -48,7 +48,9 @@ installation; PostgreSQL for hosted deployment.
    in the domain. If a deployment is misconfigured, startup fails loudly.
 5. **Both dialects run in CI** from the point PostgreSQL support is
    introduced: the migration suite and the repository contract test suite
-   execute against SQLite and PostgreSQL on every pull request.
+   execute against SQLite and PostgreSQL on every pull request. The earliest
+   practical point is specified in §"When PostgreSQL enters CI" below — it is
+   earlier than "when hosting ships", and later than the first commit.
 6. **Local remains SQLite permanently** — it is the correct answer for that
    deployment, not a temporary substitute.
 
@@ -86,6 +88,69 @@ unnecessary abstraction for a two-backend problem.
 - Some PostgreSQL capabilities (advanced indexes, partial indexes, JSONB
   operators) will be tempting and are not available locally. Accepted:
   SQLite is the constraint that keeps the schema honest.
+
+## When PostgreSQL enters CI
+
+The contract suite is written once, in M2, and runs against SQLite from the
+first pull request. PostgreSQL joins the matrix in **early M2 — in the same
+milestone that introduces the repository layer, once the schema covers the
+core artefacts**, not when hosting ships.
+
+Why not immediately at M2's first commit: there is nothing to preserve before
+a schema exists, and a two-dialect job on an empty repository only slows the
+feedback loop. Why not later than M2: every query written against one dialect
+is a query that has not been proven portable, and discovering incompatibilities
+after dozens of repositories exist is the expensive version of this problem.
+
+### Trigger
+
+PostgreSQL enters CI when **all three** are true:
+
+1. the repository interfaces and their SQLite implementations exist;
+2. the schema covers project, artefact, artefact version, approval and
+   relation tables;
+3. the contract suite is green against SQLite.
+
+At that point the PostgreSQL job is added to the same workflow, and **a failure
+in either dialect blocks merging** — a dialect that is allowed to fail is a
+dialect nobody maintains.
+
+### Additional complexity
+
+| Concern | Detail |
+| --- | --- |
+| CI service | A PostgreSQL service container (`postgres:16`) alongside a SQLite job; no extra runner required |
+| Migration parity | The generated migration sets must both apply cleanly from empty and from a populated database |
+| Test isolation | Each PostgreSQL test needs its own schema or transactional rollback; SQLite can use a temporary file |
+| Faster local iteration | Contributors without Docker still run SQLite only; PostgreSQL is CI-authoritative, with a documented one-command local option |
+| Divergent SQL | Ordinary SQL is fine; anything dialect-specific must be isolated, commented and covered by a test in both dialects |
+| Timeouts and flakiness | Service container startup adds ~10–20 s per job; health check before tests, not a fixed sleep |
+
+### Additional cost
+
+| Item | Cost |
+| --- | --- |
+| GitHub Actions minutes | Public repositories run standard runners **free and unmetered**, so this is **$0** for FORGE while it stays public. A private mirror would draw on the $12/month included compute (~2,000 Linux minutes at $0.006/min, checked Dec 2026) |
+| Wall-clock CI time | Roughly **2–4 minutes** added per pull request for the PostgreSQL job, run in parallel with the SQLite job |
+| Maintainer effort | Two test configurations to keep healthy; this is the real cost, and it is continuous |
+
+A PostgreSQL service container in GitHub Actions needs no managed database
+subscription, so the money cost is genuinely zero at FORGE's scale. The
+investment is discipline, not budget.
+
+### What the contract suite must assert
+
+The same suite, unmodified, against both dialects:
+
+1. Schema and migrations apply from empty.
+2. Every repository method returns identical results for identical fixtures.
+3. Approving a version produces an identical event and identical derived state.
+4. Staleness computation produces the same answer for the same citation graph.
+5. Traceability queries (dependants, uncovered requirements) return the same
+   rows.
+6. Concurrent-write conflict behaviour matches: optimistic `revision` rejects
+   the stale write.
+7. Export reads the same record from either backend.
 
 ## Open question
 

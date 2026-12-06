@@ -64,9 +64,10 @@ The earlier wording *Confirmed* is synonymous with **Accepted**.
 | Repository integration | Deferred beyond MVP | [ADR-0018](0018-build-scope.md) |
 | Export | Markdown + JSON sidecar | [ADR-0012](0012-portable-export-format.md) |
 | AI providers | Multiple, configurable by the user | [ADR-0017](0017-ai-provider-configuration.md) |
-| Project retention | Users control deletion and retention | [ADR-0019](0019-retention-and-deletion.md) |
+| Project retention | Users control deletion and retention; **recovery period not approved** (open as D8a) | [ADR-0019](0019-retention-and-deletion.md) |
 | Local persistence | SQLite with reliable export and recovery | [ADR-0004](0004-sqlite-system-of-record.md) |
-| Product accessibility | Hosted browser access is a product goal | [ADR-0014](0014-hybrid-deployment.md) |
+| Deployment model | Hybrid, with **hosted browser access as the primary experience** and local deployment also supported | [ADR-0014](0014-hybrid-deployment.md) |
+| Database directions | SQLite for local, PostgreSQL for hosted, **both exercised in contract testing** | [ADR-0015](0015-dual-dialect-persistence.md) |
 | Approval authority | Developers retain authority over consequential decisions | [ADR-0005](0005-append-only-artefact-versions.md), [ADR-0006](0006-ai-orchestration-boundary.md) |
 
 ## Architecture decision records
@@ -118,10 +119,12 @@ The earlier wording *Confirmed* is synonymous with **Accepted**.
 | Release sequencing: after M3 or after M5 (D3) | [requirements §11.2](../product/requirements.md#112-decisions-still-open) |
 | Teaching model depth (D6) | [requirements §11.2](../product/requirements.md#112-decisions-still-open) |
 | Naming of the final stage (D10) | [requirements §11.2](../product/requirements.md#112-decisions-still-open) |
-| Hosted in MVP or immediately after (DEP-1) | [deployment](../architecture/deployment-architecture.md#8-open-deployment-decisions) |
+| Deletion recovery period, if any (D8a) | [ADR-0019](0019-retention-and-deletion.md), [requirements](../product/requirements.md#d8a--deletion-recovery-period--open) |
+| Hosted in MVP or immediately after (DEP-1) | [deployment §7.6](../architecture/deployment-architecture.md#76-sequencing-options) |
 | Hosting platform (DEP-2) | [deployment](../architecture/deployment-architecture.md#8-open-deployment-decisions) |
 | Hosted authentication mechanism (DEP-3) | [deployment](../architecture/deployment-architecture.md#8-open-deployment-decisions) |
 | Hosted key persistence default (DEP-4) | [deployment](../architecture/deployment-architecture.md#8-open-deployment-decisions) |
+| Hosting platform (DEP-2) — cost evidence, recommendation only | [deployment §7](../architecture/deployment-architecture.md#7-hosting-cost-and-operational-analysis) |
 | Free-tier limits (DEP-5) | [deployment](../architecture/deployment-architecture.md#8-open-deployment-decisions) |
 | Default AI provider | [ai-architecture](../architecture/ai-architecture.md#12-open-ai-decisions) |
 | Workspace tooling record | [implementation readiness](../architecture/implementation-readiness.md) |

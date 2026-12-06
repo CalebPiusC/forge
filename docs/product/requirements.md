@@ -184,6 +184,8 @@ requirements:
 | NFR-072 | Export produces a complete bundle from either deployment, and import restores it into either deployment. |
 | NFR-073 | Provider credentials are never returned to the browser after submission, in any deployment. |
 | NFR-074 | A failed model call leaves the project in a consistent state in both deployments, not only locally. |
+| NFR-075 | Repository behaviour is verified against both SQLite and PostgreSQL by one contract suite; a failure in either dialect blocks merging. |
+| NFR-076 | The project deletion recovery period is read from configuration; no code path, message or scheduled job assumes a fixed period. |
 
 ### 3.7 Maintainability and openness
 
@@ -362,12 +364,14 @@ reopened without a stated reason.
 | AI providers | Multiple, user-configurable | new |
 | Project retention | Users control deletion and retention | D8 |
 | Local persistence | SQLite with reliable export and recovery | D2 |
-| Product accessibility | Hosted browser access is a product goal | D2 |
+| Deployment model | Hybrid; **hosted browser access is the primary experience**, local deployment also supported | D2 |
+| Database directions | SQLite locally, PostgreSQL for hosted, both in contract testing | new |
 | Approval authority | Developers retain authority over consequential decisions | — |
 
 D9 (quality criteria) is adopted as approved for implementation purposes; the
-criteria in section 9 stand as written. D3 (release sequencing) and D10 (stage
-naming) remain open and are listed in 11.2.
+criteria in section 9 stand as written. D3 (release sequencing), D8a
+(deletion recovery period) and D10 (stage naming) remain open and are listed
+in 11.2.
 
 ### 11.2 Decisions still open
 
@@ -496,9 +500,10 @@ deferred. See [ADR-0012](../decisions/0012-portable-export-format.md).
 
 ### D8 — Data retention — **APPROVED in principle, specified**
 
-**Approved:** users control project deletion and retention. Mechanics are
-specified in [ADR-0019](../decisions/0019-retention-and-deletion.md) and remain
-proposed as a technical record.
+**Approved in principle:** users control project deletion and retention.
+Deletion and permanent removal are specified in
+[ADR-0019](../decisions/0019-retention-and-deletion.md); **the recovery period
+is explicitly not approved** and remains open as **D8a**.
 
 <details><summary>Original options and reasoning</summary>
 
@@ -513,6 +518,23 @@ provider transmission?
   best long-term answer but adds settings and storage complexity early.
 
 </details>
+
+### D8a — Deletion recovery period — **OPEN**
+
+**Question:** when a user deletes a project, is there a window during which
+they can restore it, and how long is it?
+
+**Options:** (a) no recovery, immediate permanent deletion; (b) a short window
+(e.g. 7 days); (c) a longer window (e.g. 30 days); (d) user-selectable.
+
+**Recommendation:** (b), with the length confirmed by the founder.
+
+**Why it is open:** user-controlled retention is approved, but a specific
+recovery period was never approved. An earlier draft proposed 30 days as a
+recommendation; that is withdrawn as a decision. See
+[ADR-0019](../decisions/0019-retention-and-deletion.md), which specifies
+deletion and permanent removal and leaves this value open. Implementation must
+read it from one configurable value.
 
 ### D9 — "Properly engineered" criteria — **ADOPTED**
 

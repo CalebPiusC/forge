@@ -3,9 +3,13 @@
 - **Status:** Proposed — supersedes the deployment conclusion of ADR-0010
 - **Date:** 2026-12-06
 - **Related:** ADR-0001, ADR-0004, ADR-0009, ADR-0010, ADR-0015, ADR-0016
-- **Founder-approved inputs:** SQLite is approved for local deployment; local
-  installation is **not** approved as the only way to use FORGE; accessible
-  browser access is a product goal.
+- **Founder-approved inputs:** hybrid architecture approved; **hosted browser
+  access is the primary product experience**; local deployment must also be
+  supported; SQLite approved for local deployment; local installation is not
+  the only way to use FORGE.
+- **Revised:** hosted release scope is not assumed. Cost evidence is in
+  [deployment architecture §7](../architecture/deployment-architecture.md#7-hosting-cost-and-operational-analysis),
+  and DEP-1 remains a founder decision.
 
 ## Context
 
@@ -51,17 +55,18 @@ which is the central design question this ADR answers.
 
 Adopt a **hybrid deployment model with a single codebase**.
 
-1. **Hosted browser application is the default experience.** A user signs in
-   and starts working; no installation.
+1. **Hosted browser application is the primary experience.** A user signs in
+   and starts working; no installation and no system administration.
 2. **Local installation remains fully supported**, as a first-class
    deployment rather than a development-only path.
 3. **Both deployments run the same applications**: the same `apps/web`, the
    same `apps/api`, the same domain modules, the same API contract.
 4. **Deployment differences are confined to two seams**: the database driver
    (ADR-0015) and the identity provider (ADR-0016). Nothing else varies.
-5. **The MVP ships the hosted path first** for the target audience; the local
-   path is supported from M2 because it is the development and test
-   configuration anyway.
+5. **The local path is supported from M2** because it is the development and
+   test configuration. The hosted path's release scope is DEP-1: affordable
+   either way (≈$0–2/month at launch), and a question of maintainer capacity
+   rather than money.
 
 ### What explicitly does not differ between deployments
 

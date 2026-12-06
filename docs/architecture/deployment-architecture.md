@@ -8,8 +8,13 @@ deployment), ADR-0015 (dual-dialect persistence) and ADR-0016 (identity seam).
 It supersedes the deployment conclusion of ADR-0010 while preserving that
 record's local-deployment detail.
 
-**Founder-approved:** SQLite for local deployment; local-only access **not**
-approved; accessible browser access is a product goal.
+**Founder-approved:** the hybrid model; **hosted browser access is the primary
+product experience**; local deployment must also be supported; SQLite for
+local deployment; local-only access explicitly not approved.
+
+**Corrected in this revision:** an earlier draft framed hosting as most likely
+deferred. Hosting is primary, and its release scope is a founder decision made
+on cost evidence — not an assumption. Realistic hosting costs are in §7.
 
 ## 1. The problem with both obvious answers
 
@@ -238,30 +243,101 @@ Startup validates the combination and refuses to start on an invalid or
 insecure pairing (for example `IDENTITY_MODE=installation` with
 `BIND_ADDRESS=0.0.0.0`).
 
-## 7. Sequencing
+## 7. Hosting cost and operational analysis
 
-The architecture supports hosting from M2; the **release scope** is a founder
-decision.
+Hosted access is the primary experience, so hosting must be affordable for an
+unfunded open-source project. The numbers below are **published list prices
+checked in December 2026**, not estimates invented here. Prices change; this
+table must be re-checked before any commitment.
 
-| Option | M2 scope | Risk |
+### 7.1 What the hosted deployment actually needs
+
+| Component | Requirement |
+| --- | --- |
+| Web + API | Node process serving both; sub-second responses; SSE for mentor streaming |
+| Database | Managed PostgreSQL (ADR-0015) |
+| Identity | Sessions for accounts (ADR-0016) |
+| TLS | Automatic certificates |
+| Storage | Negligible — projects are text, measured in kilobytes |
+
+Two facts dominate the cost: **project data is tiny**, and **AI inference is
+the user's cost, not FORGE's** (BYOK, ADR-0017). Hosting therefore costs
+mostly compute and almost no storage.
+
+### 7.2 Application hosting options
+
+| Option | Monthly cost | Operational trade-off |
 | --- | --- | --- |
-| **Hosted in MVP** | Repository seam + accounts + hosting + PostgreSQL all in M2 | M2 grows substantially before the core loop is proven |
-| **Hosted immediately after MVP** *(recommended)* | Repository seam + dialect abstraction + local deployment; accounts and PostgreSQL in the next milestone | Two release cycles to full accessibility |
+| **Fly.io** — shared-cpu-1x, 256 MB (`iad`/`ewr`) | **≈ $2.19** per always-on machine; volume $0.15/GB-month; egress $0.02/GB (NA/EU) | Cheapest always-on container. Regional pricing varies (≈ $2.28 Amsterdam, $2.53 Frankfurt). Personal orgs receive $5/month of usage on the free plan (Nov 2026). Scales by adding machines; you run migrations yourself. |
+| **Railway** — Hobby | **$5/month**, including $5 of usage; always-on services; usage metered per second beyond that | Simplest operational model with managed Postgres one click away. Idle services still bill because they stay on. Free plan sleeps after 5–10 minutes idle. |
+| **Vercel** — Hobby / Pro | $0 personal non-commercial / **$20/month** Pro | Best Next.js experience, but the Hobby tier is **non-commercial only** and a hosted FORGE service would not qualify. Realistically $20/month. |
+| **VPS + self-managed** (e.g. small Hetzner/DO droplet) | **≈ $4–6/month** | Cheapest at scale, highest operational burden: patching, certificates, monitoring, backups are yours. Not where a solo maintainer should start. |
+| **Serverless (Lambda/Cloud Run)** | Near $0 at low traffic, unpredictable above | Idle cost is excellent; streaming SSE, connection pooling to Postgres and cold starts all need care. Adds complexity not justified before there is traffic. |
 
-**Recommendation: build the seams in M2, ship hosting right after.** The seam
-is where all the cost lives; it is cheap to build first and expensive to
-retrofit. Accounts and managed hosting are a well-understood milestone that
-can follow validation without rework.
+### 7.3 Database options
 
-What must **not** happen is launching the hosted path without finishing it —
-a half-built identity seam is worse than a clearly local product.
+| Option | Monthly cost | Trade-off |
+| --- | --- | --- |
+| **Neon** — Free | **$0**, permanent (not a trial): 100 CU-hours and 1 GB storage per project, scale-to-zero after 5 minutes, 6-hour restore window, 1 manual snapshot | Excellent for launch. No scheduled backups on free. Suspend on quota exhaustion, data retained. |
+| **Neon** — Launch | Usage-based, no minimum: $0.106/CU-hour, $0.35/GB-month. Roughly **$2–3/month** at MVP traffic with scale-to-zero | Adds 7-day history, 100 snapshots, 500 GB egress. |
+| **Railway Postgres** | Included in the $5 usage allowance at MVP size | Convenient if the app is on Railway; couples compute and data to one vendor. |
+| **Supabase** Free | $0, shared CPU, pauses after a week of inactivity | Viable; different trade-off (pauses on inactivity rather than scaling to zero). |
+| **Fly Managed Postgres** | From ≈ $4/month | Reasonable if the app is on Fly; one fewer vendor. |
+
+### 7.4 Realistic monthly totals
+
+| Scenario | Composition | Monthly cost |
+| --- | --- | --- |
+| **Launch configuration** | Fly app (256 MB) + Neon Free database + Free TLS | **$0–2.19** |
+| **Small production** | Fly app (512 MB) + Neon Launch + monitoring | **≈ $5–8** |
+| **Convenience configuration** | Railway Hobby (app + Postgres together) | **$5–10** |
+| **VPS configuration** | Droplet + self-managed Postgres + backups | **≈ $6–12**, plus maintainer time |
+
+### 7.5 Operational trade-offs, stated plainly
+
+| | Managed (Fly + Neon) | Single platform (Railway) | VPS |
+| --- | --- | --- | --- |
+| Setup effort | Low | Lowest | High |
+| Vendor count | Two | One | One |
+| Database backups | Neon free has **no scheduled backups**; snapshots are manual | Managed | **Yours** |
+| Scale-to-zero | Neon yes, Fly optional | No | No |
+| Patching / OS | None | None | **Yours** |
+| Exit cost | Low — plain Postgres, containerised app | Low | Low |
+| Ceiling before rework | Thousands of users | Hundreds | Depends entirely on effort |
+
+**The honest summary:** a hosted FORGE can run for **$0–2 per month at
+launch** and **under $10 per month** well beyond validation. Hosting is not
+expensive. It is *unbounded in the maintainer's time* — accounts, security
+updates, incident response, abuse handling and support are ongoing
+commitments, and those do not appear on a billing page.
+
+### 7.6 Sequencing options
+
+Both are viable on cost. The difference is what M2 delivers.
+
+| Option | M2 scope | Time to hosted | Risk |
+| --- | --- | --- | --- |
+| **(a) Hosted in MVP** | Repository seam + dialect abstraction + **accounts + hosting + PostgreSQL in CI** | Immediate at release | M2 grows substantially; the core loop is validated later, and identity/tenancy are designed before the product has been used |
+| **(b) Seams in M2, hosting next milestone** | Repository seam + dialect abstraction + local deployment; accounts and hosting follow immediately | One milestone later | Hosted experience is the primary one but arrives second; two release cycles to the full product |
+
+**Recommendation: (b) — but as a tightly sequenced second step, not a distant
+aspiration.** The seam is where the cost lives; building it before accounts is
+cheap, retrofitting it afterwards is expensive. Deferring the *deployment*
+preserves the seam; deferring the *seam* would not.
+
+This recommendation is **not** a claim that hosting should wait indefinitely.
+Hosting is the primary experience and should follow the moment the loop is
+demonstrated — the monthly cost is low enough that the decision is about
+maintainer capacity, not money.
+
+**This is decision DEP-1 and requires founder approval.**
 
 ## 8. Open deployment decisions
 
 | # | Decision | Options | Recommendation |
 | --- | --- | --- | --- |
-| DEP-1 | Hosted in MVP release, or immediately after | (a) in MVP; (b) after MVP | (b) — see §7 |
-| DEP-2 | Hosting platform | (a) managed PaaS; (b) containers on a VPS; (c) serverless | (a) for lowest operational burden at MVP scale |
+| **DEP-1** | **Hosted in the MVP release, or the milestone immediately after** | (a) in MVP; (b) immediately after | (b) — see §7.6; a sequencing choice, not a deferral of hosting |
+| DEP-2 | Hosting platform | (a) Fly.io + Neon (~$2–5/mo); (b) Railway ($5–10/mo, one vendor); (c) VPS (~$4–6/mo, high effort); (d) serverless | (a) — lowest cost with managed operations; evidence in §7 |
 | DEP-3 | Hosted auth mechanism | (a) passwordless email; (b) OAuth via GitHub/Google; (c) both | (c) eventually, (b) first — the audience already has GitHub accounts |
 | DEP-4 | Key persistence for hosted users | (a) session-only; (b) encrypted at rest; (c) both | (c), defaulting to session-only |
 | DEP-5 | Free-tier limits | (a) unlimited hosted; (b) project caps; (c) storage caps | (b) or (c) if abuse appears; no limits until it is a real problem |

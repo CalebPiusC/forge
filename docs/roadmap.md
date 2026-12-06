@@ -233,7 +233,7 @@ must be resolved before the M1 technology decisions are recorded.
 | M2-T11 | Implement repository interfaces with SQLite and PostgreSQL implementations |
 | M2-T12 | Add repository contract test suite running against both dialects |
 | M2-T13 | Implement the identity seam with the local installation implementation |
-| M2-T14 | Implement project soft delete with a 30-day recovery window |
+| M2-T14 | Implement project deletion and permanent removal behind one configurable recovery period (period pending D8a) |
 | M2-T15 | Implement Markdown + JSON export and validated import |
 | M2-T10 | Add tests for the slice: unit, API integration, and one UI test |
 
