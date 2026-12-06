@@ -5,12 +5,14 @@ their boundaries, how a request flows, and how the whole thing is meant to
 grow. It is the architecture for **Milestone 1.2** and is the direct input to
 M2 implementation.
 
-**Status:** proposed, pending founder approval. Every significant decision is
+**Status:** proposed, pending approval. Every significant decision is
 recorded as an ADR in [docs/decisions](../decisions/README.md); this document
 explains how those decisions fit together.
 
 **Scope:** the MVP as defined in [mvp-scope.md](../product/mvp-scope.md) —
-single-user, local installation, IDEA through BUILD guidance.
+IDEA through BUILD guidance. Deployed in the two approved modes described in
+[deployment-architecture.md](deployment-architecture.md): hosted by default,
+local fully supported, one codebase.
 
 ## 1. Architectural drivers
 
@@ -25,7 +27,8 @@ two conflict, the earlier wins.
 | Provider independence | Brief section E, ADR-0007 | Adapter interface; no SDK types in domain |
 | Credentials never reach the browser | NFR-022 | Server-side API is mandatory |
 | Recovery from data loss | NFR-010, brief D | Durable local database plus export |
-| Solo-developer operability | MVP scope | One process per app, one database, no services |
+| Solo-developer operability | MVP scope | One process per app, one database, no services in local mode |
+| Accessible browser access | Founder-approved | Hosted deployment is a product goal; local is not the only path |
 | Accessibility | NFR-030 to NFR-033 | Design tokens and components, tested |
 
 Non-drivers at this stage: horizontal scale, multi-region, real-time
@@ -252,15 +255,17 @@ Component strategy:
 
 ## 7. Deployment topology
 
-| Environment | Shape | Data |
-| --- | --- | --- |
-| Developer local | `pnpm dev` → web + api + SQLite file | Seeded or empty |
-| Contributor CI | web build, api tests, lint, type-check, evaluation fixtures | Ephemeral SQLite |
-| Release (MVP) | `pnpm start` on the operator's machine | Operator's SQLite |
+Two approved deployments, one codebase. Full analysis in
+[deployment-architecture.md](deployment-architecture.md).
 
-No hosted environment exists in the MVP. When one is approved, it runs the
-same containers against PostgreSQL (ADR-0004) with authentication added
-(ADR-0009) — a deployment change, not an architectural one.
+| Deployment | Shape | Data | Identity |
+| --- | --- | --- | --- |
+| Hosted (default) | web + api containers behind TLS | PostgreSQL (ADR-0015) | Accounts (ADR-0016) |
+| Local | `pnpm start` → web + api on loopback | SQLite file (ADR-0004) | Installation session (ADR-0009) |
+| Contributor CI | build, tests, repository contract suite | SQLite + PostgreSQL | local mode |
+
+The only seams are the database driver and the identity provider. Domain
+modules, API routes, AI pipeline and export are identical in both.
 
 ## 8. How the system evolves
 
@@ -269,7 +274,7 @@ The design accepts change at three levels without rework:
 | Level | Change | Mechanism that keeps it cheap |
 | --- | --- | --- |
 | Provider | New AI provider or local model | Adapter interface (ADR-0007) |
-| Deployment | Local → hosted | Same containers, new database and auth (ADR-0009, ADR-0010) |
+| Deployment | Local ↔ hosted | Two configurations of one application (ADR-0014, ADR-0015, ADR-0016) |
 | Client | Web → CLI or editor | Versioned REST API (ADR-0003) |
 | Integration | GitHub, agents | Event journal plus API surface (ADR-0013) |
 | Scale | One module needs independence | Module boundary already exists (ADR-0001) |

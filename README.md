@@ -77,7 +77,7 @@ open questions are tracked in the documentation linked below.
 | Backend / API | Not selected — not implemented |
 | Database | Not selected — not implemented |
 | AI provider or model | Not selected — not integrated |
-| Deployment | Not decided |
+| Deployment | Hybrid agreed (hosted default, local supported); hosting not yet built |
 
 The intended repository layout (see below) reserves places for these pieces,
 but reserving a directory is not a technology decision.
@@ -126,6 +126,8 @@ forge/
 - [Data architecture](docs/architecture/data-architecture.md)
 - [AI architecture](docs/architecture/ai-architecture.md)
 - [Security architecture](docs/architecture/security-architecture.md)
+- [Deployment architecture](docs/architecture/deployment-architecture.md)
+- [Implementation readiness](docs/architecture/implementation-readiness.md)
 - [Technology stack recommendation](docs/architecture/technology-stack.md)
 - [Decision records](docs/decisions/README.md)
 - [Contributing guide](CONTRIBUTING.md)

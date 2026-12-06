@@ -175,7 +175,19 @@ requirements:
 | NFR-042 | Every AI-generated block is visually distinguishable from developer-authored content. |
 | NFR-043 | A developer can always see what is approved versus draft. |
 
-### 3.6 Maintainability and openness
+### 3.6 Deployment
+
+| ID | Requirement |
+| --- | --- |
+| NFR-070 | Both approved deployments (hosted and local) run the same application code; deployment differences are confined to identity and persistence. |
+| NFR-071 | A deployment with an invalid or insecure configuration combination refuses to start with a clear message. |
+| NFR-072 | Export produces a complete bundle from either deployment, and import restores it into either deployment. |
+| NFR-073 | Provider credentials are never returned to the browser after submission, in any deployment. |
+| NFR-074 | A failed model call leaves the project in a consistent state in both deployments, not only locally. |
+| NFR-075 | Repository behaviour is verified against both SQLite and PostgreSQL by one contract suite; a failure in either dialect blocks merging. |
+| NFR-076 | The project deletion recovery period is read from configuration; no code path, message or scheduled job assumes a fixed period. |
+
+### 3.7 Maintainability and openness
 
 | ID | Requirement |
 | --- | --- |
@@ -184,7 +196,7 @@ requirements:
 | NFR-052 | AI prompts and evaluation fixtures are version-controlled and reviewable like code. |
 | NFR-053 | No capability is described as shipped until it is implemented, tested, and released. |
 
-### 3.7 Cost and rate control
+### 3.8 Cost and rate control
 
 | ID | Requirement |
 | --- | --- |
@@ -335,12 +347,43 @@ Recorded, not lost. Each belongs to a later milestone:
 - Importing an existing codebase (long-term).
 - Editor integrations (long-term).
 
-## 11. Unresolved product decisions
+## 11. Product decisions
+
+### 11.1 Founder-approved decisions
+
+These are binding. They are recorded here for traceability and must not be
+reopened without a stated reason.
+
+| Area | Approved direction | Previously |
+| --- | --- | --- |
+| Project granularity | One FORGE project per product | D4 |
+| Initial audience | Intermediate developers and independent builders; beginners welcome | D1, D6 |
+| BUILD experience | Implementation guidance and feedback on code shared by the developer | D5 |
+| Repository integration | Deferred beyond MVP | D5 |
+| Export | Markdown + JSON sidecar | D7 |
+| AI providers | Multiple, user-configurable | new |
+| Project retention | Users control deletion and retention | D8 |
+| Local persistence | SQLite with reliable export and recovery | D2 |
+| Deployment model | Hybrid; **hosted browser access is the primary experience**, local deployment also supported | D2 |
+| Database directions | SQLite locally, PostgreSQL for hosted, both in contract testing | new |
+| Approval authority | Developers retain authority over consequential decisions | — |
+
+D9 (quality criteria) is adopted as approved for implementation purposes; the
+criteria in section 9 stand as written. D3 (release sequencing), D8a
+(deletion recovery period) and D10 (stage naming) remain open and are listed
+in 11.2.
+
+### 11.2 Decisions still open
 
 Each decision below genuinely requires founder input. None has been made on
 the founder's behalf.
 
-### D1 — Launch segment
+### D1 — Launch segment — **APPROVED**
+
+**Approved:** intermediate developers and independent builders, with beginners
+remaining welcome as users. Recorded in 11.1.
+
+<details><summary>Original options and reasoning</summary>
 
 **Decision:** confirm intermediate developers and independent builders as
 the launch segment.
@@ -354,7 +397,15 @@ the launch segment.
   little from guidance and would push toward a decision-logging tool. (d)
   produces a product that serves no one well.
 
-### D2 — Single-user first release
+</details>
+
+### D2 — Persistence and access — **APPROVED (both parts)**
+
+**Approved:** SQLite for local deployment with reliable export and recovery,
+and hosted browser access as a product goal. Local-only access was explicitly
+not approved; see [deployment architecture](../architecture/deployment-architecture.md).
+
+<details><summary>Original options and reasoning</summary>
 
 **Decision:** is the MVP single-user and local-first, deferring accounts?
 
@@ -364,6 +415,8 @@ the launch segment.
 - **Trade-offs:** (a) removes auth, tenancy and recovery from the MVP —
   months of work — but limits reach and makes hosted use impossible until
   later. (b) is more work before the core loop is proven. (c) doubles scope.
+
+</details>
 
 ### D3 — Release after M3 or after M5
 
@@ -378,7 +431,11 @@ current roadmap order through M5?
   users may expect. (b) delays validation of the core idea until much more
   has been built, risking a large investment in the wrong shape.
 
-### D4 — Project scope model
+### D4 — Project scope model — **APPROVED**
+
+**Approved:** one FORGE project per product.
+
+<details><summary>Original options and reasoning</summary>
 
 **Decision:** is a FORGE project one product, or a workspace containing
 several?
@@ -390,7 +447,17 @@ several?
   context switching for multi-product developers. (b) adds a grouping layer
   and complicates the journey model.
 
-### D5 — BUILD depth
+</details>
+
+### D5 — BUILD depth — **APPROVED**
+
+**Approved:** implementation guidance and feedback on code shared by the
+developer; repository integration deferred beyond the MVP. Boundaries are
+recorded in [ADR-0018](../decisions/0018-build-scope.md).
+
+<details><summary>Original options and reasoning</summary>
+
+**Decision:** does BUILD only guide, or also review shared code?
 
 **Decision:** does BUILD only guide, or also review shared code?
 
@@ -400,6 +467,8 @@ several?
 - **Trade-offs:** (a) is cheapest but weakens the promise of staying tied to
   the plan. (b) requires care about code handling and privacy. (c) brings
   authentication, webhooks, and permissions into the MVP.
+
+</details>
 
 ### D6 — Teaching model
 
@@ -412,7 +481,12 @@ several?
   skipping the teaching. (b) is slow and patronising for the launch segment.
   (c) turns FORGE into a generator, contradicting its philosophy.
 
-### D7 — Export format
+### D7 — Export format — **APPROVED**
+
+**Approved:** Markdown plus a JSON sidecar; a repository-ready structure is
+deferred. See [ADR-0012](../decisions/0012-portable-export-format.md).
+
+<details><summary>Original options and reasoning</summary>
 
 **Decision:** Markdown bundle only, or a repository-ready `docs/` structure?
 
@@ -422,7 +496,16 @@ several?
 - **Trade-offs:** (a) is simple and proves portability. (b) is more useful but
   couples export to repository conventions before those are decided.
 
-### D8 — Data retention and privacy posture
+</details>
+
+### D8 — Data retention — **APPROVED in principle, specified**
+
+**Approved in principle:** users control project deletion and retention.
+Deletion and permanent removal are specified in
+[ADR-0019](../decisions/0019-retention-and-deletion.md); **the recovery period
+is explicitly not approved** and remains open as **D8a**.
+
+<details><summary>Original options and reasoning</summary>
 
 **Decision:** what is retained, for how long, and what is disclosed about
 provider transmission?
@@ -434,7 +517,31 @@ provider transmission?
   analytics. (b) is convenient but creates privacy obligations. (c) is the
   best long-term answer but adds settings and storage complexity early.
 
-### D9 — "Properly engineered" criteria
+</details>
+
+### D8a — Deletion recovery period — **OPEN**
+
+**Question:** when a user deletes a project, is there a window during which
+they can restore it, and how long is it?
+
+**Options:** (a) no recovery, immediate permanent deletion; (b) a short window
+(e.g. 7 days); (c) a longer window (e.g. 30 days); (d) user-selectable.
+
+**Recommendation:** (b), with the length confirmed by the founder.
+
+**Why it is open:** user-controlled retention is approved, but a specific
+recovery period was never approved. An earlier draft proposed 30 days as a
+recommendation; that is withdrawn as a decision. See
+[ADR-0019](../decisions/0019-retention-and-deletion.md), which specifies
+deletion and permanent removal and leaves this value open. Implementation must
+read it from one configurable value.
+
+### D9 — "Properly engineered" criteria — **ADOPTED**
+
+**Adopted:** the six criteria in section 9 are FORGE's quality bar and are
+used in implementation and testing.
+
+<details><summary>Original options and reasoning</summary>
 
 **Decision:** approve the six criteria in section 9 as FORGE's quality bar.
 
@@ -443,6 +550,8 @@ provider transmission?
 - **Trade-offs:** (a) gives implementation and testing a concrete target.
   (b) risks an endless definition exercise. (c) leaves acceptance criteria for
   review without an anchor.
+
+</details>
 
 ### D10 — Naming of the final stage
 

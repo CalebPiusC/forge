@@ -163,19 +163,22 @@ The roadmap currently places M4 and M5 before M6. If the MVP is agreed as
 defined here, the recommended sequencing is to release after M3 plus the M6
 release work, and treat M4 and M5 as v0.2 and v0.3. This changes the roadmap
 and therefore requires founder approval; it is listed in
-[requirements.md](requirements.md#11-unresolved-product-decisions).
+[requirements.md](requirements.md#112-decisions-still-open).
 
 ## 8. Open MVP questions
 
-1. **Is single-user, local-first operation acceptable for the first release?**
-   This removes authentication from the MVP and materially simplifies M2.
-2. **Is the roadmap's M4/M5-before-release order to be changed** as
+**Resolved by founder approval:** single-user operation for the first release
+(no accounts in M2), and hosted browser access as a product goal rather than a
+local-only product. Deployment is specified in
+[deployment-architecture.md](../architecture/deployment-architecture.md); the
+release scope question (hosting in the MVP or immediately after) is DEP-1.
+
+Remaining questions:
+
+1. **Is the roadmap's M4/M5-before-release order to be changed** as
    recommended in section 7?
-3. **Should export be Markdown only** or also a repository-ready file set
-   (`docs/` tree)? *Recommendation: Markdown bundle in MVP, repository layout
-   later.*
-4. **How much does the MVP need to teach?** Full explanations at every step
+2. **How much does the MVP need to teach?** Full explanations at every step
    would overwhelm; none would make it a generator. *Recommendation:
    explanation on request plus a one-paragraph rationale per recommendation.*
-5. **What is the smallest acceptable evaluation harness?** *Recommendation: a
+3. **What is the smallest acceptable evaluation harness?** *Recommendation: a
    fixture set per stage with scored outputs, run on prompt changes.*

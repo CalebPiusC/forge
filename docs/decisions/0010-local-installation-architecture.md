@@ -1,7 +1,14 @@
-# 0010 — Local installation model for the first release
+# 0010 — Local installation model (superseded in part)
 
-- **Status:** Proposed
+- **Status:** Superseded by ADR-0014 for deployment strategy; retained for its
+  local-deployment detail
 - **Date:** 2026-12-06
+- **Supersession note:** this record proposed a local installation as *the*
+  first release. The founder approved SQLite for local deployment but did not
+  approve local-only access, and confirmed hosted browser access as a product
+  goal. ADR-0014 replaces the deployment strategy with a hybrid model. The
+  reasoning below remains accurate about the local deployment itself — privacy,
+  zero cost, and the loopback trust boundary — and is preserved unedited.
 - **Related:** ADR-0004, ADR-0009, [security architecture](../architecture/security-architecture.md)
 - **Product decisions:** resolves the deployment half of D2; D8 (retention) and
   the hosting question remain open

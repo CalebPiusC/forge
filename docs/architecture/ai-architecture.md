@@ -108,15 +108,21 @@ Design rules:
 
 ### 4.1 Provider configuration
 
-| Mode | Who supplies the key | MVP |
-| --- | --- | --- |
-| Environmental configuration | Operator, via environment variables | Yes |
-| Session key entered in UI (memory only) | Developer, never persisted | Yes |
-| Stored encrypted per installation | Developer, encrypted at rest | Not in MVP |
-| Organisation-managed keys | Hosted deployment | Post-MVP |
+Finalised in ADR-0017. **Bring-your-own-key is the primary model in both
+deployments**; FORGE does not resell model access in the MVP.
 
-Keys are server-side in every mode (NFR-022). The browser never receives a
-key, a key fragment, or a provider request that carries one.
+| Deployment | Mode | Who supplies the key | Persistence |
+| --- | --- | --- | --- |
+| Local | Environment | Operator | Process lifetime |
+| Local | Session | Developer, in UI | Memory only |
+| Hosted | Session-only | Developer, in UI | Encrypted in memory, session lifetime |
+| Hosted | Persisted | Developer, in UI | Encrypted at rest, revocable |
+
+Rules: keys are server-side in every mode (NFR-022); a submitted key is never
+returned to the browser (NFR-073); model selection is explicit and recorded on
+every artefact; provider failure never triggers a silent model substitution.
+See [ADR-0017](../decisions/0017-ai-provider-configuration.md) for the failure
+matrix and cost visibility rules.
 
 ### 4.2 Provider roadmap
 

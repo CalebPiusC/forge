@@ -4,9 +4,14 @@ This document defines FORGE's security posture for the first release: what is
 protected, from what, and with which mechanisms. It also states what is
 deliberately **not** defended, so the boundary is honest.
 
-**Status:** proposed, pending founder approval. Implements ADR-0009
-(installation identity) and ADR-0010 (local installation), and satisfies
-NFR-020 to NFR-024.
+**Status:** proposed, pending approval. Implements ADR-0009 (installation
+identity, local), ADR-0014 (hybrid deployment), ADR-0016 (identity seam) and
+ADR-0017 (provider configuration), and satisfies NFR-020 to NFR-024 and
+NFR-070 to NFR-074.
+
+**Two postures, one model.** The local deployment's threat model below remains
+accurate. The hosted deployment adds the sections marked *hosted only*; it is
+the same authorisation model, applied to more users.
 
 ## 1. Threat model for a single-user local installation
 
@@ -183,10 +188,29 @@ Stated plainly so nobody assumes protection that does not exist:
 - Provider-side security beyond choosing a reputable provider and disclosing
   transmission.
 
+## 9.5 Hosted deployment additions
+
+Hosted access is an approved product goal (ADR-0014). These controls apply
+only to that deployment:
+
+| Control | Requirement |
+| --- | --- |
+| Transport | TLS everywhere, HSTS |
+| Sessions | Server-side sessions, rotated on privilege change |
+| Account recovery | A documented, abuse-resistant flow |
+| Tenant isolation | Tenant predicate on every query, asserted in repository tests |
+| Provider keys | Encrypted at rest with envelope encryption; never displayed after entry (ADR-0017) |
+| Abuse prevention | Per-account and per-IP rate limits on mentor operations |
+| Audit | Approval and deletion events retained without project content (ADR-0019) |
+
+The highest-risk mistake in hosted mode is an authorisation path that drifts
+from the local one. ADR-0016 exists to prevent exactly that: one interface,
+one authorisation check point, two small implementations.
+
 ## 10. Path to accounts and hosting
 
-When a hosted product is approved, the following are added — none of which
-requires unpicking MVP decisions:
+When hosted deployment moves forward, the following are added — none of which
+requires unpicking M2 decisions:
 
 1. Real accounts with a vetted authentication approach (passwordless or
    federated), never hand-rolled cryptography.

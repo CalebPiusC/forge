@@ -137,15 +137,23 @@ review — with every decision recorded and explained. Unlike AI assistants
 that generate code on request, FORGE develops both the software and the
 engineer.
 
-## 8. Open product definition questions
+## 8. Product definition status
 
-Detailed founder decisions, with options, recommendations, and trade-offs,
-are in [requirements.md](requirements.md#11-unresolved-product-decisions).
-The ones that most affect this definition:
+**Approved since this document was drafted:**
 
-1. **Confirmation of the launch segment** (intermediate developers and
-   independent builders).
-2. **Confirmation of the non-goals in section 6**, particularly the
-   no-autonomous-agent boundary.
-3. **Whether self-hosting is a first-release promise** or a later goal. This
-   shapes architecture more than any other product question.
+1. **Launch segment** — intermediate developers and independent builders, with
+   beginners remaining welcome. Confirmed.
+2. **Non-goals in section 6** — confirmed, including the no-autonomous-agent
+   boundary, now specified as ADR-0018.
+3. **Self-hosting and hosting** — both are product goals. Hybrid deployment
+   (ADR-0014) replaces the earlier local-only assumption: hosted browser access
+   is the default experience and local installation remains supported.
+
+**Still open:**
+
+- **How to present FORGE's openness** — the "Open source, self-hostable"
+  claim in section 4's comparison table is now accurate in direction, but no
+  hosted deployment exists yet, so marketing copy must not imply one does.
+- **Release sequencing** (D3) and **hosted release scope** (DEP-1) — recorded
+  in [requirements.md](requirements.md#112-decisions-still-open) and
+  [deployment-architecture.md](../architecture/deployment-architecture.md#8-open-deployment-decisions).

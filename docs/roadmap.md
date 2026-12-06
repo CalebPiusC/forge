@@ -22,7 +22,7 @@ until its acceptance criteria are met and reviewed.
 | Milestone | Theme | Status | Depends on |
 | --- | --- | --- | --- |
 | M0 | Repository foundation | Complete — merged into `main` | — |
-| M1 | Product specification and architecture | In progress — M1.1 and M1.2 drafted, pending founder approval | M0 |
+| M1 | Product specification and architecture | Complete in substance — M1.1, M1.2 and M1.3 delivered; ADR approval outstanding | M0 |
 | M2 | Core application foundation | Not started | M1 |
 | M3 | AI engineering engine | Not started | M1, M2 |
 | M4 | Project execution and GitHub integration | Not started | M2, M3 |
@@ -89,10 +89,18 @@ None. M0 is the first milestone.
 
 ## M1 — Product specification and architecture
 
-**Status:** In progress — M1.1 (product requirements and user journeys) and
-M1.2 (architecture and technical decisions) drafted; both await founder
-approval. Technology decisions are recorded as ADRs 0001–0013 but remain
-**proposed** until accepted.
+**Status:** Complete in substance. M1.1 (product requirements), M1.2
+(architecture) and M1.3 (architecture finalisation) are delivered. Founder
+product decisions are approved; the technical ADRs 0001–0020 remain proposed
+except ADR-0012, ADR-0013 and ADR-0018, which are accepted.
+
+### M1.3 — Architecture finalisation
+
+Delivered: [deployment-architecture.md](architecture/deployment-architecture.md),
+[implementation-readiness.md](architecture/implementation-readiness.md), and
+ADR-0014 to ADR-0020. This milestone replaced the local-only deployment
+recommendation with a hybrid model and finalised the provider, BUILD, build
+scope and retention decisions.
 
 ### M1.1 — Product requirements and user journeys
 
@@ -121,7 +129,7 @@ Delivered as documentation under [`docs/architecture/`](architecture/) and
 | ADR-0001 to ADR-0013 | Each major decision with alternatives and consequences |
 
 Its output is **proposed** pending founder approval. The decisions it raises
-(D1–D10 in [requirements.md](product/requirements.md#11-unresolved-product-decisions))
+(D1–D10 in [requirements.md](product/requirements.md#112-decisions-still-open))
 must be resolved before the M1 technology decisions are recorded.
 
 ### Objectives
@@ -222,6 +230,11 @@ must be resolved before the M1 technology decisions are recorded.
 | M2-T7 | Add database migrations for the slice (per M1 decision) |
 | M2-T8 | Add CI pipeline with required checks |
 | M2-T9 | Document local setup; add `.env.example` |
+| M2-T11 | Implement repository interfaces with SQLite and PostgreSQL implementations |
+| M2-T12 | Add repository contract test suite running against both dialects |
+| M2-T13 | Implement the identity seam with the local installation implementation |
+| M2-T14 | Implement project deletion and permanent removal behind one configurable recovery period (period pending D8a) |
+| M2-T15 | Implement Markdown + JSON export and validated import |
 | M2-T10 | Add tests for the slice: unit, API integration, and one UI test |
 
 ### Dependencies
@@ -231,6 +244,8 @@ must be resolved before the M1 technology decisions are recorded.
 
 ### Acceptance criteria
 
+- Full criteria are recorded in
+  [implementation-readiness.md](architecture/implementation-readiness.md#7-m2-acceptance-criteria-proposed).
 - A new contributor can clone the repository, follow the setup docs, and run
   the applications locally without undocumented steps.
 - The vertical slice works end to end and is covered by tests.

@@ -17,7 +17,7 @@ open, so that future decisions can be made explicitly and recorded in
 | API style | Proposed — ADR-0003 (REST `/v1`, Zod validation) |
 | Data store | Proposed — ADR-0004 (SQLite, PostgreSQL path) |
 | Authentication | Proposed — ADR-0009 (installation-scoped, no accounts) |
-| Deployment | Proposed — ADR-0010 (local installation) |
+| Deployment | Proposed — ADR-0014 (hybrid: hosted default, local supported) |
 | AI provider or model | Abstraction proposed — ADR-0007; default provider still open |
 | Visual foundation | Confirmed — monochrome identity, `#536DFE` accent, Geist Sans/Mono (see [design reference](../design/brand-ui-reference.md)) |
 | Delivery sequencing | Confirmed — milestones M0–M6 in the [roadmap](../roadmap.md) |
@@ -35,6 +35,10 @@ before proposing implementation work:
   context, validation, cost and failure.
 - [security-architecture.md](security-architecture.md) — threat model,
   boundaries, secrets, privacy.
+- [deployment-architecture.md](deployment-architecture.md) — hosted, local and
+  hybrid compared; the two deployment seams.
+- [implementation-readiness.md](implementation-readiness.md) — what M2 can
+  build now, what is blocked, and the invariants that must not break.
 
 Decisions are recorded as ADRs 0001–0013 in
 [docs/decisions](../decisions/README.md). All are **proposed** pending founder
@@ -108,13 +112,25 @@ independently but stay consistent.
 | 7 | Testing and deployment | ADR-0010; testing is M6 scope |
 | 8 | Security and privacy | [security-architecture.md](security-architecture.md) |
 
+## Resolved in M1.3
+
+- **Deployment:** hybrid, one codebase (ADR-0014).
+- **Persistence:** SQLite local, PostgreSQL hosted (ADR-0015).
+- **Identity:** one seam, two modes (ADR-0016).
+- **Provider configuration:** per-user BYOK (ADR-0017).
+- **BUILD scope:** guidance and review only (ADR-0018).
+- **Retention:** user-controlled with a recovery window (ADR-0019).
+- **Backup vs export:** distinct mechanisms (ADR-0020).
+- **Project granularity and BUILD depth:** founder-approved.
+
 ## Still open
 
-- Default AI provider and its configuration model (founder decision).
-- Data retention policy (product decision D8).
-- Project granularity (product decision D4).
-- BUILD guidance depth (product decision D5).
-- Workspace tooling record, if the recommendation is accepted.
+- Hosted in the MVP release or immediately after (DEP-1).
+- Hosting platform, hosted auth mechanism, key persistence default, free-tier
+  limits (DEP-2 to DEP-5).
+- Default AI provider.
+- Release sequencing (D3), teaching model (D6), final stage naming (D10).
+- Workspace tooling record.
 
 ## Sequencing
 
@@ -123,7 +139,7 @@ recorded before the implementation milestones (M2 onward) depend on them.
 Several architecture questions now depend on product decisions raised in the
 M1.1 specification — notably single-user versus accounts, and whether
 self-hosting is a first-release promise. See
-[requirements.md](../product/requirements.md#11-unresolved-product-decisions)
+[requirements.md](../product/requirements.md#112-decisions-still-open)
 and [mvp-scope.md](../product/mvp-scope.md).
 The architecture document will be updated with the confirmed stack as those
 records land; until then, it deliberately describes intent rather than
