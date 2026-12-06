@@ -64,9 +64,12 @@ Adopt a **hybrid deployment model with a single codebase**.
 4. **Deployment differences are confined to two seams**: the database driver
    (ADR-0015) and the identity provider (ADR-0016). Nothing else varies.
 5. **The local path is supported from M2** because it is the development and
-   test configuration. The hosted path's release scope is DEP-1: affordable
-   either way (≈$0–2/month at launch), and a question of maintainer capacity
-   rather than money.
+   test configuration. The hosted path's release scope is DEP-1. Infrastructure
+   is estimated at **≈$9–14/month** for a credible deployment sized to the
+   application's real memory needs, and **every figure is an estimate pending
+   the measurements in [deployment §7.7](../architecture/deployment-architecture.md#77-hosting-claims-that-require-validation-before-commitment)**.
+   The binding constraint is maintainer capacity, not spend. No platform is
+   selected; Fly.io + Neon is a candidate only.
 
 ### What explicitly does not differ between deployments
 

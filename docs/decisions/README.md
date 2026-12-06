@@ -120,7 +120,7 @@ The earlier wording *Confirmed* is synonymous with **Accepted**.
 | Teaching model depth (D6) | [requirements §11.2](../product/requirements.md#112-decisions-still-open) |
 | Naming of the final stage (D10) | [requirements §11.2](../product/requirements.md#112-decisions-still-open) |
 | Deletion recovery period, if any (D8a) | [ADR-0019](0019-retention-and-deletion.md), [requirements](../product/requirements.md#d8a--deletion-recovery-period--open) |
-| Hosted in MVP or immediately after (DEP-1) | [deployment §7.6](../architecture/deployment-architecture.md#76-sequencing-options) |
+| Hosted in MVP or immediately after (DEP-1) | [deployment §7.8](../architecture/deployment-architecture.md#78-sequencing-options) |
 | Hosting platform (DEP-2) | [deployment](../architecture/deployment-architecture.md#8-open-deployment-decisions) |
 | Hosted authentication mechanism (DEP-3) | [deployment](../architecture/deployment-architecture.md#8-open-deployment-decisions) |
 | Hosted key persistence default (DEP-4) | [deployment](../architecture/deployment-architecture.md#8-open-deployment-decisions) |

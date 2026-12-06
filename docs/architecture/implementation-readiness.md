@@ -142,8 +142,8 @@ This is the highest-value M2 work: the seam is cheap now and expensive later.
 
 | Decision | Blocks | Workaround if deferred |
 | --- | --- | --- |
-| **DEP-1** hosted in MVP or the milestone after | Milestone planning only | Build seams; hosting follows either way — both are affordable (≈$0–2/mo at launch) |
-| **DEP-2** hosting platform | Deployment config | Cost evidence in [deployment §7](deployment-architecture.md#7-hosting-cost-and-operational-analysis); Fly + Neon recommended |
+| **DEP-1** hosted in MVP or the milestone after | Milestone planning only | Build seams; hosting follows either way — infrastructure ≈$9–14/mo at assumed sizing, so the constraint is maintainer capacity, not cost |
+| **DEP-2** hosting platform | Deployment config | Evidence in [deployment §7](deployment-architecture.md#7-hosting-cost-and-operational-analysis); **Fly.io + Neon is a candidate, not a selection** |
 | **DEP-3** hosted auth mechanism | Accounts milestone | None needed until accounts |
 | **DEP-4** hosted key persistence | Hosted key encryption | Session-only keys work in both modes |
 | **DEP-5** free-tier limits | Hosted policy | Launch unlimited; add limits on evidence |
