@@ -34,12 +34,12 @@ they are not implemented yet, and FORGE has no public release at this time.
 
 | Capability | Intended purpose | Status |
 | --- | --- | --- |
-| Discovery | Clarify the problem, goals, and constraints behind an idea | Planned |
-| Requirements | Turn an idea into clear, testable requirements | Planned |
-| Architecture | Reason about structure and major technical decisions early | Planned |
-| Roadmaps | Break a product into an ordered, realistic plan of work | Planned |
-| Implementation guidance | Support building the software step by step | Planned |
-| Continuous learning | Help developers learn from the process as they build | Planned |
+| Discovery | Clarify the problem, goals, and constraints behind an idea | Specified (proposed) — not implemented |
+| Requirements | Turn an idea into clear, testable requirements | Specified (proposed) — not implemented |
+| Architecture | Reason about structure and major technical decisions early | Specified (proposed) — not implemented |
+| Roadmaps | Break a product into an ordered, realistic plan of work | Specified (proposed) — not implemented |
+| Implementation guidance | Support building the software step by step | Specified (proposed) — not implemented |
+| Continuous learning | Help developers learn from the process as they build | Deferred — post-MVP |
 
 No feature should be described as available until it is implemented, tested,
 and released.
@@ -47,16 +47,19 @@ and released.
 ## Intended audience
 
 FORGE is intended for software developers who want help turning ideas into
-properly engineered software. More specific audience segments will be
-confirmed as the product definition matures; see
-[docs/product/product-overview.md](docs/product/product-overview.md).
+properly engineered software. The proposed launch segment — pending founder
+approval — is intermediate developers and independent builders starting new
+projects they intend to maintain; see
+[user-journeys.md](docs/product/user-journeys.md#2-who-forge-serves).
 
 ## Project status
 
 FORGE is in its **foundation stage**. The repository currently contains
 project documentation and structure only:
 
-- product, design, and architecture documentation;
+- product, design, and architecture documentation, including a drafted
+  product specification (definition, user journeys, MVP scope, mentor
+  behaviour, and requirements) awaiting founder approval;
 - a development roadmap covering milestones M0–M6;
 - contribution and licensing information;
 - the intended top-level layout for future applications and packages.
@@ -110,6 +113,11 @@ forge/
 
 - [Product vision](docs/product/vision.md)
 - [Product overview](docs/product/product-overview.md)
+- [Product definition](docs/product/product-definition.md)
+- [User journeys](docs/product/user-journeys.md)
+- [MVP scope](docs/product/mvp-scope.md)
+- [AI mentor experience](docs/product/mentor-experience.md)
+- [Product requirements](docs/product/requirements.md)
 - [Product principles](docs/product/principles.md)
 - [Development roadmap](docs/roadmap.md)
 - [Brand & UI design reference](docs/design/brand-ui-reference.md)

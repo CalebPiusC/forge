@@ -54,8 +54,12 @@ together.
 | — | Repository foundation structure (`apps/`, `packages/`, `docs/`, `assets/`) | Confirmed — established at project foundation; numbered record to be added as `0001` if the owner wishes it formalised |
 | — | Brand & UI Reference v1.0 (black-and-white identity, `#536DFE` accent, Geist Sans/Mono) | Confirmed — recorded in [docs/design/brand-ui-reference.md](../design/brand-ui-reference.md) |
 | — | MIT License | Proposed — file present in the repository root; copyright holder and year to be confirmed by the owner before finalising (see [LICENSE](../../LICENSE)) |
+| — | Product specification: definition, journeys, MVP scope, mentor behaviour, requirements | Proposed — drafted in Milestone 1.1 (see [docs/product](../product/product-overview.md#specification-documents)); decisions D1–D10 in [requirements.md](../product/requirements.md#11-unresolved-product-decisions) require founder input |
 
-No numbered decision records exist yet. Technology decisions — stack, API
+No numbered decision records exist yet. The product decisions raised by the
+M1.1 specification are numbered D1–D10 inside
+[requirements.md](../product/requirements.md#11-unresolved-product-decisions);
+they should be promoted to numbered records here once decided. Technology decisions — stack, API
 style, data store, authentication, AI provider, deployment — are open
 questions listed in the
 [architecture overview](../architecture/architecture-overview.md) and must
