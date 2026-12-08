@@ -7,6 +7,9 @@ needs no API key, no network and no new dependency**.
 
 **Status:** proposed, pending approval. **No task below has been started.**
 
+**Review findings:** [provider-design-review-findings.md](provider-design-review-findings.md)
+records the issues found preparing this for review and which were applied.
+
 **Inputs:** [ai-provider-architecture.md](../architecture/ai-provider-architecture.md),
 [provider-interface-spec.md](../architecture/provider-interface-spec.md),
 [provider-capability-matrix.md](../architecture/provider-capability-matrix.md),
@@ -57,25 +60,34 @@ flowchart LR
 
 ## 3. Tasks
 
-### P1 — Port types and the dialect projection
+### P1 — Port types, error taxonomy and the dialect assertion
 
 **Deliverable**
 
-- `apps/api/src/ai/ports.ts`: `ProviderPort` (named `ProviderAdapter` in the
-  spec), `ProviderRequest`, `ProviderEvent`, `Completion`, `Usage`,
-  `AdapterContext`, `CredentialHandle` interface, `ProviderErrorKind`.
-- `apps/api/src/ai/errors.ts`: `ProviderError` class, `classifyError` helpers,
-  the kind → HTTP status → `ERROR_CODES` mapping table as data.
-- Canonical schema type and one projection function per dialect, as pure
-  functions with no network.
+- `apps/api/src/ai/ports.ts`: `ProviderAdapter`, `ProviderRequest`,
+  `ProviderEvent`, `Completion`, `Usage`, `AdapterContext`, `CredentialHandle`,
+  `ProviderErrorKind`.
+- `apps/api/src/ai/errors.ts`: `ProviderError`, `classifyError` helpers, and the
+  kind → HTTP status → `ERROR_CODES` mapping table as data.
+- The canonical schema type, plus **`assertDialectCompatible(schema, dialect)`**
+  — not per-dialect rewrite functions (ADR-0027 §3, amendment; review finding
+  F2). The assertion fails loudly when a schema uses a construct the target
+  dialect rejects.
+- **The Zod strategy decision** (interface spec §5): settle whether the
+  canonical schema is authored in `zod/v4` and derived, or hand-written beside
+  the Zod 3 schemas. Whatever is chosen must ship with a test asserting the
+  derived/hand-written JSON Schema accepts a known-good fixture and rejects a
+  known-bad one, so drift is a test failure rather than a runtime surprise.
 
 **Tests** (no network, no mocks needed)
 
 - Every `ProviderErrorKind` maps to exactly one status and one code; a test
   enumerates the union so adding a kind without a mapping fails.
-- Projection: the canonical fixture schema produces a valid OpenAI-strict
-  document (all required, `additionalProperties: false`, no unsupported
-  keywords), and an unchanged document for Ollama.
+- The canonical fixture schema passes `assertDialectCompatible` for
+  `openai-strict` and `ollama-format`, and **fails** for a deliberately
+  non-conforming schema — the assertion must be able to fail, or it is
+  decorative.
+- The envelope schema accepts a known-good fixture and rejects a known-bad one.
 - `JSON.stringify` of a `CredentialHandle` stub contains no secret.
 - `packages/types` `ERROR_CODES` gains the eight provider codes; the existing
   `apiErrorSchema` still parses an error carrying one of them (**additive
@@ -84,8 +96,9 @@ flowchart LR
 **Independent** because it adds types and pure functions and changes no runtime
 behaviour. **Depends on:** nothing.
 
-**Size:** small. **Risk:** the Zod decision (interface spec §5) may change where
-the canonical schema is authored, not the shape of this task.
+**Size:** small. **Note:** projection is deliberately absent — see ADR-0027 §3
+and review finding F2. The seam is the assertion, so adding a rewrite later is a
+function body, not a refactor.
 
 ---
 
@@ -113,6 +126,11 @@ the canonical schema is authored, not the shape of this task.
 
 **Independent** because nothing calls it yet; fully tested against a fake
 `fetch`. **Depends on:** P1 (error kinds).
+
+**Guard test:** `http.ts` contains no provider name and no branch on provider
+identity — it is a transport, not an adapter. A source-level test asserts this,
+because the failure mode of a shared transport is that it quietly grows
+provider-specific behaviour (review Q3).
 
 **Size:** medium — this is the highest-value task in the plan, because every
 provider bug that is not a schema bug is a framing bug here.
@@ -299,7 +317,10 @@ for edge schemas; the projection test catches it in P1 rather than here.
 - Precedence: env set and session set → env wins, and `mode` reports
   `environment`.
 - `JSON.stringify(store.status(...))` contains no secret material.
-- `reveal()` appears in exactly one source file (a source-level test).
+- `reveal()` appears in exactly one source file (a source-level test) **and** a
+  runtime spy asserts it was called exactly once per outbound request. The
+  source test catches a new call site; the spy survives a file rename, which the
+  source test does not (review finding F8).
 - Setting a session key and restarting (re-instantiating the store) loses it;
   an env key does not.
 - A `none` provider returns `configured: true` with `mode: 'none'`.
@@ -372,11 +393,34 @@ valuable than the code.
 
 **Tests**
 
-- The suite itself is tested: a deliberately broken fake adapter fails every
-  check it should, so the harness cannot silently pass everything.
+- **The suite must be proven able to fail** — a precondition, not a nice-to-have.
+  A deliberately broken fake adapter is registered and the suite must report
+  exactly the expected failures. Without this test a misconfigured harness passes
+  everything and the suite is decorative (review finding, Q5).
 
 **Independent**, and it retires a whole class of "the new adapter works but
 forgot the 429 case" bugs.
+
+### P12 — Per-project usage accounting (**deferred, not part of this increment**)
+
+**Why it is listed.** NFR-060 requires per-project limits and NFR-061 requires a
+project's accumulated usage to be visible. Neither is delivered by P1–P11, and
+this plan previously implied otherwise (review finding F1). Listing it honestly
+is better than a coverage table that overstates.
+
+**Why it cannot be built here.** It needs persistence of usage events, and
+schema changes are out of scope for this phase. It belongs to **M3-T8** (cost,
+rate and timeout controls), which is where the roadmap already places it.
+
+**What this layer provides that P12 consumes unchanged:** `Usage` on every
+`Completion` (input, output, cached tokens, optional cost), plus the provider and
+model identity already recorded per call.
+
+**Deliverable when unblocked** — a `usage_events` table (or `modelMeta.usage`),
+a per-project rolling total, a configurable ceiling, and refusal with
+`PROVIDER_BUDGET_EXCEEDED` before a call is made.
+
+---
 
 ## 4. Definition of done for the increment
 
@@ -394,6 +438,13 @@ The provider layer is "done enough" for M3-T3 onward when:
    `provider`, `model` and token counts, and the answer to Q2
    (architecture §13) determines where those are stored.
 
+**Not in this definition of done, deliberately:** per-project usage and limits
+(P12), which need persistence and belong to M3-T8. NFR-060 and NFR-061 are
+therefore only _partly_ satisfied by this layer — per-call tokens and
+per-provider rate limiting, not per-project accumulation. This is stated here so
+the increment is not declared complete against requirements it does not meet
+(review finding F1).
+
 ## 5. Explicitly out of scope for this plan
 
 - Any mentor capability (discovery, requirements, architecture, roadmap) —
@@ -401,6 +452,7 @@ The provider layer is "done enough" for M3-T3 onward when:
 - Prompt templates and their versioning — M3-T2.
 - The evaluation harness with baselines — M3-T7 (P11 is a conformance harness
   for adapters, not a quality harness for prompts).
+- Per-project usage accounting — P12, M3-T8 (needs a schema change).
 - Streaming to the browser.
 - Anthropic and Gemini adapters — Phase C, after the contract is stable across
   two protocols.

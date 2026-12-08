@@ -45,9 +45,9 @@ The AI layer is **new code inside that structure**, not a new application.
 
 ```text
 packages/
-  provider-contract/        ← NEW. Types + Zod schemas + dialect projection.
-                              No network, no keys, no Fastify, no provider names.
-  types/                    ← unchanged in this phase
+  types/                    ← RECOMMENDED HOME (see §13 Q1). Wire-contract Zod
+                              schemas + dialect projection. No network, no keys,
+                              no Fastify, no provider names.
   security/                 ← unchanged
 apps/
   api/
@@ -67,17 +67,16 @@ apps/
     src/routes/             ← provider config + model catalog endpoints (Phase 3)
 ```
 
-**Why a package rather than a folder, for one piece only.** The Zod envelope
-schemas in `provider-contract` are needed by the API (to validate model output)
-and later by the web app (to render typed drafts) and by the evaluation harness.
-`packages/types` is the existing home for shared Zod schemas and is the natural
-alternative. The reason to keep them in `packages/provider-contract` instead is
-that the wire contract is not a domain type: it is a _projection_ of one, and it
-must be versioned independently of `artefactVersionSchema` (ADR-0008 requires a
-`schemaVersion` on every generated artefact). **This is a recommendation, not a
-settled decision** — it is recorded as an open question in §13, with the
-cheaper alternative stated. Nothing in the design changes if the answer is
-"put it in `packages/types`".
+**Where the wire contract lives is open (Q1).** The Zod envelope schemas are
+needed by the API (to validate model output), later by the web app (to render
+typed drafts) and by the evaluation harness, so they belong in a shared package.
+Two candidates: `packages/types`, which is already the shared-schema home, and a
+new `packages/provider-contract`, which would let the wire contract be versioned
+independently of `artefactVersionSchema` (ADR-0008 requires a `schemaVersion` on
+every generated artefact). **The recommendation is `packages/types` for the
+first increment** — a new workspace package for one file is not yet earned — and
+the reasoning is in §13 Q1. This is an open question, not a settled decision;
+nothing in the design changes if the answer is the other way, only a path.
 
 **No new runtime dependency is required.** Verified on 2026-12-06 against the
 pinned Node 22.22.3:
@@ -465,7 +464,9 @@ chase a wrong reference.
 
 Each has a recommendation; none is decided in this document. The one-page
 summary of what needs approval is
-[MVP recommendation](ai-provider-mvp-recommendation.md).
+[MVP recommendation](ai-provider-mvp-recommendation.md),
+and the issues found during review are in
+[review findings](provider-design-review-findings.md).
 
 **Q1 — Where does the wire contract live?** (`packages/provider-contract` vs
 `packages/types`). _Recommendation:_ `packages/types` for the first increment,
@@ -505,20 +506,20 @@ comfortable wait.
 
 ## 14. Requirements coverage
 
-| Requirement                                    | Where satisfied                  |
-| ---------------------------------------------- | -------------------------------- |
-| FR-080 record provider/model/promptVersion     | §6, ADR-0027 §Usage and metadata |
-| FR-081 developer sees which model              | §9 (`toPublicView`), ADR-0026    |
-| FR-082 evaluation fixture set                  | §10, ai-architecture §11         |
-| FR-083 prompt/model change needs justification | ai-architecture §10 (unchanged)  |
-| NFR-020 disclose what is sent                  | §9, ADR-0029 disclosure text     |
-| NFR-021 no secrets in project content          | §9 boundary 1                    |
-| NFR-022 keys configured server-side            | §7, ADR-0026                     |
-| NFR-024 logs never contain keys/content        | §9 boundary 3                    |
-| NFR-060 per-operation limits                   | §9, ADR-0027                     |
-| NFR-061 usage visible                          | §13 Q3, ADR-0027 §Usage          |
-| NFR-062 graceful degradation                   | §9, ADR-0027 §Error taxonomy     |
-| NFR-073 never returned to browser              | §9 boundary 2, tested            |
+| Requirement                                    | Where satisfied                                                                                                                |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| FR-080 record provider/model/promptVersion     | §6, ADR-0027 §Usage and metadata                                                                                               |
+| FR-081 developer sees which model              | §9 (`toPublicView`), ADR-0026                                                                                                  |
+| FR-082 evaluation fixture set                  | §10, ai-architecture §11                                                                                                       |
+| FR-083 prompt/model change needs justification | ai-architecture §10 (unchanged)                                                                                                |
+| NFR-020 disclose what is sent                  | §9, ADR-0028 §5 disclosure text                                                                                                |
+| NFR-021 no secrets in project content          | §9 boundary 1                                                                                                                  |
+| NFR-022 keys configured server-side            | §7, ADR-0026                                                                                                                   |
+| NFR-024 logs never contain keys/content        | §9 boundary 3                                                                                                                  |
+| NFR-060 per-project and per-user limits        | **Partly.** Per-provider rate limiting in §9; per-_project_ accumulation is M3-T8 (needs persistence — see review findings F1) |
+| NFR-061 project usage visible                  | **Partly.** Per-call tokens in ADR-0027 §Usage; per-project rolling total is M3-T8 (same reason)                               |
+| NFR-062 graceful degradation                   | §9, ADR-0027 §Error taxonomy                                                                                                   |
+| NFR-073 never returned to browser              | §9 boundary 2, tested                                                                                                          |
 
 ## 15. What this document does not do
 

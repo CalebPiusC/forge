@@ -67,6 +67,10 @@ const GROUPS = [
         path: 'docs/architecture/ai-provider-mvp-recommendation.md',
       },
       {
+        title: 'Provider design review findings',
+        path: 'docs/architecture/provider-design-review-findings.md',
+      },
+      {
         title: 'Security architecture',
         path: 'docs/architecture/security-architecture.md',
       },

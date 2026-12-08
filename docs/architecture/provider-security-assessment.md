@@ -9,7 +9,7 @@ before concluding.
 
 **Scope:** credentials only. Transport security generally is specified in
 [security-architecture.md](security-architecture.md); what the model may do with
-project content is addressed in §7 here and in ADR-0029.
+project content is addressed in §7 here and in ADR-0028 §5.
 
 ## 1. The requirement, stated honestly
 
@@ -181,7 +181,7 @@ things:
    prefetch, no health check on page load that transmits content. Health checks
    hit listing endpoints only.
 3. **The disclosure is permanent, not a dismissible banner** (NFR-020). Text
-   recorded in ADR-0029 so it cannot be softened in implementation.
+   recorded in ADR-0028 §5 so it cannot be softened in implementation.
 
 ## 8. Residual risks, stated
 
@@ -194,7 +194,7 @@ things:
 | User pastes a key into project content                                   | Low                  | Prompt-injection guidance; the key never appears in a mentor prompt by design, but FORGE cannot prevent a developer from typing their own key into a requirements draft |
 
 The last one is worth a UI note: the mentor input field should not be a
-suggested place for credentials, and ADR-0029 records the disclosure text.
+suggested place for credentials, and ADR-0028 §5 records the disclosure text.
 
 ## 9. Conclusion
 

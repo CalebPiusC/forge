@@ -43,7 +43,7 @@ export const DECISIONS: readonly Decision[] = [
     id: '0004',
     title: 'SQLite as the system of record for local deployment',
     status: 'Accepted',
-    statusDetail: 'Accepted (amended by ADR-0014 and ADR-0015)',
+    statusDetail: 'Accepted (amended by ADR-0014 and ADR-0015, then by ADR-0021)',
     path: 'docs/decisions/0004-sqlite-system-of-record.md',
   },
   {
@@ -78,7 +78,7 @@ export const DECISIONS: readonly Decision[] = [
     id: '0009',
     title: 'Installation-scoped identity for local deployment',
     status: 'Accepted',
-    statusDetail: 'Accepted for local deployment; extended by ADR-0016 for hosted',
+    statusDetail: 'Accepted (amended by ADR-0016, then by ADR-0021)',
     path: 'docs/decisions/0009-single-install-identity.md',
   },
   {
@@ -134,7 +134,7 @@ export const DECISIONS: readonly Decision[] = [
   },
   {
     id: '0017',
-    title: 'Per-user AI provider configuration (narrowed to a single local user)',
+    title: 'Per-user AI provider configuration with BYOK',
     status: 'Proposed',
     statusDetail: 'Proposed — storage model superseded by ADR-0026',
     path: 'docs/decisions/0017-ai-provider-configuration.md',
@@ -206,7 +206,7 @@ export const DECISIONS: readonly Decision[] = [
     id: '0027',
     title: 'The provider adapter contract',
     status: 'Proposed',
-    statusDetail: 'Proposed',
+    statusDetail: 'Proposed (amended in review: dialect projection deferred)',
     path: 'docs/decisions/0027-provider-adapter-contract.md',
   },
   {

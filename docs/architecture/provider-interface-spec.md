@@ -160,15 +160,32 @@ interface ProviderAdapter {
 }
 
 interface WireCapabilities {
-  readonly streaming: boolean
-  /** Whether the wire protocol supports a JSON schema, not whether a model honours it. */
+  /** CAN this protocol carry a schema at all? Never "does this model honour it". */
   readonly structuredOutput: boolean
+  /** Can this protocol stream at all? Per-model support lives in ModelDefinition. */
+  readonly streaming: boolean
   /** Whether the provider exposes a model listing endpoint. */
   readonly discovery: boolean
   /** Whether a credential is required at all. False only for local providers. */
   readonly requiresCredential: boolean
 }
 ```
+
+**One fact, one owner.** `structuredOutput` and `streaming` appear here _and_ on
+`ModelDefinition`, and that duplication is a real hazard: an OpenAI-compatible
+endpoint can carry a schema (protocol: true) while a specific model behind it
+cannot honour it (model: false). The rule that resolves it:
+
+> The adapter answers **"can this protocol express X?"**.
+> The registry answers **"does this model support X?"**.
+> **Every runtime decision reads the model entry, never the adapter flag.**
+
+The adapter flags exist only so a request can be rejected before it is built
+(there is no point projecting a schema for a protocol that cannot carry one).
+A model whose entry says `structuredOutput: false` is refused at resolution with
+`PROVIDER_CAPABILITY_UNSUPPORTED`, even when its protocol supports schemas. This
+is tested: a model flag `false` on a protocol flag `true` must be refused, not
+attempted.
 
 **Amendment to ADR-0007.** ADR-0007 listed `usage(completion)` as a fourth
 member. It is removed and replaced by `Completion.usage`, because usage arrives

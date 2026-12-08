@@ -1,6 +1,6 @@
 # 0027 — The provider adapter contract
 
-- **Status:** Proposed
+- **Status:** Proposed (amended in review: dialect projection deferred)
 - **Date:** 2026-12-06
 - **Related:** ADR-0007, ADR-0008, ADR-0017, ADR-0025, ADR-0026
 - **Amends:** ADR-0007 (the interface members and the capability descriptor)
@@ -68,16 +68,27 @@ retries; it performs exactly one network attempt.
 JSON fails schema validation with a misleading error**, and the honest message is
 "the model ran out of output budget".
 
-### 3. One schema, projected per dialect
+### 3. One canonical schema, with a dialect seam
 
-The request carries a `CanonicalSchema` (name, version, JSON Schema). The adapter
-projects it to its provider's dialect before sending. Projection is a pure
-function per dialect, tested in CI.
+The request carries a `CanonicalSchema` (name, version, JSON Schema). The
+canonical schema is authored to the strictest rules (all properties required,
+`additionalProperties: false`, no composition keywords), so providers that allow
+more simply accept it unchanged. Modelling optionality as required-with-`null`
+is the price of a single contract.
 
-The canonical schema is authored to the strictest rules (all properties
-required, `additionalProperties: false`, no composition keywords), and providers
-that allow more simply pass it through. Modelling optionality as
-required-with-`null` is the price of a single contract.
+**Amendment (review F2): projection is deferred; the assertion ships.** Under
+the MVP provider set — Ollama, OpenAI, Groq, OpenRouter — a canonical schema
+authored to strict rules is accepted **unchanged** by every in-scope provider.
+The only dialects that require a rewrite are Gemini's narrower subset at Phase C.
+Building rewrite functions now would be an abstraction with no MVP consumer and
+no failing test that could prove it correct.
+
+So the adapter call site is `assertDialectCompatible(schema, dialect)`, which
+fails loudly when the schema uses a construct the target dialect rejects.
+`projectForDialect()` is added behind the same call site when Phase C lands, and
+its first version is then written against a real failing fixture. This changes no
+guarantee: validation (ADR-0008) is untouched and the schema reaches every
+provider.
 
 **Unresolved, and stated as such:** whether the canonical schema is authored in
 `zod/v4` and derived with `z.toJSONSchema()`, or hand-written beside the existing
