@@ -71,6 +71,10 @@ const GROUPS = [
         path: 'docs/architecture/provider-design-review-findings.md',
       },
       {
+        title: 'P1 implementation notes',
+        path: 'docs/architecture/ai-provider-p1-notes.md',
+      },
+      {
         title: 'Security architecture',
         path: 'docs/architecture/security-architecture.md',
       },

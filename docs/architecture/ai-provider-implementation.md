@@ -10,6 +10,9 @@ needs no API key, no network and no new dependency**.
 **Review findings:** [provider-design-review-findings.md](provider-design-review-findings.md)
 records the issues found preparing this for review and which were applied.
 
+**Implementation notes:** [ai-provider-p1-notes.md](ai-provider-p1-notes.md) records what
+P1 actually decided once it was built, including two departures from this plan.
+
 **Inputs:** [ai-provider-architecture.md](../architecture/ai-provider-architecture.md),
 [provider-interface-spec.md](../architecture/provider-interface-spec.md),
 [provider-capability-matrix.md](../architecture/provider-capability-matrix.md),

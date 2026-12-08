@@ -18,18 +18,12 @@ export const apiErrorSchema = z.object({
 
 export type ApiError = z.infer<typeof apiErrorSchema>
 
-/** Error codes the MVP can return. Extended as capabilities land. */
-export const ERROR_CODES = {
-  VALIDATION_FAILED: 'VALIDATION_FAILED',
-  NOT_FOUND: 'NOT_FOUND',
-  PROJECT_NOT_FOUND: 'PROJECT_NOT_FOUND',
-  ARTEFACT_IMMUTABLE: 'ARTEFACT_IMMUTABLE',
-  CONFLICT: 'CONFLICT',
-  CONFIGURATION_INVALID: 'CONFIGURATION_INVALID',
-  INTERNAL: 'INTERNAL',
-} as const
-
-export type ErrorCode = (typeof ERROR_CODES)[keyof typeof ERROR_CODES]
+/**
+ * Error codes live in `./error-codes.ts` so the provider layer can extend the
+ * taxonomy without this file growing a second concern. Re-exported here so
+ * every existing `import { ERROR_CODES } from '@forge/types'` is unchanged.
+ */
+export { ERROR_CODES, type ErrorCode } from './error-codes.js'
 
 /** Response body returned by the health endpoint. */
 export const healthResponseSchema = z.object({
