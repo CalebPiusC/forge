@@ -1,6 +1,13 @@
 # packages/ui — design tokens and shared components
 
-Design tokens implementing the approved
+> **Status: implementing a superseded accent.** These tokens still contain the
+> electric blue accent `#536DFE`. The approved brand direction is now
+> monochrome ([ADR-0029](../../docs/decisions/0029-brand-monochrome-and-tagline.md));
+> the tokens have **not** been updated because the UI is frozen. Do not treat
+> `--forge-accent` as approved brand direction, and do not change it without an
+> approved UI task.
+
+Design tokens implementing the
 [FORGE Brand & UI Design Reference](../../docs/design/brand-ui-reference.md).
 
 ## Contents
@@ -13,9 +20,9 @@ Design tokens implementing the approved
 ## Rules
 
 - **Components never fetch data.** Data lives in applications; this package renders.
-- **No colour outside the approved palette.** The accent marks interaction and state; it is not decoration.
+- **No colour outside the approved palette.** The committed accent marks interaction and state; it is not decoration. It is scheduled for removal — see the status note above.
 - **Focus is never removed.** Every interactive element keeps a visible focus ring (`--forge-focus-*`).
-- **Contrast is measured, not assumed.** `#536DFE` on white is 4.21:1, so the accent is not used for normal-size body text (NFR-032).
+- **Contrast is measured, not assumed.** `#536DFE` on white is 4.21:1, so the accent is not used for normal-size body text (NFR-032). Under the restated NFR-032 this applies to every colour pair, including whatever replaces the accent — monochrome is not automatically compliant.
 
 ## Consuming tokens
 

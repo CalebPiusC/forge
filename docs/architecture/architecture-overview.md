@@ -19,7 +19,7 @@ open, so that future decisions can be made explicitly and recorded in
 | Authentication | Proposed — ADR-0009 (installation-scoped, no accounts) |
 | Deployment | Proposed — ADR-0014 (hybrid: hosted default, local supported) |
 | AI provider or model | Abstraction proposed — ADR-0007; default provider still open |
-| Visual foundation | Confirmed — monochrome identity, `#536DFE` accent, Geist Sans/Mono (see [design reference](../design/brand-ui-reference.md)) |
+| Visual foundation | Confirmed — monochrome identity with no accent colour, Geist Sans/Mono (see [design reference](../design/brand-ui-reference.md); accent superseded by [ADR-0029](../decisions/0029-brand-monochrome-and-tagline.md)) |
 | Delivery sequencing | Confirmed — milestones M0–M6 in the [roadmap](../roadmap.md) |
 
 ## Detailed architecture documents

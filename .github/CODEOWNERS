@@ -1,0 +1,35 @@
+# Code owners for FORGE.
+#
+# Format: <pattern> <owner>...
+#
+# The owner is the repository owner's GitHub account. This was verified from
+# commit history and the authenticated account, not assumed.
+#
+# IMPORTANT: this file only has an effect once the repository requires review
+# from code owners on the default branch. That is a branch-protection setting,
+# which must be enabled in the GitHub UI by the owner — committing this file
+# does not enable it. Do not describe code-owner review as active before then.
+
+# Default: every path is owned by the maintainer.
+*                       @CalebPiusC
+
+# Governance, policy and release control. Changes here define how the project
+# is run, so they should not be made without the owner reviewing them.
+/.github/               @CalebPiusC
+/CODE_OF_CONDUCT.md     @CalebPiusC
+/CONTRIBUTING.md        @CalebPiusC
+/SECURITY.md            @CalebPiusC
+/SUPPORT.md             @CalebPiusC
+/LICENSE                @CalebPiusC
+/docs/decisions/        @CalebPiusC
+/docs/release-policy.md @CalebPiusC
+
+# Brand and identity. Approved values live in the design reference; changes to
+# either require the owner's approval, not only a code review.
+/docs/design/           @CalebPiusC
+/docs/brand/            @CalebPiusC
+/assets/                @CalebPiusC
+
+# Enforcement and CI. A change here can weaken a check, so it needs the owner.
+/.github/workflows/     @CalebPiusC
+/scripts/               @CalebPiusC

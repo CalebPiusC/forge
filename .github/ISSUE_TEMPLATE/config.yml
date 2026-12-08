@@ -1,0 +1,15 @@
+# Issue template chooser configuration.
+#
+# Discussion links are deliberately absent: GitHub Discussions is disabled on
+# this repository, so a link to it would lead nowhere.
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/CalebPiusC/forge/security/advisories/new
+    about: Do not open a public issue for a vulnerability. Private reporting goes through a security advisory.
+  - name: Read the documentation
+    url: https://github.com/CalebPiusC/forge/tree/main/docs
+    about: Product definition, requirements, architecture, and decision records.
+  - name: Contributing guide
+    url: https://github.com/CalebPiusC/forge/blob/main/CONTRIBUTING.md
+    about: How to propose a change, the standards it must meet, and the AI co-authorship policy.

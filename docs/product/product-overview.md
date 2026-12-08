@@ -12,12 +12,14 @@ continuous learning.
 | | |
 | --- | --- |
 | Product name, tagline, and one-line description | Confirmed |
-| Intended capabilities and audience below | Proposed direction, pending owner approval in detail |
+| Capability direction below | Confirmed in direction; MVP scope still per [mvp-scope.md](mvp-scope.md) |
 | Product specification (definition, journeys, MVP, requirements) | Drafted in Milestone 1.1 — see [delivered specification](#specification-documents) |
-| Implementation | Not started — no features exist yet |
+| Implementation | **Partial** — a runnable foundation exists; no AI capability yet. See [current state](#what-exists-today) |
 
-Nothing in this document describes shipped functionality. Every capability
-listed is planned.
+Nothing in this document describes an AI capability as shipped: none is. Where
+something exists in the repository it is named as such, and where it is only
+specified or planned it says so. The authoritative account of progress is the
+[roadmap](../roadmap.md), not this document.
 
 ## Problem
 
@@ -39,9 +41,47 @@ existing codebases, learning projects) it is designed for. No segment should
 be treated as decided until it is recorded in
 [docs/decisions](../decisions/README.md).
 
-## Intended capabilities
+## What exists today
 
-These are the stages of the journey FORGE is intended to support. Each is a
+A short, checkable statement of the current state. The
+[roadmap](../roadmap.md) is authoritative; this is a summary.
+
+| Exists | Does not exist |
+| --- | --- |
+| A workspace with two applications (web, API) and two marketing/public surfaces | Any AI capability — no discovery, requirements, architecture or roadmap generation |
+| Creating, listing, reading, renaming and deleting a local project | Repository integration, progress tracking, or repository understanding |
+| A local SQLite database with versioned migrations | AI-agent supervision or review of agent-produced work |
+| Loopback-only binding, host allowlisting and required-origin enforcement | Security analysis of user code |
+| Continuous integration: format, typecheck, build, tests, site export | Accounts, authentication, or a hosted service |
+| A provider port, error taxonomy and schema-dialect assertion (design + contract, no adapter) | Any release or versioned tag |
+
+Note the last row carefully: a **provider abstraction** exists as a contract.
+That is not an AI feature and must not be described as one.
+
+## Vision-level capabilities and their stage
+
+The journey has grown beyond the original five stages. The list below places
+every capability against its stage, so no reader can mistake a long-term
+ambition for a shipped feature.
+
+| Capability | Stage | Notes |
+| --- | --- | --- |
+| Discovery, requirements, architecture, roadmap generation | **MVP** | Specified; not implemented |
+| Implementation guidance | **MVP** | Specified; not implemented |
+| Continuous learning | Post-MVP | Deferred by the MVP scope |
+| Project context and structural understanding | Post-MVP | Needs the generated artefacts first |
+| Repository integration and progress tracking | Post-MVP | Deferred by [ADR-0018](../decisions/0018-build-scope.md) |
+| AI-agent supervision and review | Long-term | Needs repository understanding |
+| Security and quality intelligence | Long-term | Deeper analysis deferred beyond MVP |
+| Engineering review against requirements and architecture | Long-term | Extends continuous learning |
+
+The categories are described in the [roadmap](../roadmap.md#product-direction-beyond-the-milestones),
+which also states which milestone each depends on. They are product-direction
+categories, **not** additional milestones.
+
+## Intended capabilities (MVP journey)
+
+These are the stages of the journey the MVP is intended to support. Each is a
 product intention, not an existing feature.
 
 ### Discovery
@@ -83,6 +123,10 @@ assumed, and what to carry into the next decision or project.
   is out of scope unless a future decision record says otherwise.
 - Planned capabilities must not be presented as available until they are
   implemented, tested, and released.
+- The broader long-term vision does not widen the MVP. The binding constraints
+  — deferred repository integration, no repository modification, local-first,
+  SQLite only — are listed in [vision.md](vision.md#mvp-boundaries-remain-unchanged)
+  and are not restated here.
 
 ## Open questions
 

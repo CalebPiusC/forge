@@ -1,0 +1,61 @@
+name: AI co-authorship
+
+# Rejects AI agents listed as commit co-authors (CONTRIBUTING.md, "AI
+# co-authorship"). FORGE permits AI coding assistants; it does not permit an
+# agent to hold authorship, because authorship means a human is accountable.
+#
+# This is a separate workflow rather than a step in `ci.yml` on purpose: it can
+# be marked as a required status check on its own, and a documentation-only
+# change does not need to re-run the build to be blocked for the wrong reason.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  coauthors:
+    name: No AI-agent co-authors
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The check needs the commits in the pull request, not a single
+          # squashed tree. `0` fetches full history so the whole range is
+          # visible.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          # No `cache: pnpm` and no `pnpm install`: the script has no
+          # dependencies. Installing the workspace here would add a minute to a
+          # check that needs none.
+          node-version: 22
+
+      - name: Check commit authors
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          # Pull request: every commit the PR adds.
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          # Push: every commit the push adds. `before` is the tip before the
+          # push, so this covers a violation anywhere in a multi-commit push —
+          # `sha~1..sha` only ever saw the last commit.
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            range="$PR_BASE..$PR_HEAD"
+          elif [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            range="$PUSH_BEFORE..$PUSH_AFTER"
+          else
+            # First push, or a discarded `before`. Do not skip enforcement: with
+            # no base, inspect the entire history reachable from the pushed
+            # commit.
+            range="$PUSH_AFTER"
+          fi
+          echo "Event: $EVENT_NAME — checking $range"
+          node scripts/check-ai-coauthors.mjs --range "$range"

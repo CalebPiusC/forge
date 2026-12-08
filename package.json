@@ -17,6 +17,8 @@
     "test": "turbo run test",
     "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,md,json}\"",
+    "check:coauthors": "node scripts/check-ai-coauthors.mjs",
+    "test:scripts": "node --test \"scripts/__tests__/**/*.test.mjs\"",
     "clean": "turbo run clean && rm -rf node_modules",
     "postinstall": "turbo run build --filter=@forge/types --filter=@forge/security",
     "dev:site": "turbo run build --filter=@forge/types && turbo run dev --filter=@forge/site",
