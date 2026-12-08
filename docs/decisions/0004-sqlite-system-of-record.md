@@ -1,12 +1,17 @@
 # 0004 — SQLite as the system of record for local deployment
 
-- **Status:** Accepted (amended by ADR-0014 and ADR-0015)
+- **Status:** Accepted (amended by ADR-0014 and ADR-0015, then by ADR-0021)
 - **Date:** 2026-12-06
 - **Amendment note:** the original recommendation had SQLite serve the MVP
   while PostgreSQL was deferred. Hybrid deployment (ADR-0014) scopes SQLite
   explicitly to **local** deployment and assigns PostgreSQL to **hosted**
   deployment (ADR-0015). The reasoning below is preserved as written; read it
   with that scope in mind.
+- **Amendment note (ADR-0021):** the hosted deployment is withdrawn, so the
+  PostgreSQL half of the 0014/0015 amendment is void. SQLite is the only store
+  for the whole product, and no second dialect exists. The original
+  recommendation is therefore restored in effect; read the 0014/0015 note as
+  historical.
 - **Related:** ADR-0005 (project data model), [data architecture](../architecture/data-architecture.md)
 - **Product decisions:** resolves the persistence half of D2; D8 (retention) remains open
 

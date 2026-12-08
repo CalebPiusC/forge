@@ -1,8 +1,18 @@
 # 0017 — Per-user AI provider configuration with BYOK
 
-- **Status:** Proposed — extends ADR-0007
+- **Status:** Proposed — **storage model superseded by [ADR-0026](0026-provider-credential-storage.md)**
 - **Date:** 2026-12-06
-- **Related:** ADR-0006, ADR-0007, ADR-0008, ADR-0014, [AI architecture](../architecture/ai-architecture.md)
+- **Amendment note:** this record was written when ADR-0014 required a hosted
+  deployment. [ADR-0021](0021-local-first-product-direction.md) removed hosted
+  access, accounts and multi-tenancy, so §3's four-mode storage table and §4's
+  envelope encryption describe storage that no longer exists. Read them as
+  **superseded by ADR-0026**, which keeps two modes (environment, session) and no
+  at-rest persistence. Everything else in this record remains in force and is
+  unaffected: BYOK as the primary model, no resale of model access, a provider
+  registry, explicit user selection, the "never returned to the browser" rule,
+  the failure matrix and the cost-visibility rules. The title says "per-user"; the product has one user, so read
+  it as "per-installation".
+- **Related:** ADR-0006, ADR-0007, ADR-0008, ADR-0021, ADR-0025, ADR-0026, ADR-0027, [AI architecture](../architecture/ai-architecture.md)
 - **Founder-approved inputs:** multiple providers, configurable by the user;
   local installation and hosted access both required.
 

@@ -10,6 +10,18 @@ behaviour specified in
 (orchestration boundary), ADR-0007 (provider abstraction) and ADR-0008
 (structured output contract).
 
+**Amendment note (2026-12-06).** This document was written before the local-first
+decision (ADR-0021) and before any provider research. Two sections are narrowed
+by later records: the configuration table in §4.1 by
+[ADR-0026](../decisions/0026-provider-credential-storage.md) (two modes, no
+at-rest persistence), and the provider roadmap in §4.2 by
+[ADR-0025](../decisions/0025-provider-scope.md) (Ollama is in the first
+increment, not post-MVP). The provider-level detail this document defers —
+adapter contract, model metadata, resilience, dialects — is specified in
+[ai-provider-architecture.md](ai-provider-architecture.md) and the
+[interface spec](provider-interface-spec.md). Sections 1–3 and 5–11 below are
+unchanged and remain the specification.
+
 ## 1. The governing principle
 
 > The model proposes; the application validates; the developer approves.
@@ -108,6 +120,11 @@ Design rules:
 
 ### 4.1 Provider configuration
 
+> **Amended by [ADR-0026](../decisions/0026-provider-credential-storage.md).**
+> The hosted rows below describe storage that ADR-0021 removed. The operative
+> configuration is **environment** and **session** modes only, with no at-rest
+> persistence. The rules beneath the table are unchanged.
+
 Finalised in ADR-0017. **Bring-your-own-key is the primary model in both
 deployments**; FORGE does not resell model access in the MVP.
 
@@ -126,11 +143,18 @@ matrix and cost visibility rules.
 
 ### 4.2 Provider roadmap
 
+> **Amended by [ADR-0025](../decisions/0025-provider-scope.md).** Local models are
+> promoted from post-MVP into the **first increment**, because a cloud-only
+> mentor contradicts the local-first premise of ADR-0021. The phased scope is:
+> Ollama + OpenAI first, Groq + OpenRouter as configuration on the same adapter,
+> Anthropic + Gemini after the contract is stable.
+
 | Provider class | Status | Note |
 | --- | --- | --- |
-| One initial cloud provider | MVP | Chosen by configuration, not baked into domain |
-| Additional cloud providers | Post-MVP | Adapter plus evaluation fixtures |
-| Local model (Ollama and similar) | Post-MVP | Same interface, no cloud dependency |
+| Local model (Ollama and similar) | **MVP (first increment)** | Same interface, no cloud dependency, no credential |
+| One initial cloud provider (OpenAI) | **MVP (first increment)** | Chosen by configuration, not baked into domain |
+| Additional cloud providers (Groq, OpenRouter) | **MVP (cheap addition)** | Registry entries on the OpenAI-compatible adapter |
+| Anthropic, Gemini | Post-MVP phase C | One distinct adapter each |
 | Self-hosted models | Long-term | Adapter; capability limitations expected |
 
 ## 5. Context assembly
@@ -269,6 +293,12 @@ A change to prompts, models or adapters reports a delta. Regression requires
 explicit justification (FR-083).
 
 ## 12. Open AI decisions
+
+> **Resolved by [ADR-0028](../decisions/0028-absent-and-failing-provider-behaviour.md)**
+> except item 4. Decisions 1–3 are answered there: no default provider or model
+> (§1), cheaper-model default with the choice stated (§2), and token counts
+> always with dollar estimates only when a price is known (§3). Decision 4
+> (evaluation depth) remains open and belongs to M3-T7.
 
 Requiring founder input, with options in the final report:
 

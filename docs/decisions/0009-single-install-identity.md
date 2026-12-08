@@ -1,12 +1,16 @@
 # 0009 — Installation-scoped identity for local deployment
 
-- **Status:** Accepted for local deployment; extended by ADR-0016 for hosted
+- **Status:** Accepted (amended by ADR-0016, then by ADR-0021)
 - **Date:** 2026-12-06
 - **Amendment note:** the original record assumed this was the only identity
   model. Hybrid deployment (ADR-0014) requires accounts for hosted use.
   ADR-0016 introduces a single identity interface with two implementations,
   so this record describes the **local** implementation and remains correct
   within that scope.
+- **Amendment note (ADR-0021):** accounts are withdrawn, so ADR-0016 is
+  superseded and the hosted implementation it introduced no longer exists.
+  This record is again the **only** identity model: a per-install session
+  cookie that exists for CSRF and origin protection, not authentication.
 - **Related:** ADR-0004, [security architecture](../architecture/security-architecture.md)
 - **Product decision:** implements D2 (single-user first release)
 
