@@ -216,10 +216,17 @@ export const DECISIONS: readonly Decision[] = [
     statusDetail: 'Proposed',
     path: 'docs/decisions/0028-absent-and-failing-provider-behaviour.md',
   },
+  {
+    id: '0029',
+    title: 'Brand direction: monochrome accent, and one canonical tagline',
+    status: 'Accepted',
+    statusDetail: 'Accepted — founder-confirmed on 2026-12-06',
+    path: 'docs/decisions/0029-brand-monochrome-and-tagline.md',
+  },
 ]
 
 export const DECISION_COUNTS = {
-  Accepted: 9,
+  Accepted: 10,
   Proposed: 15,
   Superseded: 4,
 } as const

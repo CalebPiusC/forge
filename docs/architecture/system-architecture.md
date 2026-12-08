@@ -339,7 +339,7 @@ in the ADRs named in section 10.
 | FR-074 explanation on request | ADR-0007 adapter call with `intent=explain`; no artefacts required |
 | FR-076 uncertainty stated | ADR-0008 `confidence` field, validated as required |
 | NFR-003 save confirmation | ADR-0004 — local SQLite write, no network round trip |
-| NFR-032 accent contrast | [design reference](../design/brand-ui-reference.md); §6 component rules |
+| NFR-032 measured contrast | [design reference](../design/brand-ui-reference.md); §6 component rules; restated by [ADR-0029](../decisions/0029-brand-monochrome-and-tagline.md) §5 |
 | NFR-040 usable without external docs | §9 cross-cutting concerns; in-product guidance is an M2 deliverable |
 | NFR-042 AI content distinguishable | ADR-0008 `created_by = mentor` on every version |
 | NFR-043 approved vs draft visible | ADR-0005 — state derived from approval events, never a mutable flag |

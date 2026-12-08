@@ -1,11 +1,29 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/branding/forge-readme-banner.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/branding/forge-readme-banner-light.png">
+  <img src="assets/branding/forge-readme-banner-light.png" alt="FORGE — the wordmark over a structure drawn as a wireframe on the left, resolving into a machined solid on the right. From an idea to an engineered product." width="100%">
+</picture>
+
 # FORGE
 
-> From an idea to an engineered product.
+> **From an idea to an engineered product.**
 
-FORGE is an open-source, AI-powered software engineering companion that helps
-developers transform ideas into properly engineered software through discovery,
-requirements, architecture, roadmaps, implementation guidance, and continuous
-learning.
+FORGE is an open-source, AI-powered software engineering companion. It carries a
+project from idea through discovery, requirements, architecture and planning into
+implementation — and develops the developer along the way.
+
+[![CI](https://github.com/CalebPiusC/forge/actions/workflows/ci.yml/badge.svg)](https://github.com/CalebPiusC/forge/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%E2%89%A522.5-black)](package.json)
+[![Status: pre--release](https://img.shields.io/badge/status-pre--release-black)](docs/roadmap.md)
+
+> **Where FORGE is going.** The MVP plans a project and guides its build. The
+> confirmed long-term direction extends that into understanding an existing
+> codebase, tracking progress against the plan, reviewing work produced by AI
+> agents, and identifying security and quality risks —
+> [vision](docs/product/vision.md) and
+> [roadmap](docs/roadmap.md#product-direction-beyond-the-milestones). **None of
+> that is implemented**, and none of it is in the MVP.
 
 ## The problem
 
@@ -54,20 +72,28 @@ projects they intend to maintain; see
 
 ## Project status
 
-FORGE is in its **foundation stage**. The repository currently contains
-project documentation and structure only:
+FORGE is in its **foundation stage** and is **pre-release**. No version has
+been published and there is no hosted instance to try — FORGE runs on your
+machine, against a database file you own.
 
-- product, design, and architecture documentation, including a drafted
-  product specification (definition, user journeys, MVP scope, mentor
-  behaviour, and requirements) awaiting founder approval;
-- a development roadmap covering milestones M0–M6;
-- contribution and licensing information;
-- the intended top-level layout for future applications and packages.
+What exists:
 
-A first runnable increment exists: you can start the application locally,
-create a project from its idea, rename it, and see it listed. There is no AI
-functionality yet, no release has been published, and there is no hosted
-instance to try — FORGE runs on your machine, against a database file you own.
+- **A first runnable increment.** You can start the application locally, create
+  a project from its idea, rename it, delete it, and see it listed.
+- **The engineering record.** Product, design and architecture documentation,
+  including a drafted product specification (definition, user journeys, MVP
+  scope, mentor behaviour and requirements) awaiting founder approval, and a
+  development roadmap covering milestones M0–M6.
+- **The project scaffolding.** Contribution and release governance, continuous
+  integration, and the top-level layout for applications and packages.
+
+What does not exist yet:
+
+- **No AI functionality.** The provider integration is the next milestone; see
+  the [decision records](docs/decisions/README.md).
+- **No release.** Nothing is versioned, tagged, or supported as a version.
+- **No accounts or authentication.** The application is single-user and local,
+  and enforces that it cannot be reached from another machine.
 
 ## Technology status
 
@@ -115,15 +141,18 @@ curl -X POST http://127.0.0.1:3001/v1/projects \
 
 ### Other commands
 
-| Command             | What it does                                            |
-| ------------------- | ------------------------------------------------------- |
-| `pnpm build`        | Build every package and application, including the site |
-| `pnpm test`         | Run the test suites                                     |
-| `pnpm typecheck`    | Type-check without emitting                             |
-| `pnpm format`       | Format with Prettier                                    |
-| `pnpm dev:site`     | Run only the marketing site on port 3002                |
-| `pnpm build:site`   | Static-export the marketing site to `apps/site/out`     |
-| `pnpm preview:site` | Serve the static export on port 3003, as a host would   |
+| Command                | What it does                                            |
+| ---------------------- | ------------------------------------------------------- |
+| `pnpm build`           | Build every package and application, including the site |
+| `pnpm test`            | Run the test suites                                     |
+| `pnpm typecheck`       | Type-check without emitting                             |
+| `pnpm format`          | Format with Prettier                                    |
+| `pnpm format:check`    | Check formatting without writing                        |
+| `pnpm test:scripts`    | Run the repository-level check tests (`scripts/`)       |
+| `pnpm check:coauthors` | Check commits for AI-agent co-authorship                |
+| `pnpm dev:site`        | Run only the marketing site on port 3002                |
+| `pnpm build:site`      | Static-export the marketing site to `apps/site/out`     |
+| `pnpm preview:site`    | Serve the static export on port 3003, as a host would   |
 
 `pnpm dev` starts only the API and the workspace. The marketing site is a
 separate application and is not part of the local development loop.
@@ -189,21 +218,28 @@ forge/
 ├── packages/
 │   ├── ui/             # Design tokens and shared components
 │   ├── config/         # Shared TypeScript configuration
+│   ├── security/       # Bind, host and origin guards shared by the servers
 │   └── types/          # Domain types and Zod schemas
 ├── docs/
 │   ├── product/        # Vision, product overview, principles
 │   ├── architecture/   # Architecture overview and decisions
-│   ├── design/         # Brand and UI design reference
+│   ├── design/         # Brand and UI design reference (approved)
+│   ├── brand/          # Brand identity and design direction
+│   ├── governance/     # GitHub settings the workflow depends on
 │   └── decisions/      # Architecture/decision records
 ├── assets/
-│   ├── branding/       # Approved FORGE brand assets
-│   └── mascot/         # FORGE mascot assets
+│   ├── branding/       # Logo, README banner and social preview (none committed yet)
+│   └── mascot/         # Mascot assets (none committed yet)
 ├── scripts/            # Repository tooling
+│   └── __tests__/      # Tests for repository tooling
 ├── .github/
-│   ├── workflows/      # Continuous integration
-│   └── ISSUE_TEMPLATE/ # Issue templates
+│   ├── workflows/      # CI and the co-authorship check
+│   └── ISSUE_TEMPLATE/ # Issue forms
 ├── README.md
 ├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+├── SUPPORT.md
 ├── LICENSE
 └── .gitignore
 ```
@@ -220,6 +256,8 @@ forge/
 - [Product principles](docs/product/principles.md)
 - [Development roadmap](docs/roadmap.md)
 - [Brand & UI design reference](docs/design/brand-ui-reference.md)
+- [Brand identity](docs/brand/brand-identity.md)
+- [Design direction](docs/brand/design-direction.md)
 - [Architecture overview](docs/architecture/architecture-overview.md)
 - [System architecture](docs/architecture/system-architecture.md)
 - [Data architecture](docs/architecture/data-architecture.md)
@@ -239,24 +277,77 @@ forge/
 - [Technology stack recommendation](docs/architecture/technology-stack.md)
 - [Decision records](docs/decisions/README.md)
 - [Contributing guide](CONTRIBUTING.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Support](SUPPORT.md)
 
-## Approved brand direction
+## What makes FORGE different
 
-FORGE's approved visual identity is black and white with a single electric
-blue accent (`#536DFE`), set in Geist Sans and Geist Mono. Full guidance —
-spacing, components, navigation, marketing/application distinction, and
-mascot usage — is in
-[docs/design/brand-ui-reference.md](docs/design/brand-ui-reference.md).
+Tools that generate code optimise for output. FORGE optimises for
+**understanding**: what the problem is, what must be true for a solution to
+work, what was decided and why, and what changes when the idea changes. That
+record is what makes software explainable, maintainable and safe to change —
+and it is the part most tools skip.
+
+Three commitments follow from that, and they constrain the product:
+
+- **The developer decides.** FORGE proposes and records; it never approves a
+  consequential change on your behalf.
+- **Evidence over assertion.** A capability described as working is one you can
+  run. Planned work is labelled as planned.
+- **Built in the open.** The reasoning is in the repository — decisions,
+  requirements, and the limits of what exists.
+
+## Brand
+
+FORGE's approved identity is **monochrome**: black, white, charcoal and neutral
+greys, with restrained metallic detail in imagery and no accent colour.
+Hierarchy comes from weight, scale, contrast and rule weight — not hue. Type is
+Geist Sans and Geist Mono. The approved tagline is _From an idea to an
+engineered product._
+
+The move from the previously approved electric-blue accent is recorded in
+[ADR-0029](docs/decisions/0029-brand-monochrome-and-tagline.md). **The design
+tokens still contain the old accent value** — switching them restyles the
+application, so it is a separate, approved change rather than a documentation
+edit.
+
+| Document                                                       | Purpose                                                                    |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| [Brand & UI Reference v1.0](docs/design/brand-ui-reference.md) | Approved values — colours, typography, mascot, marketing/application split |
+| [Brand identity](docs/brand/brand-identity.md)                 | Purpose, positioning, audience, personality, voice, tagline                |
+| [Design direction](docs/brand/design-direction.md)             | Visual principles, graphic language, accessibility, contribution policy    |
+| [Brand index](docs/brand/README.md)                            | Status of each document, open items, asset status                          |
+
+The brand is **specified, not implemented**: no application styling was changed
+by this documentation, and the UI is frozen pending review.
 
 ## Contributing
 
-Contributions are welcome. Please read the
-[contributing guide](CONTRIBUTING.md) before opening an issue or submitting a
-change — it covers how to get involved, branch and commit conventions, and
-testing expectations.
+Contributions are welcome, in documentation, design, code, and issue discussion
+alike. Start with the [contributing guide](CONTRIBUTING.md) — it covers the
+workflow, branch and commit conventions, the standards a pull request must
+meet, the **AI co-authorship policy**, and how contributor levels work.
+
+Two things to know before you open a pull request:
+
+- **AI tools are allowed; AI authorship is not.** Author commits under your own
+  name. The check is automated and runs in CI.
+- **Claims must be verifiable.** If it is described as working, it runs.
+
+Also please read the [Code of Conduct](CODE_OF_CONDUCT.md). For questions that
+are not bugs or proposals, see [SUPPORT.md](SUPPORT.md); for vulnerabilities,
+[SECURITY.md](SECURITY.md).
+
+## Reporting a vulnerability
+
+FORGE is a local, single-user application with no accounts. If you find a
+vulnerability, **do not open a public issue**: report it privately. The
+supported-version table, the reporting steps and the response targets are in
+[SECURITY.md](SECURITY.md). The runtime security model — loopback binding,
+host validation and required origins — is described under
+[Security](#security) above.
 
 ## License
 
-FORGE is proposed for release under the MIT License; see [LICENSE](LICENSE).
-The copyright holder and year in that file are to be confirmed by the
-repository owner before the license is finalised for a first release.
+MIT — see [LICENSE](LICENSE). Copyright (c) 2026 pius caleb.

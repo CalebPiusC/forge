@@ -163,8 +163,26 @@ requirements:
 | --- | --- |
 | NFR-030 | Shipped surfaces meet WCAG 2.2 AA, including 4.5:1 text contrast and 3:1 for UI components and focus indicators. |
 | NFR-031 | The full journey is operable by keyboard alone. |
-| NFR-032 | The accent `#536DFE` is not used for normal-size text on white, consistent with the measured 4.21:1 contrast in the [design reference](../design/brand-ui-reference.md). |
+| NFR-032 | Every foreground/background pair used for text, focus indicators or interactive boundaries meets NFR-030's ratios **as measured**, not as assumed. No colour is exempt: a colour that fails on one surface is not used there for that purpose. (Restated 2026-12-06 — see note below.) |
 | NFR-033 | Motion respects `prefers-reduced-motion`. |
+
+> **NFR-032 was restated on 2026-12-06** by
+> [ADR-0029](../decisions/0029-brand-monochrome-and-tagline.md) §5. The original
+> text named electric blue `#536DFE` and its measured 4.21:1 contrast on white.
+> The owner has since directed a monochrome identity, so a requirement written
+> around one specific accent colour no longer describes the product.
+>
+> What changed: the **brand assertion**. What was preserved and generalised: the
+> **accessibility obligation**. The clause "no colour is exempt" now requires a
+> contrast measurement for *whatever* carries text, focus or interaction — which
+> is strictly stronger than a rule about one colour, and it is what allows a
+> monochrome palette to be held to the same standard without assuming that
+> monochrome is automatically compliant.
+>
+> **This is a requirement, not an implementation status.** The shipped tokens in
+> `packages/ui/src/tokens.css` still contain `#536DFE`; the UI is frozen and has
+> not adopted the new direction. NFR-032 governs what must be true of a shipped
+> surface, and the current surfaces have not yet been re-verified against it.
 
 ### 3.5 Usability and honesty
 
@@ -271,7 +289,8 @@ reviewed pull request.
 
 - [ ] Automated accessibility checks pass on the shipped surfaces.
 - [ ] The full journey is completable by keyboard.
-- [ ] Contrast requirements in NFR-030 and NFR-032 verified.
+- [ ] Contrast measured for every text, focus-indicator and interactive-boundary
+      colour pair (NFR-030, NFR-032). Measured, not assumed.
 
 ### ACC-10 — Honest interface
 
@@ -294,8 +313,10 @@ reviewed pull request.
 
 - Documentation and product definition only in this milestone; no stack
   selection, no code, no dependencies.
-- The approved brand direction is fixed: monochrome identity, `#536DFE`
-  accent, Geist Sans and Geist Mono.
+- The approved brand direction is monochrome — black, white, charcoal and
+  neutral greys, with restrained metallic detail — set in Geist Sans and Geist
+  Mono. There is no accent colour
+  ([ADR-0029](../decisions/0029-brand-monochrome-and-tagline.md)).
 - Open-source project under the licence in [LICENSE](../../LICENSE), whose
   copyright line remains pending owner confirmation.
 - No invented integrations: GitHub integration is not an MVP feature.

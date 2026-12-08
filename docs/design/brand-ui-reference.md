@@ -22,16 +22,19 @@ rather than filling the gap.
 | | |
 | --- | --- |
 | Brand & UI Reference v1.0 | Approved |
-| Visual identity, accent colour, typefaces | Approved — recorded below |
+| Visual identity, typefaces | Approved — recorded below |
+| Accent colour | **Amended** — monochrome, per [ADR-0029](../decisions/0029-brand-monochrome-and-tagline.md); `#536DFE` superseded |
 | Spacing system | Approved as a systematic spacing system; step values are recommended below pending confirmation |
 | Component guidelines, navigation, marketing/application split, mascot usage | Approved as direction; detailed specifications recorded below as recommendations |
 | Logo and mascot asset files | Open — not yet committed to `assets/` |
-| Implementation | No UI exists yet |
+| Implementation | Partially implemented — application shell and project views exist; see the [roadmap](../roadmap.md) |
 
 ## Approved brand identity
 
 - **Name:** FORGE
-- **Tagline:** From an idea to an engineered product.
+- **Tagline:** From an idea to an engineered product. _Confirmed as the single
+  approved tagline by [ADR-0029](../decisions/0029-brand-monochrome-and-tagline.md)._
+  "Shape ideas into software" is **not** a primary tagline.
 - **Positioning:** An open-source, AI-powered software engineering companion
   that helps developers transform ideas into properly engineered software
   through discovery, requirements, architecture, roadmaps, implementation
@@ -53,9 +56,24 @@ Consequences, applied as rules:
 - The identity must work in pure black on white and in pure white on black.
   Any asset that only works in one mode is incomplete.
 
-### 2. Electric blue accent
+### 2. Accent colour
 
-**Approved.** The single accent colour is electric blue:
+> **Amended by [ADR-0029](../decisions/0029-brand-monochrome-and-tagline.md)
+> (founder-confirmed, 2026-12-06).** The owner has directed a **monochrome**
+> identity — black, white, charcoal and neutral greys, with restrained metallic
+> detail in imagery. **`#536DFE` is no longer the approved accent, and no bright
+> accent colour is approved.**
+>
+> The subsection below is preserved unedited because an approved value is not
+> deleted, only superseded. Read it as historical.
+>
+> **Implementation is deferred.** The tokens in `packages/ui/src/tokens.css`
+> still contain `#536DFE`; the UI is frozen and no restyling was done under this
+> amendment. What carries interaction and focus in a monochrome interface is
+> open question B1 in ADR-0029, and it has an accessibility obligation attached.
+
+**Superseded (electric blue accent) — kept for context.** The single accent
+colour was electric blue:
 
 | Token | Value |
 | --- | --- |

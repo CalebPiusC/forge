@@ -1,0 +1,95 @@
+name: Feature request
+description: Propose a new capability or an improvement to an existing one
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        FORGE is built from decisions, not from a backlog of requests. A
+        proposal that describes the **problem** is far more useful than one that
+        describes only the solution — the solution may be recorded as a decision
+        record in `docs/decisions/`.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched existing issues and discussions, and this is not a duplicate.
+          required: true
+        - label: I checked `docs/decisions/` — this may already be a settled decision or a recorded open question.
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem does this solve, and who has it? Describe the situation you are in, not the feature you want.
+      placeholder: |
+        When I ..., I cannot ..., so ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: The behaviour you would like to see. How does it fit FORGE's journey — discovery, requirements, architecture, planning, implementation guidance, learning?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of FORGE does this concern?
+      multiple: true
+      options:
+        - Developer application (apps/web)
+        - API (apps/api)
+        - Marketing site (apps/site)
+        - Shared packages
+        - Documentation
+        - Brand and design
+        - Tooling and CI
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches you considered, and why this one is preferable. "None" is an acceptable answer, but say so deliberately.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      description: How large do you believe this change is?
+      options:
+        - Small — a focused improvement
+        - Medium — a new capability
+        - Large — crosses several areas or changes an approach
+        - Unsure
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I would be willing to work on this.
+          required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Mockups, references, prior art, or anything else that helps evaluate the proposal.
+    validations:
+      required: false

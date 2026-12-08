@@ -13,6 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The AI co-authorship step reads commit messages across the whole
+          # pull request range, which a depth-1 clone cannot resolve.
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v4
 
@@ -30,6 +34,37 @@ jobs:
 
       - name: Decision index is current
         run: node scripts/generate-decisions.mjs --check
+
+      # Repository-level checks are not owned by any package, so `turbo run
+      # test` does not reach them. They have no dependencies and run on plain
+      # node.
+      - name: Repository check tests
+        run: pnpm run test:scripts
+
+      - name: AI co-authorship on this branch
+        env:
+          # A pull request checks every commit it adds, from the merge base to
+          # the head.
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          # A push checks every commit the push added. `before` is the tip
+          # *before* the push, so `before..sha` covers all of them — including
+          # a violation that is not the final commit, which `sha~1..sha` misses.
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            range="$PR_BASE..$PR_HEAD"
+          elif [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            range="$PUSH_BEFORE..$PUSH_AFTER"
+          else
+            # First push to a branch, or a forced update whose `before` was
+            # discarded: there is no base to diff against. Rather than skipping
+            # enforcement, inspect the whole history of the pushed commit.
+            range="$PUSH_AFTER"
+          fi
+          node scripts/check-ai-coauthors.mjs --range "$range"
 
       - name: Typecheck
         run: pnpm run typecheck

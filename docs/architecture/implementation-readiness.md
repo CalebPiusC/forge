@@ -59,8 +59,10 @@ accepted technical records. No item here depends on an open question.
 ### 3.2 Web application shell
 
 - Next.js App Router with `(marketing)` and `(workspace)` route groups.
-- Design tokens in `packages/ui`: monochrome scale, `#536DFE` accent, 4 px
-  spacing scale, Geist Sans/Mono.
+- Design tokens in `packages/ui`: monochrome scale, 4 px spacing scale, Geist
+  Sans/Mono. The committed tokens also carry a `#536DFE` accent that the
+  approved direction has since superseded — removing it is a UI change, not part
+  of this plan (see [ADR-0029](../decisions/0029-brand-monochrome-and-tagline.md)).
 - Navigation rail reflecting the journey stages.
 - Accessibility baseline: keyboard reachability, visible focus, contrast rules
   from the design reference.

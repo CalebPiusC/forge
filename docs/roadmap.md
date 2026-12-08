@@ -23,11 +23,18 @@ until its acceptance criteria are met and reviewed.
 | --- | --- | --- | --- |
 | M0 | Repository foundation | Complete — merged into `main` | — |
 | M1 | Product specification and architecture | Complete in substance — M1.1, M1.2 and M1.3 delivered; ADR approval outstanding | M0 |
-| M2 | Core application foundation | Not started | M1 |
-| M3 | AI engineering engine | Not started | M1, M2 |
+| M2 | Core application foundation | **In progress** — majority delivered and merged; three tasks open | M1 |
+| M3 | AI engineering engine | **In progress (contract only)** — provider port and error taxonomy merged; no AI capability exists | M1, M2 |
 | M4 | Project execution and GitHub integration | Not started | M2, M3 |
 | M5 | Learning and engineering review | Not started | M3, M4 |
 | M6 | Testing, deployment and public release | Not started | M2–M5 |
+
+**Status was reconciled against the repository on 2026-12-06.** Each task below
+carries its evidence. A task is only marked complete if the code is on `main`
+and tested; documentation that describes a capability is not evidence that the
+capability exists. The
+[product-direction section](#product-direction-beyond-the-milestones) records
+where the long-term vision sits relative to these milestones.
 
 ---
 
@@ -192,7 +199,13 @@ must be resolved before the M1 technology decisions are recorded.
 
 ## M2 — Core application foundation
 
-**Status:** Not started
+**Status:** In progress — the foundation and the vertical slice are delivered
+and merged; three tasks remain open.
+
+**Delivered (evidence in the task table):** workspace tooling, design tokens,
+web shell, API skeleton with migrations, shared types, the create/read/rename/
+delete project slice, and CI covering format, decisions, typecheck, build,
+tests and the static site export.
 
 ### Objectives
 
@@ -219,23 +232,29 @@ must be resolved before the M1 technology decisions are recorded.
 
 ### Tasks
 
-| ID | Task |
-| --- | --- |
-| M2-T1 | Initialise workspace tooling and shared configuration |
-| M2-T2 | Implement design tokens and base components in `packages/ui` |
-| M2-T3 | Implement the web application shell and navigation |
-| M2-T4 | Implement the API skeleton, error contract, and configuration |
-| M2-T5 | Define shared domain types in `packages/types` |
-| M2-T6 | Implement the create/read project vertical slice |
-| M2-T7 | Add database migrations for the slice (per M1 decision) |
-| M2-T8 | Add CI pipeline with required checks |
-| M2-T9 | Document local setup; add `.env.example` |
-| M2-T11 | Implement repository interfaces with SQLite and PostgreSQL implementations |
-| M2-T12 | Add repository contract test suite running against both dialects |
-| M2-T13 | Implement the identity seam with the local installation implementation |
-| M2-T14 | Implement project deletion and permanent removal behind one configurable recovery period (period pending D8a) |
-| M2-T15 | Implement Markdown + JSON export and validated import |
-| M2-T10 | Add tests for the slice: unit, API integration, and one UI test |
+| ID | Task | Status | Evidence |
+| --- | --- | --- | --- |
+| M2-T1 | Initialise workspace tooling and shared configuration | **Complete** | `pnpm-workspace.yaml`, `turbo.json`, `packages/config` |
+| M2-T2 | Implement design tokens and base components in `packages/ui` | **Complete** | `packages/ui/src/tokens.css`, `cn.ts` |
+| M2-T3 | Implement the web application shell and navigation | **Complete** | `apps/web/src/app/layout.tsx`, projects list and detail routes |
+| M2-T4 | Implement the API skeleton, error contract, and configuration | **Complete** | `apps/api/src/app.ts`, `errors.ts`, `config.ts` |
+| M2-T5 | Define shared domain types in `packages/types` | **Complete** | 7 modules under `packages/types/src`, Zod-validated |
+| M2-T6 | Implement the create/read project vertical slice | **Complete** | `apps/api/src/routes/projects.ts`; `GET/POST/PATCH/DELETE /projects` |
+| M2-T7 | Add database migrations for the slice (per M1 decision) | **Complete** | `schema_migrations` table in `persistence/database.ts` |
+| M2-T8 | Add CI pipeline with required checks | **Complete** | `.github/workflows/ci.yml` — the workflow exists and runs; see the note on required checks below |
+| M2-T9 | Document local setup; add `.env.example` | **Complete** | `apps/api/.env.example`; README "Running FORGE locally" |
+| M2-T10 | Add tests for the slice: unit, API integration, and one UI test | **Complete** | 244 tests across the workspace; `apps/api/src/__tests__/integration` |
+| M2-T11 | Implement repository interfaces with SQLite and PostgreSQL implementations | **Superseded** | [ADR-0021](decisions/0021-local-first-product-direction.md) decided **SQLite only**. A second dialect was removed from scope, not deferred. |
+| M2-T12 | Add repository contract test suite running against both dialects | **Superseded** | Follows M2-T11 — with one dialect there is no "both" |
+| M2-T13 | Implement the identity seam with the local installation implementation | **Not done** | [ADR-0009](decisions/0009-single-install-identity.md) defines the seam; no implementation exists |
+| M2-T14 | Implement project deletion and permanent removal behind one configurable recovery period | **Partial** | Deletion is implemented as a soft delete (`deleted_at`); the recovery period is **not approved** (open as D8a) and no purge exists |
+| M2-T15 | Implement Markdown + JSON export and validated import | **Not done** | No export or import route exists |
+
+**On M2-T8 "required checks".** The CI pipeline exists and runs, which is what
+this task asked for. Whether the checks are *required* is a repository setting,
+not a file, and it could not be verified or configured with the available token
+— see [GitHub settings](governance/github-settings.md). Do not describe the
+checks as required until that is confirmed.
 
 ### Dependencies
 
@@ -257,7 +276,14 @@ must be resolved before the M1 technology decisions are recorded.
 
 ## M3 — AI engineering engine
 
-**Status:** Not started
+**Status:** In progress — **contract only**. The provider port, error taxonomy,
+canonical schema and dialect assertion are merged ([PR
+#7](https://github.com/CalebPiusC/forge/pull/7)). **No AI capability exists**:
+there is no adapter, no prompt, no model call, and no generated artefact.
+
+This distinction matters more than any other status in this roadmap. A provider
+abstraction is a contract that a future implementation satisfies. It is not a
+feature, and it must never be described as one.
 
 ### Objectives
 
@@ -280,18 +306,23 @@ must be resolved before the M1 technology decisions are recorded.
 
 ### Tasks
 
-| ID | Task |
-| --- | --- |
-| M3-T1 | Implement the AI provider abstraction and configuration |
-| M3-T2 | Implement prompt and model versioning with stored artefacts |
-| M3-T3 | Implement discovery flow and structured output schema |
-| M3-T4 | Implement requirements generation and validation |
-| M3-T5 | Implement architecture assistance and decision capture |
-| M3-T6 | Implement roadmap generation and task decomposition |
-| M3-T7 | Build the evaluation harness with baseline fixtures |
-| M3-T8 | Implement cost, rate, and timeout controls |
-| M3-T9 | Implement redaction and privacy controls |
-| M3-T10 | Document AI failure modes and user-facing behaviour |
+| ID | Task | Status | Evidence / note |
+| --- | --- | --- | --- |
+| M3-T1 | Implement the AI provider abstraction and configuration | **Partial** | `apps/api/src/ai/` — port, types, credential handle, dialect assertion. **No adapter and no configuration UI.** |
+| M3-T2 | Implement prompt and model versioning with stored artefacts | **Not done** | No prompt or model version is recorded anywhere |
+| M3-T3 | Implement discovery flow and structured output schema | **Not done** | Specified in [requirements.md](product/requirements.md); not implemented |
+| M3-T4 | Implement requirements generation and validation | **Not done** | Specified; not implemented |
+| M3-T5 | Implement architecture assistance and decision capture | **Not done** | Specified; not implemented |
+| M3-T6 | Implement roadmap generation and task decomposition | **Not done** | Specified; not implemented |
+| M3-T7 | Build the evaluation harness with baseline fixtures | **Not done** | — |
+| M3-T8 | Implement cost, rate, and timeout controls | **Not done** | The error taxonomy classifies a `timeout` ([ADR-0028](decisions/0028-absent-and-failing-provider-behaviour.md)); nothing enforces one |
+| M3-T9 | Implement redaction and privacy controls | **Not done** | — |
+| M3-T10 | Document AI failure modes and user-facing behaviour | **Complete** | [ADR-0028](decisions/0028-absent-and-failing-provider-behaviour.md) — the state model and the text are specified |
+
+**On M3-T10 being complete while nothing is built.** This task asked for
+documentation of failure behaviour, and that documentation exists and is
+reviewed. It does not imply that any failure can currently occur, because no
+provider call exists to fail.
 
 ### Dependencies
 
@@ -311,7 +342,13 @@ must be resolved before the M1 technology decisions are recorded.
 
 ## M4 — Project execution and GitHub integration
 
-**Status:** Not started
+**Status:** Not started — deferred beyond the MVP by
+[ADR-0018](decisions/0018-build-scope.md).
+
+This milestone also carries the **Repository Integration & Progress Tracking**
+product-direction area: understanding repository structure, and comparing actual
+implementation against the planned work. That extension is scope within M4, not
+a separate milestone, and it does not move M4 into the MVP.
 
 ### Objectives
 
@@ -359,6 +396,10 @@ must be resolved before the M1 technology decisions are recorded.
 ## M5 — Learning and engineering review
 
 **Status:** Not started
+
+This milestone carries two product-direction areas — **Engineering Review &
+Learning** and most of **Project Context & Intelligence** — because both need the
+same thing: the generated artefacts plus what was actually built.
 
 ### Objectives
 
@@ -455,6 +496,90 @@ must be resolved before the M1 technology decisions are recorded.
 
 ---
 
+## Product direction beyond the milestones
+
+The milestones above were written around the MVP journey: plan a project, then
+build it with guidance. The confirmed **long-term** vision is broader — it
+extends from planning into understanding, evaluating and improving software that
+already exists (see [vision.md](product/vision.md)).
+
+This section places that broader direction against the existing milestones. The
+categories are **product-direction areas, not new milestones**. No milestone is
+added, renamed or renumbered here, and nothing in this section is a commitment
+to build it.
+
+| Area | What it covers | Where it lands |
+| --- | --- | --- |
+| **Foundation** | Project creation, local data, architecture, core infrastructure | **M2** — largely delivered; three tasks open |
+| **AI Engineering Engine** | Provider infrastructure, discovery, requirements, architecture and roadmap generation | **M3** — contract merged, capability not started |
+| **Project Context & Intelligence** | Project context, structural awareness, relationships between planned and existing work | **M5**, extended: needs M3 artefacts before it can compare anything |
+| **Repository Integration & Progress Tracking** | GitHub integration, repository understanding, progress against plan | **M4**, extended: progress tracking is the second half of M4, and depends on repository understanding |
+| **AI Agent Supervision** | Reviewing work produced by AI agents: mistakes, missing requirements, unnecessary complexity, actionable feedback | **Beyond M6** — after M4 provides repository access and M5 provides the review engine |
+| **Security & Quality Intelligence** | Vulnerability analysis, dependency checks, code quality, risk and remediation guidance | **M6** (partial) and beyond: M6 covers FORGE's own security review; analysing *user* code is later |
+| **Engineering Review & Learning** | Evaluating a project against its own requirements and architecture, explaining decisions, improving practice | **M5** — this is what M5 already describes |
+| **Testing, Deployment & Release** | Reliability, performance, security validation, documentation and release readiness | **M6** — unchanged |
+
+### What the mapping means
+
+- **Four areas map onto existing milestones** (Foundation→M2, AI engine→M3,
+  Engineering review→M5, Testing and release→M6). Those milestones already
+  describe them; nothing is added.
+- **Three areas extend an existing milestone rather than creating one**
+  (Project context, Repository integration, Security and quality). The extension
+  is scope *within* a milestone, and it must be reviewed before it is built.
+- **One area sits beyond the current milestone plan entirely** (AI Agent
+  Supervision). It depends on both repository access and the review engine, so
+  it cannot be scheduled before them.
+
+### Sequence and dependencies
+
+```text
+M2 Foundation ──► M3 AI Engineering Engine ──► M5 Engineering Review & Learning
+                        │                              │
+                        └──────► M4 Repository ────────┤
+                                 Integration &         │
+                                 Progress Tracking     ▼
+                                                 AI Agent Supervision
+                                                 Security & Quality Intelligence
+                                                       (beyond M6)
+M6 Testing, Deployment & Release ── depends on M2–M5
+```
+
+The dependency is the point: **supervising agent-produced work needs something
+to compare it against.** That thing is the plan — requirements, architecture and
+roadmap — captured as structured data. Without M3 there is no reference point,
+which is why the later capabilities are sequenced rather than promised.
+
+### Constraints that still bind
+
+The broader vision does not relax any founder-approved constraint. In
+particular:
+
+- **Repository integration remains deferred beyond the MVP**
+  ([ADR-0018](decisions/0018-build-scope.md)). The Repository Integration area
+  above is a post-MVP milestone (M4), not a licence to start it.
+- **Read-only repository access stays out of the MVP**, even though later
+  capabilities need it — it pulls authentication, webhooks and token storage
+  into scope.
+- **FORGE never writes to a user's repository.**
+- **Local-first, SQLite only** ([ADR-0021](decisions/0021-local-first-product-direction.md)).
+  Security and code-quality analysis of user code must not assume a server.
+
+### Status of every area
+
+Every area above is **planned or long-term**. None is implemented:
+
+| Area | Status |
+| --- | --- |
+| Foundation | In progress — majority delivered |
+| AI Engineering Engine | Contract only |
+| Project Context & Intelligence | Not started |
+| Repository Integration & Progress Tracking | Not started — deferred beyond MVP |
+| AI Agent Supervision | Not started — long-term |
+| Security & Quality Intelligence | Not started — long-term |
+| Engineering Review & Learning | Not started — post-MVP (M5) |
+| Testing, Deployment & Release | Not started (M6) |
+
 ## How work flows
 
 Every milestone follows the same workflow, so progress does not accumulate
@@ -480,5 +605,7 @@ not when its tasks are merely started.
 - [Product overview](product/product-overview.md)
 - [Principles](product/principles.md)
 - [Architecture overview](architecture/architecture-overview.md)
+- [GitHub settings required for the workflow above](governance/github-settings.md)
+- [Brand direction](decisions/0029-brand-monochrome-and-tagline.md)
 - [Brand & UI design reference](design/brand-ui-reference.md)
 - [Decision records](decisions/README.md)
