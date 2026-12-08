@@ -232,6 +232,7 @@ forge/
 - [AI provider implementation plan](docs/architecture/ai-provider-implementation.md)
 - [AI provider MVP recommendation](docs/architecture/ai-provider-mvp-recommendation.md)
 - [Provider design review findings](docs/architecture/provider-design-review-findings.md)
+- [P1 implementation notes](docs/architecture/ai-provider-p1-notes.md)
 - [Security architecture](docs/architecture/security-architecture.md)
 - [Deployment architecture](docs/architecture/deployment-architecture.md)
 - [Implementation readiness](docs/architecture/implementation-readiness.md)
