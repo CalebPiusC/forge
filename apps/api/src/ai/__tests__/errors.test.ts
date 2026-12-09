@@ -292,4 +292,22 @@ describe('error codes are additive to the shared envelope', () => {
     expect(ERROR_CODES.VALIDATION_FAILED).toBe('VALIDATION_FAILED')
     expect(ERROR_CODES.INTERNAL).toBe('INTERNAL')
   })
+
+  it('carries MENTOR_OUTPUT_INVALID as a distinct code (ADR-0008)', () => {
+    expect(ERROR_CODES.MENTOR_OUTPUT_INVALID).toBe('MENTOR_OUTPUT_INVALID')
+    // It must not alias VALIDATION_FAILED: the caller's request was well formed
+    // and the model's answer was not, which are different messages to the user.
+    expect(ERROR_CODES.MENTOR_OUTPUT_INVALID).not.toBe(ERROR_CODES.VALIDATION_FAILED)
+  })
+
+  it('does not make MENTOR_OUTPUT_INVALID look like a provider code', () => {
+    // It is raised after a successful provider call, so prefixing it PROVIDER_
+    // would imply the provider failed. The count assertion above depends on it.
+    expect(ERROR_CODES.MENTOR_OUTPUT_INVALID.startsWith('PROVIDER_')).toBe(false)
+  })
+
+  it('keeps every error code unique', () => {
+    const values = Object.values(ERROR_CODES)
+    expect(new Set(values).size).toBe(values.length)
+  })
 })

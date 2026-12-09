@@ -11,6 +11,8 @@ import { z } from 'zod'
  *
  * - `PROVIDER_*` mirror the eight classified failure kinds one to one, so the
  *   provider layer never has to invent a code at a call site.
+ * - `MENTOR_OUTPUT_INVALID` is not a provider failure either: the provider
+ *   succeeded and FORGE rejected the content (ADR-0008).
  * - `PROVIDER_CAPABILITY_UNSUPPORTED` is a ninth entry with **no** classified
  *   kind. It is a refusal made *before* a request is built (the selected model
  *   cannot honour the operation), not a provider failure. Keeping it distinct
@@ -38,6 +40,20 @@ export const ERROR_CODES = {
 
   // ---- Refusal raised before a request is built ---------------------------
   PROVIDER_CAPABILITY_UNSUPPORTED: 'PROVIDER_CAPABILITY_UNSUPPORTED',
+
+  // ---- Model output that failed FORGE's own validation ---------------------
+  /**
+   * The model answered, and the answer did not pass validation (ADR-0008).
+   *
+   * Distinct from `VALIDATION_FAILED`, which is a malformed *request* from the
+   * browser. Here the caller's input was fine and the provider returned
+   * something FORGE refused to accept. Naming it separately is what lets the
+   * interface say "the model's response did not pass our checks, nothing was
+   * saved" rather than blaming the developer for their own input.
+   *
+   * Nothing is written when this is raised (ADR-0006 rule 4).
+   */
+  MENTOR_OUTPUT_INVALID: 'MENTOR_OUTPUT_INVALID',
 } as const
 
 export type ErrorCode = (typeof ERROR_CODES)[keyof typeof ERROR_CODES]
