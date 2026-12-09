@@ -124,6 +124,21 @@ export interface AdapterContext {
   readonly fetch: typeof globalThis.fetch
   /** Per-attempt deadline, applied by the HTTP layer. */
   readonly timeoutMs: number
+  /**
+   * The caller's cancellation, forwarded rather than interpreted.
+   *
+   * This does **not** contradict the rule that adapters never own abort
+   * semantics: the adapter does not decide when to abort, it only passes this
+   * to the transport so a request already in flight stops when the layer above
+   * gives up. Without it, cancellation could not reach `fetch` at all, because
+   * the adapter is what builds the `TransportRequest` that carries the signal.
+   *
+   * It lives on `AdapterContext` and not on `ProviderRequest` because a request
+   * is a data object that may be logged or stored, and a signal is neither.
+   *
+   * Absent means "no caller cancellation" — the deadline still applies.
+   */
+  readonly signal?: AbortSignal
 }
 
 /**
