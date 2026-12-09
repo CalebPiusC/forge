@@ -217,8 +217,10 @@ describe('reveal() has exactly one call site', () => {
    * `reveal()`. It is intentionally paired with a runtime assertion in the HTTP
    * layer (P2), because a source test alone breaks under a rename.
    *
-   * The definition itself lives in `credential-handle.ts` and is therefore
-   * excluded; so is the test directory.
+   * Three files are excluded besides the test directory: the definition itself
+   * (`credential-handle.ts`), the interface that declares it (`ports.ts`), and
+   * the outbound transport (`http.ts`) — the single sanctioned call site, added
+   * in P2. `http.ts` can only appear here once; any second caller fails.
    */
   it('is called from no source file other than its definition', () => {
     const offenders: string[] = []
@@ -226,6 +228,7 @@ describe('reveal() has exactly one call site', () => {
     for (const file of walk(AI_SRC)) {
       if (file.endsWith(join('ai', 'credential-handle.ts'))) continue
       if (file.endsWith(join('ai', 'ports.ts'))) continue // the interface declares it
+      if (file.endsWith(join('ai', 'http.ts'))) continue // the single call site (P2)
       const source = readFileSync(file, 'utf8')
       // `reveal()` the call, not the declaration or a doc mention.
       if (/\.reveal\(\)/.test(source)) offenders.push(file)
