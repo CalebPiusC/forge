@@ -55,7 +55,8 @@ apps/
       ports.ts              ← ProviderPort interface + request/response types
       registry.ts           ← provider definitions, capability metadata, model catalogue
       credentials.ts        ← CredentialStore: env mode, session mode, "none"
-      http.ts               ← one fetch wrapper: timeout, abort, retry, redaction
+      http.ts               ← one fetch wrapper: timeout, abort, redaction
+                              (no retry — ADR-0027 §5 puts it in a decorator)
       errors.ts             ← provider error taxonomy → AppError codes
       routing.ts            ← task → (provider, model) resolution
       adapters/
@@ -322,12 +323,21 @@ schema-level guard, not a review convention, and it is the test that makes
   "version": 1,
   "defaults": { "providerId": "ollama", "modelId": "qwen3:8b" },
   "tasks": { "requirements.draft": { "providerId": "openai", "modelId": "gpt-…" } },
-  "baseUrls": { "ollama": "http://127.0.0.1:11434" }
+  "baseUrls": { "ollama": { "host": "127.0.0.1", "port": 11434 } }
 }
 ```
 
-`baseUrls` is the one place a developer-supplied URL can appear, and only for
-Ollama, validated as loopback (§9 of the security assessment).
+`baseUrls` is the one place a developer-supplied endpoint can appear, and only
+for Ollama, validated as loopback (§9 of the security assessment).
+
+**Implemented as host plus port, not a URL string** (ADR-0026 §2.8): the shape
+above is indicative and was written before `requireLoopbackAddress` was
+consulted. That rule takes a bare address, accepts only `127.0.0.1` and `::1`,
+and rejects `localhost` — so a full URL cannot be the stored value without
+either relaxing the rule or parsing before validating. Storing
+`{ "host": "127.0.0.1", "port": 11434 }` means a scheme, path or remote host is
+not representable, and the URL is composed at request time with IPv6 literals
+bracketed. The port is bounded to 1–65535 and defaults to 11434.
 
 ## 8. Streaming
 

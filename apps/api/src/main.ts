@@ -2,6 +2,7 @@ import { assertBoundToLoopback, UnsafeBindError } from '@forge/security'
 import type { AddressInfo } from 'node:net'
 import { buildApp } from './app.js'
 import { loadConfig, ConfigurationError } from './config.js'
+import { ConfigurationError as ProviderConfigurationError } from './ai/provider-config.js'
 
 async function main(): Promise<void> {
   let config
@@ -16,7 +17,19 @@ async function main(): Promise<void> {
     throw error
   }
 
-  const app = await buildApp({ config })
+  let app
+  try {
+    app = await buildApp({ config })
+  } catch (error) {
+    // A provider configuration file that cannot be trusted stops the process
+    // before it serves a request (NFR-071), rather than failing a mentor
+    // operation later. The offending file has already been preserved.
+    if (error instanceof ProviderConfigurationError) {
+      console.error(`FORGE could not start: ${error.message}`)
+      process.exit(1)
+    }
+    throw error
+  }
 
   const shutdown = async (signal: string): Promise<void> => {
     app.log.info({ signal }, 'shutting down')

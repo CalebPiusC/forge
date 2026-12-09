@@ -147,13 +147,14 @@ provider bug that is not a schema bug is a framing bug here.
 - `apps/api/src/ai/registry.ts`: `ProviderDefinition` and `ModelDefinition` for
   Ollama and OpenAI with real capability metadata (context window, output
   ceiling, dialect, streaming, pricing or none). Ollama's `credential: 'none'`.
-- `apps/api/src/ai/routing.ts`: `resolve(task, override?) → RouteResolution`
-  with `source` recorded.
+- `apps/api/src/ai/routing.ts`: `resolveRoute(task, selection, override?) →
+RouteResolution` with `source` recorded as `explicit` or `task-default`.
 
 **Tests**
 
-- Resolution order: explicit beats task default beats provider default; no
-  configuration produces a `not-configured` result, not a throw.
+- Resolution order: explicit beats task default; with neither, a
+  `not-configured` failure is raised (ADR-0030 removed the provider-default
+  tier — choosing a provider is not choosing a model).
 - Every model entry has a non-empty context window and a dialect from the known
   set; a table-driven test fails if a future entry omits one.
 - Ollama's definition has `credential: 'none'` and no `envVars`; OpenAI's has

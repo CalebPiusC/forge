@@ -4,6 +4,8 @@ import { AppError, sendError } from './errors.js'
 import { healthRoutes } from './routes/health.js'
 import { registerSecurityPolicy } from './security.js'
 import { projectRoutes } from './routes/projects.js'
+import { loadProviderConfig, type ProviderConfig } from './ai/provider-config.js'
+import { MENTOR_TASKS } from './ai/types.js'
 import {
   createProjectRepository,
   type ProjectRepository,
@@ -13,6 +15,15 @@ export interface BuildAppOptions {
   config: AppConfig
   /** Injected in tests; omitted in production, where the default is used. */
   projectRepository?: ProjectRepository
+  /**
+   * Provider selection, loaded from `provider-config.json`.
+   *
+   * Injected rather than read inside `buildApp` so a test can construct the app
+   * with a known selection and no filesystem, and so the loader stays a pure
+   * function of a directory. Omitted means "load it from `config.dataDir`",
+   * which is what production does.
+   */
+  providerConfig?: ProviderConfig
 }
 
 /**
@@ -39,6 +50,23 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
 
   const repository =
     options.projectRepository ?? createProjectRepository({ dataDir: config.dataDir })
+
+  /**
+   * Load provider selection once, at startup (P3b, ADR-0028 §1).
+   *
+   * Loading here rather than on first request means an invalid file refuses the
+   * process at start (NFR-071) instead of failing a mentor operation later. The
+   * load performs no network call: it reads one local file and validates it.
+   *
+   * An absent file is the normal first-run state and yields an empty
+   * configuration, so startup succeeds with nothing configured.
+   *
+   * `providerConfig` is exposed on the instance for the routes that arrive in
+   * P9; nothing reads it yet.
+   */
+  const providerConfig =
+    options.providerConfig ?? loadProviderConfig(config.dataDir, MENTOR_TASKS).config
+  app.decorate('providerConfig', providerConfig)
 
   // ---- Cross-cutting request handling -----------------------------------
   app.decorateRequest('forgeRequestId', '')
@@ -121,5 +149,9 @@ function isFastifyValidationError(error: unknown): error is { validation: unknow
 declare module 'fastify' {
   interface FastifyRequest {
     forgeRequestId: string
+  }
+  interface FastifyInstance {
+    /** Provider selection loaded at startup (P3b). Read by the P9 routes. */
+    providerConfig: import('./ai/provider-config.js').ProviderConfig
   }
 }

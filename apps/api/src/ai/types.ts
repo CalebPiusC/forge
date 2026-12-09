@@ -69,8 +69,20 @@ export const MENTOR_TASKS = [
 
 export type MentorTask = (typeof MENTOR_TASKS)[number]
 
-/** Where a resolved route came from, so the UI can say why a model was used (FR-081). */
-export const ROUTE_SOURCES = ['explicit', 'task-default', 'provider-default'] as const
+/**
+ * Where a resolved route came from, so the UI can say why a model was used
+ * (FR-081).
+ *
+ * There are exactly two sources, because there are exactly two ways a model can
+ * be selected: the developer asked for it on the request, or the developer
+ * configured it for that task. A third tier — "the provider's default model" —
+ * was proposed in ADR-0027 §6 and is deliberately **absent**: choosing a
+ * provider is not choosing a model, and silently substituting that provider's
+ * preferred model would select something the developer never picked. That is
+ * the behaviour ADR-0028 §1 forbids, so the tier is removed rather than left as
+ * an unreachable value (ADR-0030).
+ */
+export const ROUTE_SOURCES = ['explicit', 'task-default'] as const
 
 export type RouteSource = (typeof ROUTE_SOURCES)[number]
 
@@ -113,6 +125,15 @@ export interface ProviderDefinition {
   readonly credential: CredentialRequirement
   /** Environment variable names checked in `environment` mode, in order. */
   readonly envVars: readonly string[]
+  /**
+   * The model the settings UI preselects for this provider.
+   *
+   * This is a **presentation default, never a routing fallback.** `resolve()`
+   * does not consult it and no request is ever sent to it without the developer
+   * having selected it (ADR-0028 §1, ADR-0030). It exists so the settings screen
+   * can suggest the cheaper model rather than an empty picker.
+   */
+  readonly defaultModelId?: string
   readonly catalogue: readonly ModelDefinition[]
 }
 

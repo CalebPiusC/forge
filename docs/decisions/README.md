@@ -105,6 +105,7 @@ The earlier wording _Confirmed_ is synonymous with **Accepted**.
 | [0026](0026-provider-credential-storage.md)           | Provider credentials: two modes, no at-rest storage  | AI, security                          |
 | [0027](0027-provider-adapter-contract.md)             | The provider adapter contract                        | AI                                    |
 | [0028](0028-absent-and-failing-provider-behaviour.md) | Absent and failing provider behaviour                | AI, product                           |
+| [0030](0030-no-provider-default-routing.md)           | No provider-default routing tier                     | AI                                    |
 
 ### Superseded
 

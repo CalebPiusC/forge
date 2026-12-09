@@ -1,6 +1,6 @@
 # 0027 — The provider adapter contract
 
-- **Status:** Proposed (amended in review: dialect projection deferred)
+- **Status:** Proposed (amended in review: dialect projection deferred; §6 amended by ADR-0030)
 - **Date:** 2026-12-06
 - **Related:** ADR-0007, ADR-0008, ADR-0017, ADR-0025, ADR-0026
 - **Amends:** ADR-0007 (the interface members and the capability descriptor)
@@ -119,6 +119,13 @@ delivered (a retry after output has been seen would duplicate text); honours
 `retry-after`; and is bounded by **total elapsed time**, not per attempt.
 
 ### 6. Routing is explicit, with a recorded reason
+
+> **Amended by [ADR-0030](0030-no-provider-default-routing.md).** The
+> provider-default tier described below is **removed**. Resolution is now
+> explicit override → task default → `PROVIDER_NOT_CONFIGURED`, and `source` is
+> `explicit` or `task-default` only. The original text is preserved because the
+> reasoning that produced the tier is worth keeping; the decision it reached is
+> not. ADR-0028 §1 (no default model) takes precedence over this section.
 
 Resolution: explicit override → task default → provider default → error. The
 resolved route records `source` (`explicit` / `task-default` /

@@ -206,7 +206,8 @@ export const DECISIONS: readonly Decision[] = [
     id: '0027',
     title: 'The provider adapter contract',
     status: 'Proposed',
-    statusDetail: 'Proposed (amended in review: dialect projection deferred)',
+    statusDetail:
+      'Proposed (amended in review: dialect projection deferred; §6 amended by ADR-0030)',
     path: 'docs/decisions/0027-provider-adapter-contract.md',
   },
   {
@@ -223,10 +224,17 @@ export const DECISIONS: readonly Decision[] = [
     statusDetail: 'Accepted — founder-confirmed on 2026-12-06',
     path: 'docs/decisions/0029-brand-monochrome-and-tagline.md',
   },
+  {
+    id: '0030',
+    title: 'No provider-default routing tier',
+    status: 'Proposed',
+    statusDetail: 'Proposed',
+    path: 'docs/decisions/0030-no-provider-default-routing.md',
+  },
 ]
 
 export const DECISION_COUNTS = {
   Accepted: 10,
-  Proposed: 15,
+  Proposed: 16,
   Superseded: 4,
 } as const

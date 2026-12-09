@@ -381,12 +381,12 @@ type MentorTask =
 interface RouteResolution {
   readonly providerId: ProviderId
   readonly modelId: string
-  readonly source: 'explicit' | 'task-default' | 'provider-default'
+  readonly source: 'explicit' | 'task-default'
 }
 ```
 
 Resolution order, first match wins: explicit request override → task default →
-provider default → `PROVIDER_NOT_CONFIGURED`. The `source` field is recorded so
+`PROVIDER_NOT_CONFIGURED`. The `source` field is recorded so
 the UI can say _why_ that model was used, which is FR-081 done honestly.
 
 There is **no cost-, latency- or quality-based selection** in the MVP. A routing
