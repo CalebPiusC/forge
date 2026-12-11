@@ -9,7 +9,7 @@ import {
 import { CapabilityError, ProviderError } from '../errors.js'
 import { withResilience, DEFAULT_RESILIENCE_POLICY } from '../resilience.js'
 import type { AdapterContext } from '../ports.js'
-import type { RouteResolution } from '../types.js'
+import type { ModelDefinition, ProviderDefinition, RouteResolution } from '../types.js'
 
 /**
  * The orchestrator, exercised against the port rather than a provider.
@@ -350,17 +350,95 @@ describe('provider failures', () => {
 // Capability and dialect refusals — before any request
 // ---------------------------------------------------------------------------
 
+/**
+ * A catalogue entry with the capabilities a test needs.
+ *
+ * Capability is a property of the *model*, not the adapter, so a test cannot
+ * express an incapable model by configuring the fake. It has to change what the
+ * catalogue reports — which is what an injected lookup is for.
+ */
+function catalogueModel(overrides: Partial<ModelDefinition> = {}) {
+  return {
+    provider: {
+      id: 'ollama',
+      label: 'Ollama',
+      wire: 'ollama',
+      defaultBaseUrl: 'http://127.0.0.1:11434',
+      credential: 'none',
+      envVars: [],
+      catalogue: [],
+    },
+    model: {
+      id: 'qwen3:8b',
+      label: 'Qwen3 8B',
+      contextWindow: 32_768,
+      maxOutputTokens: 8_192,
+      structuredOutput: true,
+      schemaDialect: 'ollama-format',
+      streaming: true,
+      ...overrides,
+    },
+  } satisfies {
+    provider: ProviderDefinition
+    model: ModelDefinition
+  }
+}
+
 describe('refusals before a request is made', () => {
   it('refuses a model that cannot produce structured output', async () => {
-    const fake = createFakeProvider({
-      script: [{ type: 'success', deltas: [json(VALID_ENVELOPE)] }],
-      capabilities: { structuredOutput: false },
+    const { fake, orchestrator } = {
+      ...orchestratorFor([{ type: 'success', deltas: [json(VALID_ENVELOPE)] }], {
+        findModel: () => catalogueModel({ structuredOutput: false }),
+      }),
+    }
+
+    const error = (await capture(() => orchestrator.mentor(call))) as CapabilityError
+
+    expect(error).toBeInstanceOf(CapabilityError)
+    expect(error.capability).toBe('structuredOutput')
+    expect(error.code).toBe(ERROR_CODES.PROVIDER_CAPABILITY_UNSUPPORTED)
+    // The refusal happens before a request exists (finding F7), so the adapter
+    // must never have been called.
+    expect(fake.callCount).toBe(0)
+  })
+
+  it('refuses a model that cannot stream', async () => {
+    const { fake, orchestrator } = orchestratorFor(
+      [{ type: 'success', deltas: [json(VALID_ENVELOPE)] }],
+      { findModel: () => catalogueModel({ streaming: false }) },
+    )
+
+    const error = (await capture(() => orchestrator.mentor(call))) as CapabilityError
+
+    expect(error).toBeInstanceOf(CapabilityError)
+    expect(error.capability).toBe('streaming')
+    expect(fake.callCount).toBe(0)
+  })
+
+  it('checks structured output before streaming, deterministically', async () => {
+    // Both missing: the first check must win, so the message is stable rather
+    // than depending on field order.
+    const { orchestrator } = orchestratorFor([{ type: 'success' }], {
+      findModel: () => catalogueModel({ structuredOutput: false, streaming: false }),
     })
-    // Capability comes from the registry entry, not the adapter, so override it
-    // through a model that the registry cannot supply instead:
-    const orchestrator = createOrchestrator({ adapter: fake, context })
-    // `qwen3:8b` *can* do structured output, so this call succeeds; the refusal
-    // path is exercised by the unregistered-model test below.
+    const error = (await capture(() => orchestrator.mentor(call))) as CapabilityError
+    expect(error.capability).toBe('structuredOutput')
+  })
+
+  it('does not treat an incapable model as a retryable provider failure', async () => {
+    const { fake, orchestrator } = orchestratorFor([{ type: 'success' }], {
+      findModel: () => catalogueModel({ structuredOutput: false }),
+    })
+    await capture(() => orchestrator.mentor(call))
+    // Once, and not at all: it must not be retried, so callCount stays 0.
+    expect(fake.callCount).toBe(0)
+  })
+
+  it('still accepts a capable model through the same lookup', async () => {
+    const { orchestrator } = orchestratorFor(
+      [{ type: 'success', deltas: [json(VALID_ENVELOPE)] }],
+      { findModel: () => catalogueModel() },
+    )
     const result = await orchestrator.mentor(call)
     expect(result.response.message).toBe('Here is a draft.')
   })

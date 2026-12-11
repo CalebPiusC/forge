@@ -20,7 +20,7 @@ import type {
   ProviderEvent,
   ProviderRequest,
 } from './ports.js'
-import type { RouteResolution } from './types.js'
+import type { ModelDefinition, ProviderDefinition, RouteResolution } from './types.js'
 
 /**
  * The AI orchestrator (ADR-0006).
@@ -120,6 +120,20 @@ export interface OrchestratorDependencies {
   readonly schema?: CanonicalSchema
   /** Structural check, overridable so a test can force a violation. */
   readonly checkTraceability?: (response: MentorResponse) => readonly string[]
+  /**
+   * Catalogue lookup, overridable for the same reason as the two above.
+   *
+   * The capability gate can only be exercised with a model the registry
+   * describes as incapable, and every registered model is capable — the
+   * registry refuses to carry unverified metadata. Injecting the lookup lets a
+   * test drive the refusal without adding a fictional model to production data,
+   * which would otherwise be the only way to reach the branch.
+   */
+  readonly findModel?: (
+    providerId: string,
+    modelId: string,
+  ) =>
+    { readonly provider: ProviderDefinition; readonly model: ModelDefinition } | undefined
 }
 
 export interface MentorOrchestrator {
@@ -139,13 +153,14 @@ export function createOrchestrator(
   const { adapter, context } = dependencies
   const schema = dependencies.schema ?? getMentorResponseCanonicalSchema()
   const checkTraceability = dependencies.checkTraceability ?? traceabilityViolations
+  const lookupModel = dependencies.findModel ?? findModel
 
   return {
     async mentor(call: MentorCall): Promise<MentorResult> {
       const { route } = call
 
       // ---- refuse before sending, not after (finding F7) ----------------
-      const model = requireModel(route)
+      const model = requireModel(route, lookupModel)
       assertCapable(model, route)
 
       /**
@@ -243,8 +258,11 @@ export function createOrchestrator(
  * identifier the registry has no metadata for. Capability checks need that
  * metadata, so its absence is a configuration problem, not a crash.
  */
-function requireModel(route: RouteResolution) {
-  const found = findModel(route.providerId, route.modelId)
+function requireModel(
+  route: RouteResolution,
+  lookupModel: NonNullable<OrchestratorDependencies['findModel']>,
+) {
+  const found = lookupModel(route.providerId, route.modelId)
   if (!found) {
     // `not-configured` is the honest kind: the selected route is unusable as
     // configured, and the developer can fix it in settings.
