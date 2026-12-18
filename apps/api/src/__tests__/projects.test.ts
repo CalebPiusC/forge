@@ -152,6 +152,34 @@ describe('PATCH /v1/projects/:id', () => {
     })
     expect(response.statusCode).toBe(422)
   })
+
+  it('names the refused field, as creation does, and changes nothing', async () => {
+    // The message says "check the highlighted fields". Before this, the
+    // response named none, so a client had nothing to highlight.
+    const created = await inject(app, {
+      method: 'POST',
+      url: '/v1/projects',
+      payload: { name: 'Kept name', seedIdea: validIdea },
+    })
+    const { id } = created.json()
+
+    const response = await inject(app, {
+      method: 'PATCH',
+      url: `/v1/projects/${id}`,
+      // Whitespace only: empty once trimmed.
+      payload: { name: '   ', experienceLevel: 'expert' },
+    })
+
+    expect(response.statusCode).toBe(422)
+    const body = response.json()
+    expect(body.error.code).toBe('VALIDATION_FAILED')
+    expect(body.error.details.fields.name).toEqual(['A project needs a name.'])
+    expect(body.error.details.fields).toHaveProperty('experienceLevel')
+
+    const after = await inject(app, { method: 'GET', url: `/v1/projects/${id}` })
+    expect(after.json().name).toBe('Kept name')
+    expect(after.json().experienceLevel).toBeNull()
+  })
 })
 
 describe('DELETE /v1/projects/:id', () => {
