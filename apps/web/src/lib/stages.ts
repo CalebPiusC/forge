@@ -39,3 +39,10 @@ export const EXPERIENCE_LABEL = {
   intermediate: 'Intermediate',
   experienced: 'Experienced',
 } as const
+
+/**
+ * The one name for "no experience level recorded". The creation form, the
+ * settings form and the project record all show the same stored value, so they
+ * must not call it three different things.
+ */
+export const EXPERIENCE_UNSET_LABEL = 'Not set'

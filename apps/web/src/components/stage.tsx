@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 
 /**
  * Shared furniture for the stage screens.
@@ -61,16 +61,35 @@ export function StageRecord({
   )
 }
 
+/**
+ * An empty specification table.
+ *
+ * `caption` names the table for assistive technology; it is required, because
+ * a page can hold more than one table and "table, four columns" identifies
+ * none of them.
+ *
+ * On a narrow screen the table is wider than its container and scrolls
+ * sideways. A scrolling box that cannot take focus cannot be scrolled from the
+ * keyboard, so the wrapper is a focusable, named region — the columns that
+ * start off-screen are then reachable with the arrow keys.
+ */
 export function SpecTable({
+  caption,
   columns,
   empty,
 }: {
+  caption: string
   columns: readonly string[]
   empty: string
 }) {
+  const captionId = useId()
+
   return (
-    <div className="table-scroll">
+    <div className="table-scroll" role="region" aria-labelledby={captionId} tabIndex={0}>
       <table className="spec-table">
+        <caption id={captionId} className="visually-hidden">
+          {caption}
+        </caption>
         <thead>
           <tr>
             {columns.map((column) => (

@@ -51,6 +51,7 @@ export default async function RoadmapPage({
             <p className="section-head__meta">Nothing planned</p>
           </div>
           <SpecTable
+            caption="Milestones and tasks"
             columns={['Milestone', 'Objective', 'Tasks', 'Acceptance criterion']}
             empty="No milestones recorded. This table fills when an approved requirements set is decomposed into ordered work."
           />

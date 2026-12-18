@@ -242,6 +242,13 @@ kbd {
   padding: var(--forge-space-12) var(--forge-space-6) var(--forge-space-16);
 }
 
+/* The skip link moves focus here. The ring is drawn inside the box, because
+   at narrow widths the box is the viewport and an outer ring would be cut off. */
+.app-main:focus-visible {
+  outline-offset: calc(var(--forge-focus-width) * -1);
+  border-radius: 0;
+}
+
 .app-foot {
   border-top: 1px solid var(--forge-border);
 }
@@ -507,6 +514,22 @@ kbd {
   font-size: var(--forge-text-xs);
   line-height: var(--forge-leading-relaxed);
   color: var(--forge-text-subtle);
+}
+
+/* A refused field. The message is the signal; the heavier rule on the control
+   repeats it without relying on colour, which this interface does not use. */
+.field__error {
+  font-size: var(--forge-text-xs);
+  font-weight: var(--forge-weight-medium);
+  line-height: var(--forge-leading-relaxed);
+  color: var(--forge-text);
+}
+
+.input[aria-invalid='true'],
+.textarea[aria-invalid='true'] {
+  border-color: var(--forge-text);
+  /* Doubles the rule to 2px without changing the control's size. */
+  box-shadow: inset 0 0 0 1px var(--forge-text);
 }
 
 .input,
@@ -958,10 +981,19 @@ kbd {
 }
 
 .project-nav__list {
+  /* The focus ring sits outside each link: its width plus its offset, and one
+     pixel more below, where the link overlaps the rule under the row. */
+  --project-nav-ring: calc(var(--forge-focus-width) + var(--forge-focus-offset));
+  --project-nav-ring-end: calc(var(--project-nav-ring) + 1px);
+
   display: flex;
   gap: var(--forge-space-6);
-  margin: 0;
-  padding: 0;
+  /* A scrolling row clips whatever leaves its padding box, the focus ring
+     included. The padding gives the ring room inside the box; the matching
+     negative margin keeps every link exactly where it was. */
+  margin: calc(var(--project-nav-ring) * -1) calc(var(--project-nav-ring) * -1)
+    calc(var(--project-nav-ring-end) * -1);
+  padding: var(--project-nav-ring) var(--project-nav-ring) var(--project-nav-ring-end);
   list-style: none;
   overflow-x: auto;
   overflow-y: hidden;
@@ -1220,6 +1252,14 @@ kbd {
 .table-scroll {
   overflow-x: auto;
   overscroll-behavior-x: contain;
+}
+
+/* The region takes focus so it can be scrolled from the keyboard. Its ring is
+   drawn inside the box: the box is as wide as the column it sits in, and an
+   outer ring would be clipped by the edge of the viewport on a narrow screen. */
+.table-scroll:focus-visible {
+  outline-offset: calc(var(--forge-focus-width) * -1);
+  border-radius: 0;
 }
 
 .spec-table {

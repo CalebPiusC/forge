@@ -4,6 +4,7 @@ import { GeistMono } from 'geist/font/mono'
 import '@forge/ui/tokens.css'
 import './globals.css'
 import { AppBar } from '@/components/app-bar'
+import { RouteFocus } from '@/components/route-focus'
 
 export const metadata: Metadata = {
   title: {
@@ -30,9 +31,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <div className="app">
           <AppBar />
-          <main id="main" className="app-main">
+          {/* Focusable by script only, so the skip link and route changes can
+              move focus here; it is not a stop in the tab order. */}
+          <main id="main" className="app-main" tabIndex={-1}>
             {children}
           </main>
+          <RouteFocus />
           <footer className="app-foot">
             <div className="app-foot__inner">
               <p>FORGE is open source under the MIT License.</p>

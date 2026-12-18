@@ -33,7 +33,8 @@ export async function ProjectPageFrame({
       <div className="page">
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link href="/projects" className="crumbs__link">
-            ← Projects
+            <span aria-hidden="true">← </span>
+            Projects
           </Link>
         </nav>
         <header className="page-head">

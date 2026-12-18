@@ -4,6 +4,19 @@ import { RuleList, StageLayout, StageRecord, StageStatus } from '@/components/st
 
 export const metadata: Metadata = { title: 'Reviews' }
 
+/**
+ * The value a review block would hold. A bare dash is read aloud as nothing, or
+ * as "dash", so the dash is decoration and the words carry the meaning.
+ */
+function NotAvailable() {
+  return (
+    <p className="review-block__value">
+      <span aria-hidden="true">—</span>
+      <span className="visually-hidden">Not available</span>
+    </p>
+  )
+}
+
 export default async function ReviewsPage({
   params,
 }: {
@@ -19,9 +32,10 @@ export default async function ReviewsPage({
       title="Engineering reviews"
       lede="Compare what was built with what was promised, and carry the lessons forward."
     >
-      <StageStatus status="Not available">
-        Reviews depend on approved requirements, an architecture record and build history.
-        This project has none of them, so a review cannot be produced.
+      <StageStatus>
+        The review stage is specified but not implemented. It would also have nothing to
+        compare: this project has no approved requirements, architecture record or build
+        history.
       </StageStatus>
 
       <StageLayout
@@ -49,7 +63,7 @@ export default async function ReviewsPage({
           <div className="review-grid">
             <div className="review-block">
               <h3 className="review-block__label">Requirement coverage</h3>
-              <p className="review-block__value">—</p>
+              <NotAvailable />
               <p className="review-block__body">
                 Which approved requirements were met, partly met or missed, each with
                 evidence.
@@ -57,7 +71,7 @@ export default async function ReviewsPage({
             </div>
             <div className="review-block">
               <h3 className="review-block__label">Architecture drift</h3>
-              <p className="review-block__value">—</p>
+              <NotAvailable />
               <p className="review-block__body">
                 Where the built system departed from the approved architecture, and
                 whether that departure was recorded.
@@ -65,7 +79,7 @@ export default async function ReviewsPage({
             </div>
             <div className="review-block">
               <h3 className="review-block__label">Lessons</h3>
-              <p className="review-block__value">—</p>
+              <NotAvailable />
               <p className="review-block__body">
                 What to keep, what to change, and which decisions deserve revisiting.
               </p>

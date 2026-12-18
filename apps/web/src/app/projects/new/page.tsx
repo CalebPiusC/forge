@@ -9,8 +9,15 @@ export default function NewProjectPage() {
     <div className="page">
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/projects" className="crumbs__link">
-          ← Projects
+          <span aria-hidden="true">← </span>
+          Projects
         </Link>
+        <span className="crumbs__sep" aria-hidden="true">
+          /
+        </span>
+        <span className="crumbs__current" aria-current="page">
+          New project
+        </span>
       </nav>
 
       <header className="page-head">
@@ -65,8 +72,8 @@ export default function NewProjectPage() {
           </dl>
 
           <p className="register__note">
-            Creation is the only write this build supports beyond renaming and deleting a
-            project. Nothing is sent to a model or a remote service.
+            This build supports creating a project, renaming it, setting its experience
+            level and deleting it. Nothing is sent to a model or a remote service.
           </p>
         </aside>
       </div>

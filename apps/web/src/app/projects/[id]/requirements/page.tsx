@@ -37,7 +37,11 @@ export default async function RequirementsPage({
             items={[
               { label: 'Reads', value: 'Approved problem statement' },
               { label: 'Writes', value: 'Requirements set' },
-              { label: 'Approval', value: 'The set, and each must-have priority' },
+              {
+                label: 'Approval',
+                value:
+                  'The set, each must-have priority, and any requirement added manually',
+              },
               { label: 'Status', value: 'Specified, not built' },
             ]}
           />
@@ -51,6 +55,7 @@ export default async function RequirementsPage({
             <p className="section-head__meta">No records</p>
           </div>
           <SpecTable
+            caption="Requirements set"
             columns={[
               'Ref',
               'Requirement',
@@ -85,7 +90,7 @@ export default async function RequirementsPage({
               },
               {
                 title: 'Approve as a set',
-                body: 'The set as a whole needs approval, and each must-have priority is confirmed individually.',
+                body: 'The set as a whole needs approval. Each must-have priority is confirmed individually, and so is any requirement you add manually.',
               },
             ]}
           />
