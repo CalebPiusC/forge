@@ -5,6 +5,7 @@ import { STAGES } from '@forge/types'
 import { loadProject } from '@/lib/api'
 import {
   EXPERIENCE_LABEL,
+  EXPERIENCE_UNSET_LABEL,
   STAGE_DESCRIPTION,
   STAGE_LABEL,
   STAGE_SCREEN,
@@ -56,7 +57,8 @@ export default async function ProjectPage({
       <div className="page">
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link href="/projects" className="crumbs__link">
-            ← Projects
+            <span aria-hidden="true">← </span>
+            Projects
           </Link>
         </nav>
         <header className="page-head">
@@ -106,7 +108,7 @@ export default async function ProjectPage({
           <dd className="facts__value">
             {project.experienceLevel
               ? EXPERIENCE_LABEL[project.experienceLevel]
-              : 'Not set'}
+              : EXPERIENCE_UNSET_LABEL}
           </dd>
         </div>
         <div className="facts__item">
@@ -169,8 +171,8 @@ export default async function ProjectPage({
 
         <p className="footnote">
           This build implements the project record only. The stage screens describe the
-          specified workflow; discovery, requirements, architecture, the roadmap, build
-          guidance, reviews and the mentor are not implemented.
+          specified workflow; discovery, requirements, architecture, the roadmap, the
+          decision log, build guidance, reviews and the mentor are not implemented.
         </p>
       </section>
 

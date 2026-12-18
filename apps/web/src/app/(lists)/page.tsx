@@ -36,8 +36,9 @@ export default async function DashboardPage() {
           <p className="eyebrow">Workspace</p>
           <h1 className="page-title">Dashboard</h1>
           <p className="page-lede">
-            The state of the work on this machine. Projects hold the seed idea and every
-            decision you record about it — nothing here is synced anywhere.
+            The state of the work on this machine. Each project holds its seed idea, name,
+            experience level and current stage; requirements, architecture and decisions
+            are specified, not built. Nothing here is synced anywhere.
           </p>
         </div>
         <div className="page-head__actions">

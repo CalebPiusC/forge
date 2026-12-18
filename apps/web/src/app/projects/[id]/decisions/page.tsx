@@ -50,6 +50,7 @@ export default async function DecisionsPage({
             <p className="section-head__meta">No records</p>
           </div>
           <SpecTable
+            caption="Decision log"
             columns={['Ref', 'Decision', 'Status', 'Serves']}
             empty="No decisions recorded. Architecture choices, accepted deviations and scope changes will all appear in this one log."
           />

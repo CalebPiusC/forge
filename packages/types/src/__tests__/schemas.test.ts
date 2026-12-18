@@ -65,4 +65,13 @@ describe('updateProjectInputSchema', () => {
     } as unknown)
     expect(result).not.toHaveProperty('seedIdea')
   })
+
+  it('refuses a blank name in words a form can show', () => {
+    // The same sentence creation uses; the default ("String must contain at
+    // least 1 character(s)") is not something to put beside an input.
+    const result = updateProjectInputSchema.safeParse({ name: '   ' })
+
+    expect(result.success).toBe(false)
+    expect(result.error?.issues[0]?.message).toBe('A project needs a name.')
+  })
 })

@@ -27,8 +27,8 @@ export default async function ProjectsPage() {
           <p className="eyebrow">Workspace</p>
           <h1 className="page-title">Projects</h1>
           <p className="page-lede">
-            One project per product. Each holds the original idea and everything you
-            decide about it — kept on this machine.
+            One project per product. Each holds the original idea, its name, experience
+            level and current stage — kept on this machine.
           </p>
         </div>
         <div className="page-head__actions">
@@ -116,7 +116,8 @@ export default async function ProjectsPage() {
             <h3 className="register__title">Name the idea.</h3>
             <p className="register__body">
               Describe it in a sentence or two. The seed idea is stored exactly as you
-              write it and is never edited; every later stage reads from it.
+              write it and is never edited. Later stages are specified to read from it;
+              none is implemented yet.
             </p>
             <p className="section-foot">
               <Link href="/projects/new" className="section-foot__link">

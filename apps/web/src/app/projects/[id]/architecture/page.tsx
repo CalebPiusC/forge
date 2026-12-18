@@ -83,6 +83,7 @@ export default async function ArchitecturePage({
             <p className="section-head__meta">No decisions</p>
           </div>
           <SpecTable
+            caption="Architecture decision records"
             columns={['Ref', 'Decision', 'Options considered', 'Serves']}
             empty="No architecture decisions recorded. Each significant choice will appear here with the options it was chosen over."
           />

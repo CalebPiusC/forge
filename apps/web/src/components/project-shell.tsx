@@ -1,7 +1,12 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { Project } from '@forge/types'
-import { ProjectNav, type ProjectNavKey } from './project-nav'
+import { PROJECT_NAV_ITEMS, ProjectNav, type ProjectNavKey } from './project-nav'
+
+/** The surface's name, taken from the navigation so the two cannot drift. */
+function surfaceLabel(key: ProjectNavKey): string {
+  return PROJECT_NAV_ITEMS.find((item) => item.key === key)?.label ?? ''
+}
 
 /**
  * The frame shared by every project surface. The project name stays visible in
@@ -27,7 +32,9 @@ export function ProjectShell({
     <div className="page">
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/projects" className="crumbs__link">
-          ← Projects
+          {/* Decoration: read aloud, the arrow is "leftwards arrow Projects". */}
+          <span aria-hidden="true">← </span>
+          Projects
         </Link>
         <span className="crumbs__sep" aria-hidden="true">
           /
@@ -37,9 +44,18 @@ export function ProjectShell({
             {project.name}
           </span>
         ) : (
-          <Link href={`/projects/${project.id}`} className="crumbs__link">
-            {project.name}
-          </Link>
+          <>
+            <Link href={`/projects/${project.id}`} className="crumbs__link">
+              {project.name}
+            </Link>
+            <span className="crumbs__sep" aria-hidden="true">
+              /
+            </span>
+            {/* The trail ends where the reader is, on every surface. */}
+            <span className="crumbs__current" aria-current="page">
+              {surfaceLabel(active)}
+            </span>
+          </>
         )}
       </nav>
 

@@ -86,7 +86,7 @@ export type CreateProjectInput = z.infer<typeof createProjectInputSchema>
 
 /** Payload for renaming a project. The seed idea is never editable. */
 export const updateProjectInputSchema = z.object({
-  name: z.string().trim().min(1).max(120).optional(),
+  name: z.string().trim().min(1, 'A project needs a name.').max(120).optional(),
   experienceLevel: z
     .enum(['beginner', 'intermediate', 'experienced'])
     .nullable()

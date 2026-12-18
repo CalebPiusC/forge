@@ -17,8 +17,15 @@ export default function SettingsPage() {
     <div className="page">
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/" className="crumbs__link">
-          ← Workspace
+          <span aria-hidden="true">← </span>
+          Workspace
         </Link>
+        <span className="crumbs__sep" aria-hidden="true">
+          /
+        </span>
+        <span className="crumbs__current" aria-current="page">
+          Settings
+        </span>
       </nav>
 
       <header className="page-head">
@@ -62,10 +69,13 @@ export default function SettingsPage() {
           </dl>
         </section>
 
+        {/* The mentor screen links to this section by fragment. `tabIndex={-1}`
+            lets focus follow the link here without adding a tab stop. */}
         <section
           className="settings-section"
           id="ai-provider"
           aria-labelledby="settings-provider"
+          tabIndex={-1}
         >
           <div className="section-head">
             <h2 id="settings-provider" className="section-head__title">
