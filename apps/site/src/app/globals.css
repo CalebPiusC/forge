@@ -1,11 +1,10 @@
 /*
  * Marketing surface styles.
  *
- * Tokens come from @forge/ui/tokens.css; this file applies them at
- * marketing scale and defines the small set of layout primitives the pages
- * use. The application surface is deliberately denser — the brand reference
- * requires the two to be different in tone while sharing tokens, typefaces
- * and accent.
+ * Tokens come from @forge/ui/tokens.css. The marketing surface is editorial:
+ * generous type, hairline rules and long-form reading. The application surface
+ * is deliberately denser; both share the monochrome palette, Geist Sans and
+ * Geist Mono, and the same focus behaviour.
  */
 
 *,
@@ -17,6 +16,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -40,7 +40,7 @@ body {
   color: var(--forge-text);
   font-family: var(--forge-font-sans);
   font-size: var(--forge-text-base);
-  line-height: var(--forge-leading-relaxed);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -51,8 +51,8 @@ h3,
 h4 {
   margin: 0;
   font-weight: var(--forge-weight-semibold);
-  line-height: var(--forge-leading-tight);
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -63,6 +63,12 @@ p {
 
 a {
   color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 ul,
@@ -77,10 +83,21 @@ kbd {
   font-size: 0.9em;
 }
 
+::selection {
+  background: var(--forge-text);
+  color: var(--forge-text-inverted);
+}
+
 :focus-visible {
   outline: var(--forge-focus-width) solid var(--forge-focus-color);
   outline-offset: var(--forge-focus-offset);
-  border-radius: var(--forge-radius-sm);
+  border-radius: 2px;
+}
+
+/* Inverse surfaces: the ring must stay visible against black. */
+.site-header :focus-visible,
+.hero :focus-visible {
+  outline-color: var(--forge-text-inverted);
 }
 
 /* ---- Layout primitives ------------------------------------------------ */
@@ -99,13 +116,12 @@ kbd {
 }
 
 .section {
-  padding-block: var(--forge-space-16);
+  padding-block: clamp(var(--forge-space-16), 8vw, 7rem);
 }
 
-@media (max-width: 48rem) {
-  .section {
-    padding-block: var(--forge-space-12);
-  }
+.section--tinted {
+  background: var(--forge-surface-raised);
+  border-block: 1px solid var(--forge-border);
 }
 
 .rule {
@@ -118,17 +134,19 @@ kbd {
 
 .display {
   font-size: clamp(2.5rem, 6.5vw, 4.5rem);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   line-height: 1.02;
 }
 
 .section-title {
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-size: clamp(1.875rem, 3.6vw, 2.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.06;
 }
 
 .lede {
   font-size: clamp(1.0625rem, 1.6vw, 1.3125rem);
-  line-height: var(--forge-leading-relaxed);
+  line-height: 1.65;
   color: var(--forge-text-muted);
 }
 
@@ -136,8 +154,58 @@ kbd {
   font-family: var(--forge-font-mono);
   font-size: var(--forge-text-xs);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--forge-text-subtle);
+}
+
+/* ---- Section furniture ------------------------------------------------ */
+
+.section__head {
+  max-width: 46rem;
+  margin-bottom: var(--forge-space-12);
+}
+
+.section__lede {
+  max-width: 42rem;
+  margin-top: var(--forge-space-4);
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  line-height: 1.65;
+  color: var(--forge-text-muted);
+}
+
+.section__split {
+  display: grid;
+  gap: var(--forge-space-6);
+  margin-bottom: var(--forge-space-12);
+}
+
+@media (min-width: 56rem) {
+  .section__split {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: var(--forge-space-16);
+    align-items: end;
+  }
+}
+
+.section__aside {
+  max-width: 24rem;
+  padding-top: var(--forge-space-4);
+  border-top: 1px solid var(--forge-border-strong);
+  font-size: var(--forge-text-sm);
+  line-height: 1.65;
+  color: var(--forge-text-muted);
+}
+
+.section__footnote {
+  max-width: 42rem;
+  margin-top: var(--forge-space-6);
+  font-size: var(--forge-text-sm);
+  color: var(--forge-text-subtle);
+}
+
+.section__footnote a {
+  color: var(--forge-text);
+  text-decoration-thickness: 1px;
 }
 
 /* ---- Components ------------------------------------------------------- */
@@ -147,13 +215,14 @@ kbd {
   align-items: center;
   justify-content: center;
   gap: var(--forge-space-2);
-  height: 2.875rem;
-  padding-inline: var(--forge-space-5);
-  border-radius: var(--forge-radius-md);
+  min-height: 2.75rem;
+  padding-inline: var(--forge-space-6);
+  border: 1px solid transparent;
+  border-radius: var(--forge-radius-sm);
   font-size: var(--forge-text-sm);
   font-weight: var(--forge-weight-medium);
+  line-height: 1;
   text-decoration: none;
-  /* Interaction is the accent's job (brand reference §2). */
   transition:
     background-color var(--forge-duration-fast) var(--forge-ease),
     border-color var(--forge-duration-fast) var(--forge-ease),
@@ -169,19 +238,38 @@ kbd {
   background: var(--forge-neutral-700);
 }
 
+.button--inverse {
+  background: var(--forge-text-inverted);
+  color: var(--forge-base-950);
+}
+
+.button--inverse:hover {
+  background: var(--forge-neutral-300);
+}
+
+.button--ghost {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: var(--forge-text-inverted);
+}
+
+.button--ghost:hover {
+  border-color: var(--forge-text-inverted);
+  background: rgba(255, 255, 255, 0.08);
+}
+
 .button--secondary {
-  border: 1px solid var(--forge-border-strong);
+  border-color: var(--forge-border-strong);
   color: var(--forge-text);
 }
 
 .button--secondary:hover {
-  background: var(--forge-surface-sunken);
   border-color: var(--forge-text-subtle);
+  background: var(--forge-surface-raised);
 }
 
 .card {
   border: 1px solid var(--forge-border);
-  border-radius: var(--forge-radius-lg);
+  border-radius: var(--forge-radius-sm);
   padding: var(--forge-space-6);
   background: var(--forge-surface);
 }
@@ -189,12 +277,15 @@ kbd {
 .skip-link {
   position: absolute;
   left: -9999px;
-  top: var(--forge-space-4);
-  padding: var(--forge-space-2) var(--forge-space-4);
-  background: var(--forge-text);
-  color: var(--forge-text-inverted);
-  border-radius: var(--forge-radius-md);
+  top: var(--forge-space-3);
   z-index: 100;
+  padding: var(--forge-space-2) var(--forge-space-4);
+  border: 1px solid var(--forge-text);
+  background: var(--forge-text-inverted);
+  color: var(--forge-base-950);
+  border-radius: var(--forge-radius-sm);
+  font-size: var(--forge-text-sm);
+  text-decoration: none;
 }
 
 .skip-link:focus {

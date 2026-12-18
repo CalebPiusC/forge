@@ -8,7 +8,7 @@ export const SITE = {
   name: 'FORGE',
   tagline: 'From an idea to an engineered product.',
   description:
-    'An open-source, local-first AI software engineering companion. FORGE helps you understand the problem, state what must be true, choose an architecture you can defend, and plan the work — with every decision recorded.',
+    'An open-source, local-first workspace for planning software properly — from idea to requirements, architecture and roadmap, with the reasoning kept. Early development.',
   repository: 'https://github.com/CalebPiusC/forge',
   licence: 'MIT',
   /** The current development stage, stated plainly wherever it matters. */
@@ -30,42 +30,49 @@ export const JOURNEY = [
   {
     id: 'idea',
     name: 'Idea',
+    question: 'What are you building, and who is it for?',
     produces: 'A stated problem',
     body: 'Articulate what you want to build and who it is for, in your own words. Nothing is generated yet — the first job is to be clear about the starting point.',
   },
   {
     id: 'discovery',
     name: 'Discovery',
+    question: 'Is the problem understood — and worth solving?',
     produces: 'Understood context',
     body: 'Interrogate the problem: who has it, what they do today, and what would make the work worth doing. Assumptions get surfaced while they are still cheap to change.',
   },
   {
     id: 'requirements',
     name: 'Requirements',
+    question: 'What must be true for this to work?',
     produces: 'Checkable requirements',
     body: 'Turn the settled problem into requirements that can be verified, each traceable back to the problem that justified it. MoSCoW priority keeps scope honest.',
   },
   {
     id: 'architecture',
     name: 'Architecture',
+    question: 'How should it be structured, and why?',
     produces: 'Justified structure',
     body: 'Choose a design deliberately. Alternatives and trade-offs are recorded next to the decision, so the reasoning survives longer than your memory of it.',
   },
   {
     id: 'roadmap',
     name: 'Roadmap',
+    question: 'In what order should the work happen?',
     produces: 'Ordered work',
     body: 'Sequence the work by dependency and risk, so every task serves a requirement rather than an intuition about what to do next.',
   },
   {
     id: 'build',
     name: 'Build',
+    question: 'Does the implementation match the plan?',
     produces: 'Guided implementation',
     body: 'Implement against the plan with the requirements and decisions in view, instead of relying on a model to infer intent from a prompt.',
   },
   {
     id: 'review',
     name: 'Review',
+    question: 'What was actually delivered?',
     produces: 'Honest assessment',
     body: 'Check what was built against what was promised, and record where it diverged. The gap is the most useful artefact the process produces.',
   },
@@ -77,28 +84,28 @@ export const JOURNEY = [
  */
 export const FEATURES = [
   {
-    title: 'A mentor that asks before it answers',
-    body: 'FORGE is built to develop engineers, not to replace the thinking. It challenges assumptions, asks for the reasoning behind a decision, and declines to hand you an architecture you cannot defend.',
+    title: 'It asks before it answers',
+    body: 'FORGE is designed to question the problem before offering a solution, and to decline an architecture you cannot defend.',
   },
   {
-    title: 'Decisions that keep their reasons',
-    body: 'Requirements, architectural choices and their trade-offs are recorded as you make them, and traceable afterwards. Six months later, the why is still there.',
+    title: 'Decisions keep their reasons',
+    body: 'Every choice is meant to record the alternatives and the trade-off, so the reasoning survives longer than your memory of it.',
   },
   {
-    title: 'Quality checked against criteria',
-    body: 'Every artefact is assessed against six criteria — traceable, checkable, justified, planned, understood and honest — rather than a vague sense that it looks complete.',
+    title: 'Quality is checked, not asserted',
+    body: 'The plan is to assess each artefact against six criteria: traceable, checkable, justified, planned, understood and honest.',
   },
   {
-    title: 'Your machine, your data',
-    body: 'Projects are stored in a SQLite file on your own computer. There are no accounts, no cloud sync and no hosted copy of your work.',
+    title: 'Your work stays on your machine',
+    body: 'Projects are stored in a local SQLite file. There are no accounts, no cloud sync and no hosted copy of your work.',
   },
   {
-    title: 'Bring your own model',
-    body: 'FORGE is designed to work with multiple AI providers using your own key, so the tool is not tied to one vendor and your key never leaves your machine.',
+    title: 'Your model, your key',
+    body: 'The AI layer is designed behind a provider contract, so the tool is not tied to one vendor and a key never becomes part of the project.',
   },
   {
-    title: 'Open source, and stays that way',
-    body: 'MIT licensed. Read the code, run it yourself, change it for how you work. The decisions behind it are written down in the repository.',
+    title: 'Open source throughout',
+    body: 'MIT licensed. Read the code, run it yourself and inspect the decisions behind it, which are written down in the repository.',
   },
 ] as const
 

@@ -146,7 +146,7 @@ export default function DocsPage() {
                 style={{
                   fontSize: 'var(--forge-text-sm)',
                   color: 'var(--forge-text-muted)',
-                  marginBottom: 'var(--forge-space-5)',
+                  marginBottom: 'var(--forge-space-4)',
                   maxWidth: '40rem',
                 }}
               >

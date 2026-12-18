@@ -1,177 +1,202 @@
 import Link from 'next/link'
 import { SITE, JOURNEY, FEATURES, PRINCIPLES } from '@/lib/content'
 
-const PROOF = [
-  { value: 'MIT', label: 'Licensed, no strings' },
-  { value: 'Local-first', label: 'Your data stays on your machine' },
-  { value: 'No account', label: 'Nothing to sign up for' },
-  { value: 'Open source', label: 'Read and change the code' },
+const SPECS = [
+  { label: 'Licence', value: 'MIT' },
+  { label: 'Data', value: 'SQLite, on your machine' },
+  { label: 'Account', value: 'None required' },
+  { label: 'Mentor', value: 'Specified, not built' },
 ] as const
 
 const STATUS = [
   {
     tag: 'Works',
-    detail: 'Project creation and management, stored in a local SQLite database.',
+    detail: 'Projects: create, rename and delete, saved to a local SQLite database.',
   },
   {
     tag: 'Next',
-    detail: 'AI provider configuration, so you can bring your own model.',
+    detail: 'The AI provider connection and the screen that configures it.',
   },
   {
-    tag: 'Designed',
+    tag: 'Specified',
     detail:
-      'The discovery, requirements, architecture and roadmap stages are specified, not yet built.',
+      'Discovery, requirements, architecture and roadmap — written in detail, not implemented.',
   },
   {
     tag: 'Open',
-    detail: 'Export and import, and the retention policy for deleted projects.',
+    detail: 'Export and import, and a retention policy for deleted projects.',
+  },
+] as const
+
+const STEPS = [
+  {
+    title: 'Check the toolchain',
+    body: 'Node.js 22.5 or newer and pnpm 9 or newer. No database server and no Docker.',
+  },
+  {
+    title: 'Clone and install',
+    body: 'Install dependencies from the repository root. The database file is created on first run.',
+  },
+  {
+    title: 'Start the workspace',
+    body: 'Open http://localhost:3000 and create a project from its seed idea.',
   },
 ] as const
 
 export default function HomePage() {
   return (
     <>
-      {/* ---- Hero ------------------------------------------------------ */}
-      <section className="hero">
-        <div className="shell hero__grid">
-          <div>
-            <p className="hero__eyebrow">
-              <span className="hero__dot" aria-hidden="true" />
-              Open source · {SITE.stage}
+      {/* ---- Opening plate --------------------------------------------- */}
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="shell hero__inner">
+          <div className="hero__content">
+            <p className="hero__status">
+              <span className="hero__status-mark" aria-hidden="true" />
+              Open source / {SITE.stage}
             </p>
 
-            <h1 className="display hero__title">
-              Don&rsquo;t just generate software.
-              <br />
-              <span style={{ color: 'var(--forge-text-subtle)' }}>
-                Develop better software engineers.
-              </span>
+            <h1 className="hero__title" id="hero-title">
+              {SITE.tagline}
             </h1>
 
-            <p className="lede hero__lede">
-              FORGE is an open-source AI companion that guides you from an idea to
-              properly engineered software: understanding the problem, stating what must
-              be true, choosing an architecture you can defend, and planning the work —
-              with every decision recorded and explained.
+            <p className="hero__lede">
+              A local-first, open-source workspace for planning software properly. Start
+              with a stated idea, work through requirements, architecture and a roadmap,
+              and keep the reasoning behind every decision in one place.
             </p>
 
             <div className="hero__actions">
-              <Link href="/#get-started" className="button button--primary">
-                Get started
+              <Link href="/#get-started" className="button button--inverse">
+                Run it locally
               </Link>
               <a
                 href={SITE.repository}
-                className="button button--secondary"
+                className="button button--ghost"
                 rel="noreferrer noopener"
                 target="_blank"
               >
-                View on GitHub
+                View the source
                 <span className="visually-hidden"> (opens in a new tab)</span>
               </a>
             </div>
 
             <p className="hero__note">
-              Runs on your machine. Start with{' '}
-              <code>pnpm install &amp;&amp; pnpm dev</code>.
+              <span className="hero__note-label">Status</span>
+              The project workspace runs today. The mentor and the guided stages are
+              specified, not built.
             </p>
           </div>
 
-          {/* The journey, shown as the product's spine rather than decoration. */}
-          <div>
-            <div className="journey">
-              <div className="journey__head">
-                <span className="mono-label">The engineering journey</span>
-                <span className="mono-label">7 stages</span>
+          {/* The approved brand artwork: an idea drawn as a wireframe resolving
+              into a machined solid. It shares the plate's black background, so
+              it is set without a frame. */}
+          <figure className="hero__figure">
+            <picture>
+              <source srcSet="/images/forge-brand-artwork.webp" type="image/webp" />
+              <img
+                src="/images/forge-brand-artwork.png"
+                alt=""
+                width={1536}
+                height={1536}
+                className="hero__image"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+            <figcaption className="hero__caption">
+              Fig. 1 — an idea resolving into an engineered structure.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className="shell">
+          <dl className="specs">
+            {SPECS.map((spec) => (
+              <div className="specs__item" key={spec.label}>
+                <dt className="specs__label">{spec.label}</dt>
+                <dd className="specs__value">{spec.value}</dd>
               </div>
-              <ol className="journey__list">
-                {JOURNEY.map((stage, index) => (
-                  <li className="journey__item" key={stage.id}>
-                    <span className="journey__index" aria-hidden="true">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span className="journey__name">{stage.name}</span>
-                    <span className="journey__produces">{stage.produces}</span>
-                  </li>
-                ))}
-              </ol>
-              <div className="journey__foot">
-                Each stage produces something the next one reads. Nothing is thrown away.
-              </div>
-            </div>
-          </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* ---- Proof ----------------------------------------------------- */}
-      <section className="proof" aria-label="At a glance">
-        <div className="shell proof__grid">
-          {PROOF.map((item) => (
-            <div key={item.label}>
-              <div className="proof__value">{item.value}</div>
-              <div className="proof__label">{item.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ---- How it works ---------------------------------------------- */}
+      {/* ---- The process ------------------------------------------------ */}
       <section className="section" id="how-it-works">
         <div className="shell">
           <div className="section__head">
-            <p className="mono-label section__eyebrow">How it works</p>
             <h2 className="section-title">A process, not a prompt box.</h2>
-            <p className="lede section__lede">
-              Most AI coding tools begin at the code. FORGE begins earlier, where the
-              expensive mistakes actually happen, and carries the reasoning forward so
-              later stages have something solid to build on.
+            <p className="section__lede">
+              Most AI tools begin at the code. FORGE is designed to begin earlier, where
+              the expensive mistakes are made, and to carry the reasoning forward so later
+              stages have something solid to build on.
             </p>
           </div>
 
-          <ol className="stages">
-            {JOURNEY.map((stage) => (
-              <li className="stage" key={stage.id}>
-                <div className="stage__head">
-                  <h3 className="stage__name">{stage.name}</h3>
-                  <span className="stage__produces">{stage.produces}</span>
-                </div>
-                <p className="stage__body">{stage.body}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="process">
+            <div className="process__head" aria-hidden="true">
+              <span>No.</span>
+              <span>Stage</span>
+              <span>The question it settles</span>
+              <span>What it leaves behind</span>
+            </div>
+
+            <ol className="process__list">
+              {JOURNEY.map((stage, index) => (
+                <li className="process__row" key={stage.id}>
+                  <span className="process__index" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="process__name">{stage.name}</h3>
+                  <p className="process__question">{stage.question}</p>
+                  <p className="process__produces">
+                    <span className="visually-hidden">Produces: </span>
+                    {stage.produces}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <p className="section__footnote">
+            Each stage is specified in the product documentation. None is implemented yet;{' '}
+            <Link href="/#status">the status section</Link> is the honest account.
+          </p>
         </div>
       </section>
 
-      <hr className="rule" />
-
-      {/* ---- Features -------------------------------------------------- */}
-      <section className="section" id="features">
+      {/* ---- Design commitments ---------------------------------------- */}
+      <section className="section section--tinted" id="features">
         <div className="shell">
-          <div className="section__head">
-            <p className="mono-label section__eyebrow">What makes it different</p>
-            <h2 className="section-title">Built to leave you more capable.</h2>
-            <p className="lede section__lede">
-              FORGE is opinionated about where it helps. It is a thinking partner for the
-              parts of engineering that are hard to get right, and it keeps a record of
-              why.
+          <div className="section__split">
+            <div>
+              <h2 className="section-title">How it is meant to behave.</h2>
+              <p className="section__lede">
+                These are design commitments for the mentor that is planned. The workspace
+                exists today; the behaviour below does not, yet.
+              </p>
+            </div>
+            <p className="section__aside">
+              Six criteria define what “properly engineered” means: traceable, checkable,
+              justified, planned, understood and honest.
             </p>
           </div>
 
-          <ul className="features">
+          <ul className="commitments">
             {FEATURES.map((feature) => (
-              <li className="feature" key={feature.title}>
-                <h3 className="feature__title">{feature.title}</h3>
-                <p className="feature__body">{feature.body}</p>
+              <li className="commitment" key={feature.title}>
+                <h3 className="commitment__title">{feature.title}</h3>
+                <p className="commitment__body">{feature.body}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* ---- Principles ------------------------------------------------ */}
-      <section className="section" id="principles" style={{ paddingTop: 0 }}>
+      {/* ---- Principles ------------------------------------------------- */}
+      <section className="section" id="principles">
         <div className="shell">
           <div className="section__head">
-            <p className="mono-label section__eyebrow">Principles</p>
             <h2 className="section-title">The constraints it is built under.</h2>
           </div>
 
@@ -186,83 +211,66 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---- Get started ----------------------------------------------- */}
+      {/* ---- Get started ------------------------------------------------ */}
       <section className="section get-started" id="get-started">
         <div className="shell get-started__grid">
           <div>
-            <p className="mono-label section__eyebrow">Get started</p>
             <h2 className="section-title">Run it yourself.</h2>
-            <p className="lede section__lede">
-              FORGE runs locally. There is nothing to sign up for, no hosted service, and
-              no key required to try the workspace.
+            <p className="section__lede">
+              FORGE runs locally. There is nothing to sign up for, no hosted service and
+              no key required to open the workspace.
             </p>
 
-            <ol className="steps" style={{ marginTop: 'var(--forge-space-8)' }}>
-              <li className="step">
-                <span className="step__num">01</span>
-                <div>
-                  <h3 className="step__title">Check your toolchain</h3>
-                  <p className="step__body">
-                    Node.js 22.5 or newer and pnpm 9 or newer. No database server, no
-                    Docker.
-                  </p>
-                </div>
-              </li>
-              <li className="step">
-                <span className="step__num">02</span>
-                <div>
-                  <h3 className="step__title">Clone and install</h3>
-                  <p className="step__body">
-                    Install dependencies from the repository root. The database file is
-                    created on first run.
-                  </p>
-                </div>
-              </li>
-              <li className="step">
-                <span className="step__num">03</span>
-                <div>
-                  <h3 className="step__title">Start the workspace</h3>
-                  <p className="step__body">
-                    Open <code>http://localhost:3000</code> and create your first project
-                    from its idea.
-                  </p>
-                </div>
-              </li>
+            <ol className="steps">
+              {STEPS.map((step, index) => (
+                <li className="step" key={step.title}>
+                  <span className="step__num" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3 className="step__title">{step.title}</h3>
+                    <p className="step__body">{step.body}</p>
+                  </div>
+                </li>
+              ))}
             </ol>
           </div>
 
           <div>
-            <pre className="code" aria-label="Terminal commands to run FORGE locally">
-              <code>
-                <span className="code__comment"># Node 22.5+, pnpm 9+</span>
-                {'\n'}git clone https://github.com/CalebPiusC/forge.git
-                {'\n'}cd forge{'\n'}
-                pnpm install{'\n'}
-                pnpm dev{'\n\n'}
-                <span className="code__comment"># → http://localhost:3000</span>
-              </code>
-            </pre>
+            <div className="terminal">
+              <div className="terminal__bar" aria-hidden="true">
+                <span>Terminal</span>
+                <span>zsh</span>
+              </div>
+              <pre className="terminal__code" aria-label="Commands to run FORGE locally">
+                <code>
+                  <span className="terminal__comment"># Node 22.5+, pnpm 9+</span>
+                  {'\n'}git clone https://github.com/CalebPiusC/forge.git
+                  {'\n'}cd forge
+                  {'\n'}pnpm install
+                  {'\n'}pnpm dev
+                  {'\n\n'}
+                  <span className="terminal__comment"># web :3000 · api :3001</span>
+                </code>
+              </pre>
+            </div>
 
-            <p className="get-started__requirements">
-              Your projects are stored in <code>apps/api/.forge-data/forge.db</code>. Back
-              it up by copying that file; delete it to start over. It never leaves your
-              machine.
+            <p className="get-started__note">
+              Projects are stored in <code>apps/api/.forge-data/forge.db</code>. Copy that
+              file to back them up; delete it to start over. It never leaves your machine.
             </p>
           </div>
         </div>
       </section>
 
-      {/* ---- Honest status --------------------------------------------- */}
-      <section className="section status" id="status" aria-labelledby="status-heading">
-        <div className="shell status__inner">
+      {/* ---- Honest status ---------------------------------------------- */}
+      <section className="section status" id="status">
+        <div className="shell status__grid">
           <div>
-            <p className="mono-label section__eyebrow">Status</p>
-            <h2 className="section-title" id="status-heading">
-              Where the project actually is.
-            </h2>
-            <p className="lede section__lede">
+            <h2 className="section-title">Where the project actually is.</h2>
+            <p className="section__lede">
               FORGE is in {SITE.stage}. This page describes the direction and the design;
-              the list below is what you can rely on today.
+              the table is what you can rely on today.
             </p>
           </div>
 

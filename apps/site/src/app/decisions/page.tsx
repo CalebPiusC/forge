@@ -57,7 +57,7 @@ export default function DecisionsPage() {
                     display: 'flex',
                     alignItems: 'baseline',
                     gap: 'var(--forge-space-3)',
-                    marginBottom: 'var(--forge-space-5)',
+                    marginBottom: 'var(--forge-space-4)',
                     paddingBottom: 'var(--forge-space-3)',
                     borderBottom: '1px solid var(--forge-border)',
                   }}

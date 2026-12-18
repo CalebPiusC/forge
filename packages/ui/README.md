@@ -1,28 +1,26 @@
 # packages/ui — design tokens and shared components
 
-> **Status: implementing a superseded accent.** These tokens still contain the
-> electric blue accent `#536DFE`. The approved brand direction is now
-> monochrome ([ADR-0029](../../docs/decisions/0029-brand-monochrome-and-tagline.md));
-> the tokens have **not** been updated because the UI is frozen. Do not treat
-> `--forge-accent` as approved brand direction, and do not change it without an
-> approved UI task.
+> **Status: monochrome, per ADR-0029.** The electric blue accent has been
+> removed; the tokens now implement the approved black, white and neutral grey
+> palette. The marketing site and the workspace shell consume these tokens
+> directly.
 
 Design tokens implementing the
 [FORGE Brand & UI Design Reference](../../docs/design/brand-ui-reference.md).
 
 ## Contents
 
-| Path             | Purpose                                                                                                   |
-| ---------------- | --------------------------------------------------------------------------------------------------------- |
-| `src/tokens.css` | The design tokens: monochrome ramp, `#536DFE` accent, 4 px spacing scale, typefaces, radii, focus, motion |
-| `src/cn.ts`      | Conditional class-name helper                                                                             |
+| Path             | Purpose                                                                                 |
+| ---------------- | --------------------------------------------------------------------------------------- |
+| `src/tokens.css` | The design tokens: monochrome ramp, 4 px spacing scale, typefaces, radii, focus, motion |
+| `src/cn.ts`      | Conditional class-name helper                                                           |
 
 ## Rules
 
 - **Components never fetch data.** Data lives in applications; this package renders.
-- **No colour outside the approved palette.** The committed accent marks interaction and state; it is not decoration. It is scheduled for removal — see the status note above.
+- **No colour outside the approved palette.** Black, white and neutral greys only; state is carried by weight, rule and surface, not hue.
 - **Focus is never removed.** Every interactive element keeps a visible focus ring (`--forge-focus-*`).
-- **Contrast is measured, not assumed.** `#536DFE` on white is 4.21:1, so the accent is not used for normal-size body text (NFR-032). Under the restated NFR-032 this applies to every colour pair, including whatever replaces the accent — monochrome is not automatically compliant.
+- **Contrast is measured, not assumed.** Neutral pairs in use meet NFR-032: `--forge-text-subtle` on white is 4.83:1, `--forge-text-muted` is 7.73:1, and inverse muted text is above 6:1 on black. Monochrome is not automatically compliant; re-measure any new pair.
 
 ## Consuming tokens
 
