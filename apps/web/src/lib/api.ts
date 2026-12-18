@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import type { Project } from '@forge/types'
 
 /**
@@ -60,24 +61,44 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return (await response.json()) as T
 }
 
-export async function listProjects(): Promise<Project[]> {
+/**
+ * The outcome of a read.
+ *
+ * `unavailable` is deliberately separate from "no records": a page must be
+ * able to tell the difference between an empty workspace and an API that did
+ * not answer. Collapsing both into an empty list would present a failure as
+ * data.
+ */
+export type LoadResult<T> =
+  { data: T; unavailable: false } | { data: null; unavailable: true }
+
+export async function loadProjects(): Promise<LoadResult<Project[]>> {
   try {
     const body = await request<{ items: Project[] }>('/projects')
-    return body.items
+    return { data: body.items, unavailable: false }
   } catch {
-    // The API may not be running yet; the page still renders so the user sees
-    // guidance rather than a stack trace.
-    return []
+    return { data: null, unavailable: true }
   }
 }
 
-export async function getProject(id: string): Promise<Project | null> {
-  try {
-    return await request<Project>(`/projects/${id}`)
-  } catch {
-    return null
-  }
-}
+/**
+ * Load one project. Cached per request so a page and its metadata do not make
+ * the same call twice. A 404 is a real answer (the project does not exist); any
+ * other failure means the API could not be reached.
+ */
+export const loadProject = cache(
+  async (id: string): Promise<LoadResult<Project | null>> => {
+    try {
+      const project = await request<Project>(`/projects/${encodeURIComponent(id)}`)
+      return { data: project, unavailable: false }
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 404) {
+        return { data: null, unavailable: false }
+      }
+      return { data: null, unavailable: true }
+    }
+  },
+)
 
 /**
  * Forward a state-changing request from the browser to the API.
@@ -93,14 +114,18 @@ export async function proxyMutation(
   init: RequestInit,
 ): Promise<{ status: number; body: unknown }> {
   try {
+    const headers: Record<string, string> = {
+      host: API_HOST,
+      origin: WEB_ORIGIN,
+    }
+
+    // Fastify rejects `application/json` with an empty body, so a DELETE must
+    // not claim to carry JSON. Only set the type when there is a body.
+    if (init.body !== undefined) headers['content-type'] = 'application/json'
+
     const response = await fetch(`${API_BASE}${path}`, {
       ...init,
-      headers: {
-        'content-type': 'application/json',
-        host: API_HOST,
-        origin: WEB_ORIGIN,
-        ...init.headers,
-      },
+      headers: { ...headers, ...init.headers },
       cache: 'no-store',
     })
 

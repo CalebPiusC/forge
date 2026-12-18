@@ -1,225 +1,172 @@
 import Link from 'next/link'
-import { STAGES } from '@forge/types'
+import type { Metadata } from 'next'
+import { loadProjects } from '@/lib/api'
+import { STAGE_LABEL } from '@/lib/stages'
+import { ApiUnavailable } from '@/components/api-unavailable'
 
-const CAPABILITIES = [
-  {
-    title: 'Discovery',
-    body: 'Clarify the problem, the people it serves, and what success would mean — before any code exists.',
-  },
-  {
-    title: 'Requirements',
-    body: 'Turn a settled problem into requirements that can actually be checked, each tracing back to the problem.',
-  },
-  {
-    title: 'Architecture',
-    body: 'Choose structure deliberately, with the alternatives and trade-offs recorded alongside the decision.',
-  },
-  {
-    title: 'Roadmap',
-    body: 'Order the work by dependency and risk, so every task serves a requirement rather than a hunch.',
-  },
-] as const
+export const metadata: Metadata = { title: 'Dashboard' }
 
-export default function HomePage() {
+// Always read the current local state; there is nothing to cache.
+export const dynamic = 'force-dynamic'
+
+function formatDate(iso: string): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(iso))
+}
+
+/**
+ * The workspace dashboard.
+ *
+ * It reports the state of the local record — projects, last activity, and what
+ * is connected — rather than inventing metrics for stages that do not exist.
+ * The project register remains the primary way in.
+ */
+export default async function DashboardPage() {
+  const { data: projects, unavailable } = await loadProjects()
+  const recent = projects?.slice(0, 5) ?? []
+  const latest = projects?.[0]?.updatedAt
+
   return (
-    <main
-      style={{
-        maxWidth: 'var(--forge-content-max)',
-        margin: '0 auto',
-        padding: 'var(--forge-space-16) var(--forge-space-6)',
-      }}
-    >
-      <header style={{ display: 'grid', gap: 'var(--forge-space-6)', maxWidth: '46rem' }}>
-        <p
-          style={{
-            fontFamily: 'var(--forge-font-mono)',
-            fontSize: 'var(--forge-text-sm)',
-            color: 'var(--forge-text-subtle)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
-          }}
-        >
-          FORGE
-        </p>
-        <h1 style={{ fontSize: 'clamp(2rem, 5vw, var(--forge-text-3xl))' }}>
-          From an idea to an engineered product.
-        </h1>
-        <p style={{ fontSize: 'var(--forge-text-lg)', color: 'var(--forge-text-muted)' }}>
-          An open-source AI software engineering companion. FORGE helps you understand the
-          problem, state what must be true, choose an architecture you can defend, and
-          plan the work — with every decision recorded and explained.
-        </p>
-        <p
-          style={{ fontSize: 'var(--forge-text-base)', color: 'var(--forge-text-muted)' }}
-        >
-          Don&apos;t just generate software. Develop better software engineers.
-        </p>
-
-        <div style={{ display: 'flex', gap: 'var(--forge-space-3)', flexWrap: 'wrap' }}>
-          <Link href="/projects" style={primaryLink}>
-            Open the workspace
+    <div className="page">
+      <header className="page-head page-head--row">
+        <div>
+          <p className="eyebrow">Workspace</p>
+          <h1 className="page-title">Dashboard</h1>
+          <p className="page-lede">
+            The state of the work on this machine. Projects hold the seed idea and every
+            decision you record about it — nothing here is synced anywhere.
+          </p>
+        </div>
+        <div className="page-head__actions">
+          <Link href="/projects/new" className="button button--primary">
+            New project
           </Link>
-          <a
-            href="https://github.com/CalebPiusC/forge"
-            style={secondaryLink}
-            rel="noreferrer noopener"
-            target="_blank"
-          >
-            View the source
-          </a>
         </div>
       </header>
 
-      <section aria-labelledby="journey" style={{ marginTop: 'var(--forge-space-16)' }}>
-        <h2 id="journey" style={{ fontSize: 'var(--forge-text-2xl)' }}>
-          The journey
-        </h2>
-        <p
-          style={{ color: 'var(--forge-text-muted)', marginTop: 'var(--forge-space-2)' }}
-        >
-          Every stage produces something durable that the next stage reads.
-        </p>
-        <ol
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 'var(--forge-space-2)',
-            listStyle: 'none',
-            padding: 0,
-            margin: 'var(--forge-space-6) 0 0',
-          }}
-        >
-          {STAGES.map((stage, index) => (
-            <li
-              key={stage}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 'var(--forge-space-2)',
-                fontFamily: 'var(--forge-font-mono)',
-                fontSize: 'var(--forge-text-sm)',
-                color: 'var(--forge-text-muted)',
-              }}
-            >
-              <span aria-hidden="true" style={{ color: 'var(--forge-text-subtle)' }}>
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <span style={{ textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                {stage}
-              </span>
-              {index < STAGES.length - 1 ? (
-                <span aria-hidden="true" style={{ color: 'var(--forge-text-subtle)' }}>
-                  →
-                </span>
-              ) : null}
-            </li>
-          ))}
-        </ol>
-      </section>
+      <div className="workbench">
+        <section className="workbench__main" aria-labelledby="recent-projects">
+          <div className="section-head">
+            <h2 id="recent-projects" className="section-head__title">
+              Recent projects
+            </h2>
+            <p className="section-head__meta">
+              {unavailable
+                ? 'Unavailable'
+                : projects.length === 0
+                  ? 'None yet'
+                  : `${projects.length} ${projects.length === 1 ? 'project' : 'projects'}`}
+            </p>
+          </div>
 
-      <section
-        aria-labelledby="capabilities"
-        style={{ marginTop: 'var(--forge-space-16)' }}
-      >
-        <h2 id="capabilities" style={{ fontSize: 'var(--forge-text-2xl)' }}>
-          What it does
-        </h2>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 18rem), 1fr))',
-            gap: 'var(--forge-space-4)',
-            marginTop: 'var(--forge-space-6)',
-          }}
-        >
-          {CAPABILITIES.map((capability) => (
-            <article
-              key={capability.title}
-              style={{
-                border: '1px solid var(--forge-border)',
-                borderRadius: 'var(--forge-radius-lg)',
-                padding: 'var(--forge-space-6)',
-                background: 'var(--forge-surface-raised)',
-              }}
-            >
-              <h3 style={{ fontSize: 'var(--forge-text-lg)' }}>{capability.title}</h3>
-              <p
-                style={{
-                  marginTop: 'var(--forge-space-2)',
-                  color: 'var(--forge-text-muted)',
-                  fontSize: 'var(--forge-text-sm)',
-                }}
-              >
-                {capability.body}
+          {unavailable ? (
+            <ApiUnavailable context="dashboard" />
+          ) : projects.length === 0 ? (
+            <div className="empty">
+              <p className="empty__index" aria-hidden="true">
+                00
               </p>
-            </article>
-          ))}
-        </div>
-      </section>
+              <h3 className="empty__title">The workspace is empty.</h3>
+              <p className="empty__body">
+                Start with the idea you keep coming back to. Name it, describe it in a
+                sentence, and it becomes the first durable record of the work.
+              </p>
+              <div className="form__actions">
+                <Link href="/projects/new" className="button button--primary">
+                  Create the first project
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <>
+              <ol className="ledger">
+                <li className="ledger__head" aria-hidden="true">
+                  <span>No.</span>
+                  <span>Project</span>
+                  <span>Stage</span>
+                  <span>Updated</span>
+                  <span />
+                </li>
+                {recent.map((project, index) => (
+                  <li key={project.id} className="ledger__item">
+                    <Link href={`/projects/${project.id}`} className="ledger__row">
+                      <span className="ledger__no" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span className="ledger__name">{project.name}</span>
+                      <span className="ledger__stage">
+                        {STAGE_LABEL[project.currentStage]}
+                      </span>
+                      <span className="ledger__date">
+                        {formatDate(project.updatedAt)}
+                      </span>
+                      <span className="ledger__arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+              {projects.length > recent.length ? (
+                <p className="section-foot">
+                  <Link href="/projects" className="section-foot__link">
+                    All {projects.length} projects →
+                  </Link>
+                </p>
+              ) : null}
+            </>
+          )}
+        </section>
 
-      <section
-        aria-labelledby="status"
-        style={{
-          marginTop: 'var(--forge-space-16)',
-          padding: 'var(--forge-space-6)',
-          border: '1px solid var(--forge-border)',
-          borderRadius: 'var(--forge-radius-lg)',
-        }}
-      >
-        <h2 id="status" style={{ fontSize: 'var(--forge-text-lg)' }}>
-          Project status
-        </h2>
-        {/* Honesty is a product requirement (NFR-041): nothing is described
-            as available before it is. */}
-        <p
-          style={{
-            marginTop: 'var(--forge-space-2)',
-            color: 'var(--forge-text-muted)',
-            fontSize: 'var(--forge-text-sm)',
-          }}
-        >
-          FORGE is in early development. The workspace currently supports creating,
-          renaming and deleting projects saved to a local database. Discovery,
-          requirements, architecture and roadmap are specified but not yet implemented,
-          and the AI mentor is not connected.
-        </p>
-      </section>
+        <aside className="workbench__aside" aria-labelledby="workspace-status">
+          <div className="section-head">
+            <h2 id="workspace-status" className="section-head__title">
+              Workspace
+            </h2>
+            <p className="section-head__meta">Local</p>
+          </div>
 
-      <footer
-        style={{
-          marginTop: 'var(--forge-space-16)',
-          paddingTop: 'var(--forge-space-6)',
-          borderTop: '1px solid var(--forge-border)',
-          color: 'var(--forge-text-subtle)',
-          fontSize: 'var(--forge-text-sm)',
-        }}
-      >
-        FORGE is open source under the MIT License.
-      </footer>
-    </main>
+          <dl className="record">
+            <div className="record__item">
+              <dt className="record__label">Projects</dt>
+              <dd className="record__value">
+                {unavailable ? 'Unavailable' : projects.length}
+              </dd>
+            </div>
+            <div className="record__item">
+              <dt className="record__label">Last activity</dt>
+              <dd className="record__value">
+                {latest ? formatDate(latest) : 'None yet'}
+              </dd>
+            </div>
+            <div className="record__item">
+              <dt className="record__label">API</dt>
+              <dd className="record__value">
+                {unavailable ? 'Not responding' : 'Connected'}
+              </dd>
+            </div>
+            <div className="record__item">
+              <dt className="record__label">Mentor</dt>
+              <dd className="record__value">Not connected</dd>
+            </div>
+            <div className="record__item">
+              <dt className="record__label">Stage screens</dt>
+              <dd className="record__value">Specified, not built</dd>
+            </div>
+          </dl>
+
+          <p className="register__note">
+            Storage, provider status and data policy live in{' '}
+            <Link href="/settings" className="inline-link">
+              settings
+            </Link>
+            .
+          </p>
+        </aside>
+      </div>
+    </div>
   )
-}
-
-const primaryLink: React.CSSProperties = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  height: '2.5rem',
-  padding: '0 var(--forge-space-4)',
-  borderRadius: 'var(--forge-radius-md)',
-  background: 'var(--forge-text)',
-  color: 'var(--forge-text-inverted)',
-  textDecoration: 'none',
-  fontWeight: 'var(--forge-weight-medium)',
-}
-
-const secondaryLink: React.CSSProperties = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  height: '2.5rem',
-  padding: '0 var(--forge-space-4)',
-  borderRadius: 'var(--forge-radius-md)',
-  border: '1px solid var(--forge-border-strong)',
-  color: 'var(--forge-text)',
-  textDecoration: 'none',
-  fontWeight: 'var(--forge-weight-medium)',
 }

@@ -6,6 +6,8 @@ const config: NextConfig = {
   // them. Avoids a build step in packages that have none.
   transpilePackages: ['@forge/ui', '@forge/types'],
   poweredByHeader: false,
+  // The dev overlay is not part of the interface under review.
+  devIndicators: false,
 }
 
 export default config

@@ -3,6 +3,7 @@ import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import '@forge/ui/tokens.css'
 import './globals.css'
+import { AppBar } from '@/components/app-bar'
 
 export const metadata: Metadata = {
   title: {
@@ -17,13 +18,29 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#ffffff',
+  themeColor: '#000000',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <div className="app">
+          <AppBar />
+          <main id="main" className="app-main">
+            {children}
+          </main>
+          <footer className="app-foot">
+            <div className="app-foot__inner">
+              <p>FORGE is open source under the MIT License.</p>
+              <p className="app-foot__meta">Local by design · SQLite on this machine</p>
+            </div>
+          </footer>
+        </div>
+      </body>
     </html>
   )
 }
