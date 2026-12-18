@@ -1,14 +1,14 @@
 /*
  * FORGE design tokens.
  *
- * Implements the approved Brand & UI Design Reference: a black-and-white
- * identity with a single electric blue accent, Geist Sans and Geist Mono,
- * and a 4 px spacing scale.
+ * Implements ADR-0029 and the approved Brand & UI Design Reference: a
+ * monochrome identity — black, white and neutral greys — set in Geist Sans
+ * and Geist Mono on a 4 px spacing scale. There is no accent colour.
  *
- * Contrast note (NFR-032): #536DFE on white is 4.21:1, which does NOT meet
- * WCAG AA for normal-size text. The accent is therefore reserved for focus
- * rings, borders, and interactive text on dark surfaces. Body text uses the
- * neutral scale.
+ * Contrast (NFR-032): the focus ring uses the foreground neutral, which
+ * exceeds 3:1 against the white surfaces it appears on. Inverse surfaces
+ * (black) switch the ring to white in the marketing styles and the
+ * application shell.
  */
 
 :root {
@@ -27,22 +27,28 @@
   --forge-neutral-800: #27272a;
   --forge-neutral-900: #18181b;
 
-  /* ---- Colour: the single accent ------------------------------------ */
-  --forge-accent: #536dfe;
-  --forge-accent-strong: #3d5afe;
-  --forge-accent-subtle: rgba(83, 109, 254, 0.12);
-
   /* ---- Semantic surface tokens -------------------------------------- */
   --forge-surface: var(--forge-base-0);
   --forge-surface-raised: var(--forge-neutral-50);
   --forge-surface-sunken: var(--forge-neutral-100);
+  --forge-surface-inverse: var(--forge-base-950);
+
   --forge-border: var(--forge-neutral-200);
   --forge-border-strong: var(--forge-neutral-300);
+  /*
+   * Boundaries of interactive controls (inputs, outlined buttons) are the
+   * only thing identifying them, so they need 3:1 against the surface
+   * (WCAG 1.4.11). neutral-500 is 4.83:1 on white and 4.63:1 on neutral-50.
+   */
+  --forge-border-control: var(--forge-neutral-500);
+  --forge-border-inverse: rgba(255, 255, 255, 0.16);
 
   --forge-text: var(--forge-neutral-900);
   --forge-text-muted: var(--forge-neutral-600);
   --forge-text-subtle: var(--forge-neutral-500);
   --forge-text-inverted: var(--forge-base-0);
+  --forge-text-inverse-muted: rgba(255, 255, 255, 0.72);
+  --forge-text-inverse-subtle: rgba(255, 255, 255, 0.55);
 
   /* ---- Typography --------------------------------------------------- */
   --forge-font-sans:
@@ -85,7 +91,7 @@
   /* ---- Focus: mandatory, never removed (NFR-030/031) ----------------- */
   --forge-focus-width: 2px;
   --forge-focus-offset: 2px;
-  --forge-focus-color: var(--forge-accent);
+  --forge-focus-color: var(--forge-text);
 
   /* ---- Motion: functional only, reduced-motion safe ------------------ */
   --forge-duration-fast: 120ms;

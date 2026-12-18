@@ -15,6 +15,8 @@ const config: NextConfig = {
   output: 'export',
   reactStrictMode: true,
   poweredByHeader: false,
+  // The dev badge sits over the page and obscures content during review.
+  devIndicators: false,
   // Workspace packages are consumed as source where they have no build step.
   transpilePackages: ['@forge/ui', '@forge/types'],
   images: {

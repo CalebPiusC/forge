@@ -3,9 +3,10 @@ import { Wordmark } from './wordmark'
 import { NAV, SITE } from '@/lib/content'
 
 /**
- * Marketing navigation: one top bar with the wordmark, section links, the
- * repository, and a single primary action (brand reference §5). There is no
- * stage navigation here — that belongs to the application surface.
+ * Marketing navigation: one masthead with the wordmark, section links and the
+ * repository. There is no application navigation here — stage navigation
+ * belongs to the workspace. The primary action lives in the opening plate,
+ * where it is in context.
  */
 export function SiteHeader() {
   return (
@@ -29,15 +30,11 @@ export function SiteHeader() {
                 rel="noreferrer noopener"
                 target="_blank"
               >
-                GitHub
+                Source
                 <span className="visually-hidden"> (opens in a new tab)</span>
               </a>
             </li>
           </ul>
-
-          <Link href="/#get-started" className="button button--primary site-header__cta">
-            Get started
-          </Link>
         </nav>
       </div>
     </header>
